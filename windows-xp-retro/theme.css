@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.3 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.4 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -1208,108 +1208,88 @@ html[data-theme='dark'] [data-slot='radio-group-item']:is([data-checked], [aria-
     linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
 }
 
-/* --- 13. Authentic Windows XP SP2 ComboBoxes & Selects --- */
-html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) {
-  border-radius: 0 !important;
-  border: 1px solid #7f9db9 !important;
-  background: #ffffff !important;
-  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
-  color: var(--text-primary) !important;
-  padding: 0 2px 0 8px !important;
+/* 1.7.4 · XP combo box. The control owns the outline, not the arrow. */
+html[data-theme='light'] {
+  --xp-select-paper: #fff;
+  --xp-select-ink: #101010;
+  --xp-select-edge: #7f9db9;
+  --xp-select-hot: #5288c2;
+  --xp-select-arrow: #4b6087;
+  --xp-select-face: linear-gradient(135deg, #e6edff, #c8d7fa 38%, #b5caf7 75%, #c3d5fc);
+  --xp-select-raised: inset 1px 1px 0 #dae5fd, inset -1px -1px 0 #a9c3ef;
+  --xp-select-hover: linear-gradient(135deg, #f3f8ff, #d4e6ff 42%, #a9c8fc);
+  --xp-select-down: linear-gradient(135deg, #91afe7, #b0caf8 65%, #c6dcff);
+  --xp-select-press-shadow: inset 1px 1px 1px #7398d4;
 }
-
-html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) {
-  border-radius: 0 !important;
-  border: 1px solid #4d6085 !important;
-  background: #141924 !important;
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
-  color: var(--text-primary) !important;
-  padding: 0 2px 0 8px !important;
+html[data-theme='dark'] {
+  --xp-select-paper: #141924;
+  --xp-select-ink: var(--text-primary);
+  --xp-select-edge: #4d6085;
+  --xp-select-hot: #7aa7ec;
+  --xp-select-arrow: #e2ecff;
+  --xp-select-face: linear-gradient(135deg, #475f8e, #34486c 55%, #29395b);
+  --xp-select-raised: inset 1px 1px 0 #5d7399, inset -1px -1px 0 #25314c;
+  --xp-select-hover: linear-gradient(135deg, #536fa9, #3b5483 45%, #32446b);
+  --xp-select-down: linear-gradient(135deg, #172139, #344768);
+  --xp-select-press-shadow: inset 1px 1px 2px #0f1629;
 }
-
-html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) > svg:last-child {
+html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) {
   box-sizing: border-box !important;
-  flex: none !important;
-  width: 22px !important;
-  height: calc(100% - 4px) !important;
-  min-height: 18px !important;
-  margin-left: 4px !important;
-  padding: 3px !important;
-  border-radius: 2px !important;
-  border: 1px solid #7f9db9 !important;
-  background: linear-gradient(180deg, #eff6ff 0%, #c8ddfc 48%, #a6c7fa 100%) !important;
-  color: #163063 !important;
-  box-shadow: inset 1px 1px 0 #ffffff !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--xp-select-edge) !important;
+  background: var(--xp-select-paper) !important;
+  color: var(--xp-select-ink) !important;
+  box-shadow: none !important;
+  gap: 3px !important;
+  padding: 0 1px 0 3px !important;
 }
-
-html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) > svg:last-child {
+/* Only compact desktop fields with a label. Do not shrink icon-only triggers. */
+html[data-theme][data-client='desktop'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):has(> span) {
+  height: max(21px, 1.55em, calc(var(--control-height, 26px) - 5px)) !important;
+  line-height: 1.15 !important;
+}
+html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) > svg:last-child {
   box-sizing: border-box !important;
+  width: 15px !important;
+  height: 16px !important;
+  min-width: 15px !important;
+  min-height: 16px !important;
   flex: none !important;
-  width: 22px !important;
-  height: calc(100% - 4px) !important;
-  min-height: 18px !important;
-  margin-left: 4px !important;
-  padding: 3px !important;
+  align-self: center;
+  margin: 0 0 0 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
   border-radius: 2px !important;
-  border: 1px solid #5b76a8 !important;
-  background: linear-gradient(180deg, #3e527d 0%, #2a3959 50%, #1e2a45 100%) !important;
-  color: #e6f0ff !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 22%) !important;
+  color: var(--xp-select-arrow) !important;
+  background:
+    linear-gradient(45deg, transparent 34%, var(--xp-select-arrow) 36% 64%, transparent 66%) calc(50% - 2px) center / 5px 5px no-repeat,
+    linear-gradient(135deg, transparent 34%, var(--xp-select-arrow) 36% 64%, transparent 66%) calc(50% + 2px) center / 5px 5px no-repeat,
+    var(--xp-select-face) !important;
+  box-shadow: var(--xp-select-raised) !important;
+  transform: none !important;
+  rotate: none !important;
+  pointer-events: none;
 }
-
-html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) {
-  border-color: #3c7fb1 !important;
+@media not (forced-colors: active) {
+  html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) > svg:last-child > * {
+    opacity: 0 !important;
+  }
 }
-
-html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) > svg:last-child {
-  border-color: #3c7fb1 !important;
-  background: linear-gradient(180deg, #f7fbff 0%, #d8e9ff 48%, #b6d4ff 100%) !important;
+html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled,[data-disabled],[aria-disabled='true']) {
+  --xp-select-face: var(--xp-select-hover);
+  border-color: var(--xp-select-hot) !important;
 }
-
-html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) {
-  border-color: #0055e5 !important;
-  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
+html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is(:active,[aria-expanded='true'],[data-popup-open],[data-state='open']):not(:disabled,[data-disabled],[aria-disabled='true']) {
+  --xp-select-face: var(--xp-select-down);
+  --xp-select-raised: var(--xp-select-press-shadow);
+  border-color: var(--xp-select-hot) !important;
 }
-
-html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) > svg:last-child {
-  background: linear-gradient(180deg, #98baf0 0%, #bad4fc 100%) !important;
-  box-shadow: inset 1px 1px 2px rgb(0 28 80 / 28%) !important;
+html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):focus-visible {
+  outline: 1px dotted var(--xp-select-ink) !important;
+  outline-offset: 1px;
 }
-
-html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) {
-  border-color: #6b96d6 !important;
-}
-
-html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) > svg:last-child {
-  background: linear-gradient(180deg, #4b6396 0%, #32446b 50%, #243354 100%) !important;
-}
-
-html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) {
-  border-color: #5e9eff !important;
-}
-
-html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) > svg:last-child {
-  background: linear-gradient(180deg, #1b2740 0%, #2a3c61 100%) !important;
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
-}
-
-/* Keep inline row selects inside Settings › Agents styled as crisp XP ComboBoxes */
-html[data-theme='light'] .kettu-settings .kmp-row__r .ui-ss-select {
-  height: 26px !important;
-  padding: 0 2px 0 8px !important;
-  border-radius: 0 !important;
-  border: 1px solid #7f9db9 !important;
-  background: #ffffff !important;
-  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
-}
-
-html[data-theme='dark'] .kettu-settings .kmp-row__r .ui-ss-select {
-  height: 26px !important;
-  padding: 0 2px 0 8px !important;
-  border-radius: 0 !important;
-  border: 1px solid #4d6085 !important;
-  background: #141924 !important;
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+html[data-theme] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger'])[aria-invalid='true'] {
+  border-color: var(--danger) !important;
 }
 
 /* Sidebar workspace switcher styled as a crisp XP computer/address combobox */
@@ -2321,7 +2301,7 @@ html[data-theme='dark'] :is([data-slot='dialog-content'], [data-slot='alert-dial
   border: 1px solid var(--border-subtle);
 }
 
-/* 1.7.3 · Luna scrollbar. Use the active palette for alternate XP schemes. */
+/* 1.7.4 · Luna scrollbar. Use the active palette for alternate XP schemes. */
 html[data-theme] {
   --xp-scroll-edge: color-mix(in srgb, var(--scrollbar-thumb) 61%, #274b93);
   --xp-scroll-high: #ffffff;
@@ -2590,7 +2570,7 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   border-radius: 0 !important;
 }
 
-/* 1.7.3 · Side panel caption. Keep the original buttons, hit targets and tooltips.
+/* 1.7.4 · Side panel caption. Keep the original buttons, hit targets and tooltips.
    Match Kettu's action names so the terminal dock and tab counter never change. */
 @media not (forced-colors: active) {
   [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is(
