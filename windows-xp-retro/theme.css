@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.8 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.9 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2724,12 +2724,14 @@ html[data-theme='dark'] .kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card
     & h2 {
       width: fit-content;
       max-width: 100%;
-      margin-inline-start: -5px;
+      /* Shift the legend without shrinking its wrapper's intrinsic width. */
+      inset-inline-start: -5px;
       font-size: 13px;
       line-height: 20px;
       color: var(--xp-group-text);
       overflow-wrap: anywhere;
     }
+    & h2 > .k-num { flex: none; white-space: nowrap; }
     & p { padding-block: 3px; }
     &.ui-ss-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; }
   }
