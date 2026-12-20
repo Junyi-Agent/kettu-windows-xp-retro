@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.6 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.7 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2635,14 +2635,30 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   }
 }
 
-/* 1.7.6 · Only the quote and copy actions under side-chat answers.
-   Keep the original buttons and padding. Only hide their leading decorative icons. */
-.kc-acts > button.kc-act > :first-child:is(svg, img, picture, [aria-hidden='true'], span:has(> :is(svg, img))) {
-  display: none !important;
-}
-.kc-acts > button.kc-act {
+/* 1.7.7 · XP text actions. Leave native controls, hit areas and disabled states intact. */
+html[data-theme='light'] {
   --xp-action-link: #000080;
   --xp-action-hover: #0000cf;
+}
+html[data-theme='dark'] {
+  --xp-action-link: #91c4ff;
+  --xp-action-hover: #c1e1ff;
+}
+
+/* The middle provider action manages credentials. The request header also has a copy tool. */
+html[data-theme] :is(
+  .kc-acts > button.kc-act,
+  :is(.kc-acts, .kc-fail) > button.kc-link,
+  button.ui-as-side__item.kettu-side-more,
+  button.kettu-pickup__all,
+  a.k-relay-docs,
+  button.ks-changes__more,
+  button.kettu-agent-picker__head-link,
+  .kmp-adv__foot-links > button.kmp-link:is(:first-child, :last-child),
+  .kr-raw > .block-frame-header > button[data-variant='quiet'][data-size='xs'],
+  button.k-u-plans__more,
+  .mx-sechead__end > button.mx-more
+):not(:disabled, [aria-disabled='true']) {
   color: var(--xp-action-link) !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -2650,18 +2666,29 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   text-underline-offset: 2px;
   text-decoration-skip-ink: none;
   cursor: pointer;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--xp-action-hover) !important;
+  }
+  &:focus-visible {
+    outline: 1px dotted currentColor !important;
+    outline-offset: -1px;
+  }
+  @media (forced-colors: active) {
+    &, &:is(:hover, :focus-visible) { color: LinkText !important; }
+  }
 }
-html[data-theme='dark'] .kc-acts > button.kc-act {
-  --xp-action-link: #91c4ff;
-  --xp-action-hover: #c1e1ff;
-}
-.kc-acts > button.kc-act:is(:hover, :focus-visible) {
-  color: var(--xp-action-hover) !important;
-}
-.kc-acts > button.kc-act:focus-visible {
-  outline: 1px dotted currentColor !important;
-  outline-offset: -1px;
-}
-@media (forced-colors: active) {
-  .kc-acts > button.kc-act { color: LinkText !important; }
+
+/* Remove only the decorative glyphs next to link text. Preserve labels and quota warnings. */
+:is(
+  .kc-acts > button.kc-act,
+  a.k-relay-docs,
+  button.ks-changes__more
+) > :first-child:is(svg, img, picture, [aria-hidden='true'], span:has(> :is(svg, img))),
+:is(
+  .kmp-adv__foot-links > button.kmp-link:last-child,
+  button.k-u-plans__more,
+  .mx-sechead__end > button.mx-more
+) > :last-child:is(svg, img, picture, [aria-hidden='true'], span:has(> :is(svg, img))) {
+  display: none !important;
 }
