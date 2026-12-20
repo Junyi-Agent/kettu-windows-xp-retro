@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.1 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.2 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2568,4 +2568,69 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   border-color: transparent !important;
   border-bottom-color: var(--border-subtle) !important;
   border-radius: 0 !important;
+}
+
+/* 1.7.2 · Side panel caption. Keep the original buttons, hit targets and tooltips.
+   Match Kettu's action names so the terminal dock and tab counter never change. */
+@media not (forced-colors: active) {
+  [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is(
+    .kp-head__toggle, [aria-label='最大化'], [aria-label='还原'],
+    [aria-label='Maximize'], [aria-label='Restore']
+  ) {
+    --xp-caption-face: linear-gradient(135deg, #ffffff63, transparent 45%),
+      linear-gradient(#609fff, #3978ef 45%, #154eda 82%, #336cf2);
+    --xp-caption-ink: linear-gradient(white, white);
+    --xp-caption-mark:
+      var(--xp-caption-ink) center top 5px / 12px 3px no-repeat,
+      var(--xp-caption-ink) center bottom 5px / 12px 2px no-repeat,
+      var(--xp-caption-ink) left 5px center / 2px 12px no-repeat,
+      var(--xp-caption-ink) right 5px center / 2px 12px no-repeat;
+    position: relative;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0;
+    -webkit-app-region: no-drag;
+  }
+  [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is(
+    .kp-head__toggle, [aria-label='最大化'], [aria-label='还原'],
+    [aria-label='Maximize'], [aria-label='Restore']
+  ) > * { opacity: 0 !important; }
+
+  [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is(
+    .kp-head__toggle, [aria-label='最大化'], [aria-label='还原'],
+    [aria-label='Maximize'], [aria-label='Restore']
+  )::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 2px;
+    border-radius: 4px;
+    border: 1px solid white;
+    background: var(--xp-caption-mark), var(--xp-caption-face);
+    box-shadow: inset 1px 1px 1px #ffffff75, inset -1px -1px 1px #00143655, 0 1px 2px #00133366;
+    filter: var(--xp-caption-filter, none);
+    outline: var(--xp-caption-focus, none);
+    outline-offset: -4px;
+  }
+  [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is([aria-label='还原'],[aria-label='Restore']) {
+    /* XP minimize glyph for Kettu's return-to-split action. */
+    --xp-caption-mark: var(--xp-caption-ink) left 5px bottom 5px / 11px 3px no-repeat;
+  }
+  [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool.kp-head__toggle {
+    --xp-caption-face: linear-gradient(135deg, #ffffff52, transparent 44%),
+      linear-gradient(#f27a66, #dc442d 48%, #b02112);
+    --xp-caption-mark:
+      linear-gradient(45deg, transparent 41%, white 45% 55%, transparent 59%) center / 12px 12px no-repeat,
+      linear-gradient(-45deg, transparent 41%, white 45% 55%, transparent 59%) center / 12px 12px no-repeat;
+  }
+  .kp-head--tabs .kp-head__tools > .kp-tool:hover:not(:disabled) {
+    --xp-caption-filter: brightness(1.16) saturate(1.12);
+  }
+  .kp-head--tabs .kp-head__tools > .kp-tool:active:not(:disabled) {
+    --xp-caption-filter: brightness(.82);
+  }
+  .kp-head--tabs .kp-head__tools > .kp-tool:focus-visible {
+    --xp-caption-focus: 1px dotted white;
+  }
 }
