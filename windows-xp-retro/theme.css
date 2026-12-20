@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.2 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.3 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2297,28 +2297,6 @@ html[data-theme='dark'] :is([data-slot='dialog-content'], [data-slot='alert-dial
   border-left: 1px solid var(--border-subtle);
 }
 
-html[data-theme='light'] [data-kettu-slot='scrollbar-thumb'] {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--scrollbar-thumb) 65%, #ffffff) 0%,
-    var(--scrollbar-thumb) 62%,
-    color-mix(in srgb, var(--scrollbar-thumb) 76%, #000000) 100%
-  ) !important;
-  border: 1px solid color-mix(in srgb, var(--scrollbar-thumb) 58%, #2a4d8f) !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 72%);
-}
-
-html[data-theme='dark'] [data-kettu-slot='scrollbar-thumb'] {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--scrollbar-thumb) 82%, #ffffff) 0%,
-    var(--scrollbar-thumb) 68%,
-    color-mix(in srgb, var(--scrollbar-thumb) 75%, #000000) 100%
-  ) !important;
-  border: 1px solid var(--border-default) !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 18%);
-}
-
 /* Chromium ignores styled pseudo-elements when scrollbar-color is inherited. */
 @supports selector(::-webkit-scrollbar) {
   /* Reset both properties on the actual viewport. A thin width suppresses
@@ -2343,28 +2321,86 @@ html[data-theme='dark'] [data-kettu-slot='scrollbar-thumb'] {
   border: 1px solid var(--border-subtle);
 }
 
-html[data-theme='light'] ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--scrollbar-thumb) 62%, #ffffff) 0%,
-    var(--scrollbar-thumb) 62%,
-    color-mix(in srgb, var(--scrollbar-thumb) 74%, #000000) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--scrollbar-thumb) 55%, #2a4d8f);
-  border-radius: var(--scrollbar-radius);
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 70%);
+/* 1.7.3 · Luna scrollbar. Use the active palette for alternate XP schemes. */
+html[data-theme] {
+  --xp-scroll-edge: color-mix(in srgb, var(--scrollbar-thumb) 61%, #274b93);
+  --xp-scroll-high: #ffffff;
+  --xp-scroll-ridge: color-mix(in srgb, var(--scrollbar-thumb) 60%, #3176ca);
+  --xp-scroll-arrow: #4d5260;
+  --xp-scroll-light: 22%;
+  --xp-scroll-shadow: 6%;
+}
+html[data-theme='dark'] {
+  --xp-scroll-edge: color-mix(in srgb, var(--scrollbar-thumb) 62%, #17253c);
+  --xp-scroll-high: #ffffff70;
+  --xp-scroll-ridge: #17253c;
+  --xp-scroll-arrow: #f1f5ff;
+  --xp-scroll-light: 14%;
+  --xp-scroll-shadow: 16%;
+}
+html:root[data-theme] ::-webkit-scrollbar-track:vertical {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--scrollbar-track) 97%, black),
+    var(--scrollbar-track) 45%, color-mix(in srgb, var(--scrollbar-track) 74%, var(--bg-surface)));
+  border: 1px solid color-mix(in srgb, var(--scrollbar-track) 90%, var(--text-tertiary));
+  border-block: 0;
+}
+html:root[data-theme] ::-webkit-scrollbar-thumb,
+html:root[data-theme] [data-kettu-slot='scrollbar-thumb'] {
+  --xp-scroll-face: var(--scrollbar-thumb);
+  --xp-scroll-axis: 90deg;
+  --xp-scroll-grip: 0deg;
+  --xp-grip-size: 7px 8px;
+  background:
+    repeating-linear-gradient(var(--xp-scroll-grip), var(--xp-scroll-ridge) 0 1px, var(--xp-scroll-high) 1px 2px, transparent 2px 3px) center / var(--xp-grip-size) no-repeat,
+    linear-gradient(var(--xp-scroll-axis), color-mix(in srgb, var(--xp-scroll-face), white var(--xp-scroll-light)),
+      var(--xp-scroll-face) 45%, var(--xp-scroll-face) 78%, color-mix(in srgb, var(--xp-scroll-face), black var(--xp-scroll-shadow))) !important;
+  border: 1px solid var(--xp-scroll-edge);
+  border-radius: var(--scrollbar-radius, 2px) !important;
+  box-shadow: inset 1px 1px 0 var(--xp-scroll-high), inset -1px -1px 0 rgb(255 255 255 / 28%);
+}
+html:root[data-theme] ::-webkit-scrollbar-thumb:vertical { min-height: 22px; }
+html:root[data-theme] ::-webkit-scrollbar-thumb:horizontal,
+html:root[data-theme] [data-kettu-slot='scrollbar'][data-orientation='horizontal'] [data-kettu-slot='scrollbar-thumb'] {
+  --xp-scroll-axis: 180deg;
+  --xp-scroll-grip: 90deg;
+  --xp-grip-size: 8px 7px;
+  min-width: 22px;
+}
+html:root[data-theme] ::-webkit-scrollbar-thumb:hover,
+html:root[data-theme] [data-kettu-slot='scrollbar-thumb']:hover {
+  --xp-scroll-face: var(--scrollbar-thumb-hover);
 }
 
-html[data-theme='dark'] ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--scrollbar-thumb) 80%, #ffffff) 0%,
-    var(--scrollbar-thumb) 65%,
-    color-mix(in srgb, var(--scrollbar-thumb) 72%, #000000) 100%
-  );
-  border: 1px solid var(--border-default);
-  border-radius: var(--scrollbar-radius);
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 16%);
+/* One native step button at each end. Only native scrollbars have step actions. */
+html:root[data-theme] ::-webkit-scrollbar-button:vertical {
+  display: none;
+}
+html:root[data-theme] ::-webkit-scrollbar-button:vertical:decrement:start,
+html:root[data-theme] ::-webkit-scrollbar-button:vertical:increment:end {
+  display: block;
+  height: var(--scrollbar-size, 15px);
+  --xp-step-face: var(--scrollbar-thumb);
+  --xp-chevron-a: 135deg;
+  --xp-chevron-b: 45deg;
+  background:
+    linear-gradient(var(--xp-chevron-a), transparent 34%, var(--xp-scroll-arrow) 36% 64%, transparent 66%) calc(50% - 2px) center / 5px 5px no-repeat,
+    linear-gradient(var(--xp-chevron-b), transparent 34%, var(--xp-scroll-arrow) 36% 64%, transparent 66%) calc(50% + 2px) center / 5px 5px no-repeat,
+    linear-gradient(135deg, color-mix(in srgb, var(--xp-step-face), white var(--xp-scroll-light)),
+      var(--xp-step-face) 58%, color-mix(in srgb, var(--xp-step-face), black var(--xp-scroll-shadow)));
+  border: 1px solid var(--xp-scroll-edge);
+  border-radius: var(--scrollbar-radius, 2px);
+  box-shadow: inset 1px 1px 0 var(--xp-scroll-high), inset -1px -1px 0 rgb(255 255 255 / 30%);
+}
+html:root[data-theme] ::-webkit-scrollbar-button:vertical:increment:end {
+  --xp-chevron-a: 45deg;
+  --xp-chevron-b: 135deg;
+}
+html:root[data-theme] ::-webkit-scrollbar-button:vertical:hover {
+  --xp-step-face: var(--scrollbar-thumb-hover);
+}
+html:root[data-theme] ::-webkit-scrollbar-button:vertical:active {
+  --xp-step-face: var(--scrollbar-thumb-hover);
+  box-shadow: inset 1px 1px 2px rgb(0 35 94 / 40%);
 }
 
 /* 1.7 · Keep side chat's real glyph and progress spinner above the button face. */
@@ -2521,22 +2557,6 @@ html[data-theme='light'] .kettu-settings :is(.ui-buttonc,[data-kettu-slot='butto
 }
 .kr-detail .kr-bar { border-radius: 0; height: 9px; outline: 1px solid var(--border-default); }
 
-/* Native thumbs get a three-line grip. No decorative arrow targets. */
-html:root[data-theme] ::-webkit-scrollbar-thumb:vertical {
-  background:
-    repeating-linear-gradient(0deg, #fff9 0 1px, #17376380 1px 2px, transparent 2px 3px) center / 7px 8px no-repeat,
-    linear-gradient(90deg,color-mix(in srgb,var(--scrollbar-thumb) 56%,white),var(--scrollbar-thumb) 72%,color-mix(in srgb,var(--scrollbar-thumb) 82%,black)) !important;
-  min-height: 22px;
-}
-html:root[data-theme] ::-webkit-scrollbar-thumb:horizontal {
-  background:
-    repeating-linear-gradient(90deg, #fff9 0 1px, #17376380 1px 2px, transparent 2px 3px) center / 8px 7px no-repeat,
-    linear-gradient(color-mix(in srgb,var(--scrollbar-thumb) 56%,white),var(--scrollbar-thumb) 72%,color-mix(in srgb,var(--scrollbar-thumb) 82%,black)) !important;
-  min-width: 22px;
-}
-html:root[data-theme] ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); border-color: var(--primary-ring); }
-[data-kettu-slot='scrollbar-thumb'] { border-radius: var(--scrollbar-radius, 2px) !important; }
-
 /* Optional local typefaces, with no bundled proprietary fonts. Respect user overrides. */
 :root[data-font-ui='system'][data-font-code='system'] {
   --theme-ui-face: Tahoma, SimSun, "Songti SC", "Microsoft YaHei", sans-serif;
@@ -2570,7 +2590,7 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   border-radius: 0 !important;
 }
 
-/* 1.7.2 · Side panel caption. Keep the original buttons, hit targets and tooltips.
+/* 1.7.3 · Side panel caption. Keep the original buttons, hit targets and tooltips.
    Match Kettu's action names so the terminal dock and tab counter never change. */
 @media not (forced-colors: active) {
   [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is(
