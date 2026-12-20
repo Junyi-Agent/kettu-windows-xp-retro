@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.0 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.1 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -502,21 +502,37 @@ html[data-theme='dark'] [data-kettu-region='settings'] > [data-kettu-region='set
   background: var(--bg-app) !important;
 }
 
-/* Crisp raised red XP Close button in Settings */
+/* Settings already has a red button. Draw only one white X on that face;
+   the packaged close icon includes its own frame and is used elsewhere. */
 .kettu-settings .kettu-settings__close {
+  --xp-close-face: linear-gradient(#f27a66, #dc442d 48%, #b02112);
   width: 24px !important;
   height: 24px !important;
   border-radius: 3px !important;
   border: 1px solid #ffffff !important;
   color: #ffffff !important;
-  background: linear-gradient(180deg, #f27a66 0%, #dc442d 48%, #b02112 100%) !important;
+  background:
+    linear-gradient(45deg, transparent 41%, white 45% 55%, transparent 59%) center / 12px 12px no-repeat,
+    linear-gradient(-45deg, transparent 41%, white 45% 55%, transparent 59%) center / 12px 12px no-repeat,
+    var(--xp-close-face) !important;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%),
     0 1px 2px rgb(0 0 0 / 32%) !important;
 }
-
+.kettu-settings .kettu-settings__close > * { opacity: 0 !important; }
 .kettu-settings .kettu-settings__close:hover {
-  background: linear-gradient(180deg, #ff8f7d 0%, #ea5038 48%, #c42b1c 100%) !important;
+  --xp-close-face: linear-gradient(#ff8f7d, #ea5038 48%, #c42b1c);
+}
+.kettu-settings .kettu-settings__close:active {
+  --xp-close-face: linear-gradient(#9a2115, #cf3c26 70%, #e96850);
+}
+.kettu-settings .kettu-settings__close:focus-visible {
+  outline: 1px dotted white;
+  outline-offset: -4px;
+}
+@media (forced-colors: active) {
+  .kettu-settings .kettu-settings__close > * { opacity: 1 !important; }
+  .kettu-settings .kettu-settings__close { background: ButtonFace !important; }
 }
 
 /* Kill modern iOS rounded settings cards -> Crisp XP GroupBox containers */
@@ -2305,6 +2321,13 @@ html[data-theme='dark'] [data-kettu-slot='scrollbar-thumb'] {
 
 /* Chromium ignores styled pseudo-elements when scrollbar-color is inherited. */
 @supports selector(::-webkit-scrollbar) {
+  /* Reset both properties on the actual viewport. A thin width suppresses
+     WebKit thumb styling even when the thread root uses scrollbar-color:auto. */
+  [data-kettu-region='thread'] > [data-slot='message-scroller-viewport']:not(.no-scrollbar),
+  .ks-column-scroller.scrollbar-thin:not(.no-scrollbar) {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
   html:root, [data-kettu-region='thread'], .kettu-settings__page,
   [class*='scrollbar-color:var(--scrollbar-thumb)'] {
     scrollbar-color: auto !important;
