@@ -1,7 +1,4 @@
-/* Windows XP Retro (Luna Blue & Royale Noir) v1.6.0 for Kettu — Format 2 Stylesheet
- * v1.6.0 fix: adds message-agent-* geometry tokens (14px/10px padding, 1px border, 3px radius),
- * XP SP2 ivory-white document card styling on .ks-answer .ui-ansc__card, and bordered inline code.
- */
+/* Windows XP Retro v1.7.0 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -19,7 +16,7 @@
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--primary-from) 38%, #ffffff),
     0 0 0 1px var(--primary-ring),
-    0 6px 18px rgb(0 18 64 / 32%) !important;
+    3px 4px 5px rgb(0 18 64 / 22%) !important;
 }
 
 html[data-theme='dark'] [data-kettu-region='sheet'],
@@ -31,7 +28,7 @@ html[data-theme='dark'] [data-kettu-slot='dialog'] {
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 22%),
     0 0 0 1px #081226,
-    0 10px 26px rgb(0 0 0 / 56%) !important;
+    3px 4px 6px rgb(0 0 0 / 44%) !important;
 }
 
 /* Keep sheet thread scroller transparent so Bliss thread backdrop shines through */
@@ -242,17 +239,11 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-
 /* Active sidebar item: Iconic XP Selection Blue (#316ac5) + crisp white text */
 html[data-theme='light'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'],
 html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'] {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--sidebar-item-active-bg) 82%, #ffffff) 0%,
-    var(--sidebar-item-active-bg) 48%,
-    color-mix(in srgb, var(--sidebar-item-active-bg) 84%, #000000) 100%
-  ) !important;
+  background: var(--sidebar-item-active-bg) !important;
   color: var(--sidebar-item-active-fg) !important;
-  border: 1px solid color-mix(in srgb, var(--sidebar-item-active-bg) 68%, #000000) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 38%),
-    0 1px 2px rgb(0 20 68 / 22%) !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 html[data-theme='light'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'] :not(.kettu-draft-tag),
@@ -458,19 +449,42 @@ html[data-theme='dark'] [data-kettu-region='topbar'] [data-kettu-slot='tab']:is(
 }
 
 /* --- 5. Settings Dialog: XP Blue Titlebar + Control Panel Rail + GroupBox Cards --- */
-[data-kettu-region='settings'] {
-  padding-top: 38px !important;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--primary-from) 36%, #ffffff) 0%,
-      color-mix(in srgb, var(--primary-from) 76%, #ffffff) 5px,
-      var(--primary-from) 13px,
-      var(--primary-to) 26px,
-      var(--primary-from) 34px,
-      color-mix(in srgb, var(--primary-to) 65%, #000000) 38px,
-      var(--bg-app) 38px
-    ) !important;
+/* Keep native settings sheets intact unless both desktop controls exist. */
+.kettu-settings[data-settings-dialog]:has(.kettu-settings__close) {
+  --xp-caption: 32px;
+  padding-top: var(--xp-caption) !important;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--primary-from) 42%, white),
+    var(--primary-from) 8px, var(--primary-to) 21px,
+    var(--primary-from) 29px, var(--primary-ring) var(--xp-caption),
+    var(--bg-app) var(--xp-caption)) !important;
+}
+.kettu-settings[data-settings-dialog]:has(.kettu-settings__close) :is(.kettu-settings__nav, .kettu-settings__head, .kettu-settings__page) {
+  position: static !important;
+}
+.kettu-settings[data-settings-dialog]:has(.kettu-settings__close) .kettu-settings__title {
+  position: absolute;
+  inset: 0 42px auto 8px;
+  height: var(--xp-caption);
+  line-height: var(--xp-caption);
+  margin: 0;
+  padding: 0;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px #00276a;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kettu-settings[data-settings-dialog] .kettu-settings__page > .kettu-settings__close {
+  position: absolute !important;
+  inset: 4px 5px auto auto !important;
+  float: none;
+  margin: 0 !important;
+}
+.kettu-settings-scrim { background: rgb(17 33 65 / 14%) !important; }
+html[data-theme='light']:has(.kettu-settings[data-settings-dialog]) [data-kettu-region='topbar'] {
+  background: linear-gradient(#b0c9f0, #809fce 30%, #6685be 88%, #5072ad) !important;
 }
 
 [data-kettu-region='settings'] > [data-kettu-region='settings-nav'] {
@@ -602,7 +616,7 @@ html[data-theme='dark'] [data-kettu-slot='button'][data-variant='secondary'] {
 }
 
 /* --- 7. Iconic XP Green "Start" Send Button (chunky beveled XP arrow, disabled & stop states) --- */
-[data-kettu-slot='composer-send'] > svg {
+[data-kettu-slot='composer-send']:not([aria-busy='true']):not(.kc-box__send *) > svg {
   opacity: 0 !important;
 }
 
@@ -864,11 +878,12 @@ html[data-theme='dark'] [data-slot='message-scroller-button'] {
   background: linear-gradient(180deg, #323c52 0%, #202636 100%) !important;
 }
 
-[data-kettu-slot='tooltip'] {
+[data-kettu-slot='tooltip'],
+[data-slot='tooltip-content'] {
   background: var(--tooltip-bg) !important;
   color: var(--tooltip-fg) !important;
   border: 1px solid var(--tooltip-border) !important;
-  border-radius: 2px !important;
+  border-radius: 0 !important;
   box-shadow: 2px 2px 0 rgb(0 0 0 / 30%) !important;
 }
 
@@ -2233,7 +2248,7 @@ html[data-theme='dark'] :is([data-slot='card'], [data-slot='alert']) {
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--primary-from) 38%, #ffffff),
     0 0 0 1px var(--primary-ring),
-    0 6px 18px rgb(0 18 64 / 32%) !important;
+    3px 4px 5px rgb(0 18 64 / 22%) !important;
 }
 
 html[data-theme='dark'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
@@ -2241,7 +2256,7 @@ html[data-theme='dark'] :is([data-slot='dialog-content'], [data-slot='alert-dial
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 22%),
     0 0 0 1px #081226,
-    0 10px 26px rgb(0 0 0 / 56%) !important;
+    3px 4px 6px rgb(0 0 0 / 44%) !important;
 }
 
 [data-kettu-slot='subagent-result'] {
@@ -2288,9 +2303,16 @@ html[data-theme='dark'] [data-kettu-slot='scrollbar-thumb'] {
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / 18%);
 }
 
+/* Chromium ignores styled pseudo-elements when scrollbar-color is inherited. */
+@supports selector(::-webkit-scrollbar) {
+  html:root, [data-kettu-region='thread'], .kettu-settings__page,
+  [class*='scrollbar-color:var(--scrollbar-thumb)'] {
+    scrollbar-color: auto !important;
+  }
+}
 ::-webkit-scrollbar {
-  width: 14px;
-  height: 14px;
+  width: var(--scrollbar-size, 15px);
+  height: var(--scrollbar-size, 15px);
 }
 
 ::-webkit-scrollbar-track {
@@ -2320,4 +2342,207 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb {
   border: 1px solid var(--border-default);
   border-radius: var(--scrollbar-radius);
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / 16%);
+}
+
+/* 1.7 · Keep side chat's real glyph and progress spinner above the button face. */
+.kc-box {
+  border-radius: 2px !important;
+  border: 1px solid var(--border-default);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 22%) !important;
+}
+.kc-box .kc-box__send .ui-ccc__send.kettu-send:not(:disabled,[data-stop]) {
+  background: linear-gradient(#7be067, #44b53e 42%, #1f6b1b) !important;
+  color: white !important;
+}
+.kc-box .kc-box__send .ui-ccc__send.kettu-send:not(:disabled,[data-stop]):hover {
+  background: linear-gradient(#97ee80, #54be42 42%, #267928) !important;
+}
+.kc-box .kc-box__send .ui-ccc__send.kettu-send:not([data-stop]) > svg,
+[data-kettu-slot='composer-send'][aria-busy='true'] > svg {
+  opacity: 1 !important;
+}
+[data-kettu-slot='composer-send'][aria-busy='true'],
+.kc-box .kc-box__send .ui-ccc__send.kettu-send:disabled {
+  background-image: none !important;
+  color: var(--text-secondary) !important;
+}
+.kc-box .kc-box__send [data-kettu-slot='composer-send'][data-stop]:not([aria-busy='true']) > svg {
+  opacity: 0 !important;
+}
+
+/* Reserve drawer width only for the placeholder, never reflow a live editor. */
+.kp-files-ws__body:has(> .kp-rail--drawer) > .kp-files-ws__stage .kp-files-ws__doc > .kp-empty {
+  margin-inline-end: min(268px, 84%);
+  min-width: 0;
+  padding-inline: 4px;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+@container (max-width: 155px) {
+  .kp-files-ws__doc > .kp-empty > p { display: none; }
+}
+@container (max-width: 72px) {
+  .kp-files-ws__doc > .kp-empty > b { display: none; }
+}
+
+/* Property pages meet the lower edge of the strip. */
+[data-kettu-region='side-panel'] .kp-head.kp-head--tabs {
+  border-bottom: 0 !important;
+  box-shadow: inset 0 -1px var(--border-default) !important;
+}
+.kp-head--tabs .kp-stabs { align-items: flex-end; }
+html[data-theme='light'] [data-kettu-region='side-panel'] .kp-head .kp-stabs [data-kettu-slot='tab']:not([data-active]):not([data-selected]):not([aria-selected='true']) {
+  background: linear-gradient(#fff, #e3dfd1) !important;
+  color: #1d2e45 !important;
+  border: 1px solid #919b9c !important;
+  text-shadow: none !important;
+}
+[data-kettu-region='side-panel'] .kp-head .kp-head__tools :is(.kp-tabcount,.kp-tool--count) {
+  color: var(--button-outline-fg, #153467) !important;
+  background: var(--bg-app) !important;
+  border: 1px solid var(--border-default);
+  border-radius: 2px !important;
+  text-shadow: none;
+}
+html[data-theme='light'] [data-kettu-region='side-panel'] .kp-head .kp-head__tools .kp-tabcount {
+  color: #123364 !important;
+  background: linear-gradient(#fff,#e6e2d6) !important;
+}
+.kp-head .kp-tabcount > svg { color: inherit !important; }
+.ksi-offer, .kp-addr-row--empty .kp-addr {
+  border-radius: 1px !important;
+  box-shadow: inset 0 0 0 1px var(--border-default), inset 2px 2px 1px rgb(0 0 0 / 10%) !important;
+}
+.ksi-offer { padding: 6px 8px; }
+.ksi-offer:hover, .kp-addr-row--empty .kp-addr:focus-within { outline: 1px solid var(--focus); }
+
+/* Apply the classic track without interfering with pointer-drag measurements. */
+.k-ef-morph__capsule, .k-ef-set__trigger-pill, .k-ef-set__card, .k-ef-set__stage-tag {
+  border-radius: 2px !important;
+  background: var(--bg-app) !important;
+  box-shadow: inset 0 0 0 1px var(--border-default), inset 1px 1px 2px rgb(0 0 0 / 16%) !important;
+}
+.k-ef-morph__thumb {
+  border-radius: 2px !important;
+  background: var(--bg-surface) !important;
+  box-shadow: inset 0 0 0 1px var(--border-default), inset 0 3px #ef9c27 !important;
+}
+.k-ef-morph__btn, .ui-mdpc__option, .ui-mdpc__fly-row, .k-ef-set__model-row,
+.ui-mdpc__list, .ui-mdpc__card, .ui-mdpc__fill { border-radius: 0 !important; }
+.ui-as-menu .ui-as-menu__item:is(:hover,[data-highlighted],[data-active],:focus-visible) .ui-as-menu__kbd {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+html[data-theme='light'] .kettu-settings :is(.ui-buttonc,[data-kettu-slot='button'])[data-variant='primary'] {
+  background: linear-gradient(#fff,#f7f5ef 55%,#dedacf) !important;
+  border: 1px solid #003c74 !important;
+  color: #121b2b !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 0 0 2px #91bdf1 !important;
+}
+html[data-theme='light'] .kettu-settings :is(.ui-buttonc,[data-kettu-slot='button'])[data-variant='primary'] svg {
+  color: inherit !important;
+}
+html[data-theme='light'] .kettu-settings :is(.ui-buttonc,[data-kettu-slot='button'])[data-variant='primary']:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px #ffc369 !important;
+}
+html[data-theme='light'] .kettu-settings :is(.ui-buttonc,[data-kettu-slot='button'])[data-variant='primary']:active:not(:disabled) {
+  box-shadow: inset 1px 1px 3px #888 !important;
+}
+.kettu-pickup__body {
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 12%);
+  gap: 0;
+}
+.kettu-pickup__body .kettu-pickup__label {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-default);
+}
+.kettu-pickup__body .kettu-pickup__row { border-radius: 0; color: var(--text-primary); }
+.kettu-pickup__body .kettu-pickup__row:is(:hover,:focus-visible) {
+  background: var(--sidebar-item-active-bg) !important;
+  color: var(--sidebar-item-active-fg) !important;
+}
+.kettu-pickup__row:is(:hover,:focus-visible) :is(.kettu-pickup__title,.kettu-pickup__status,.kettu-pickup__project) {
+  color: inherit !important;
+}
+
+/* Compact request properties. Preserve the relative lengths in the usage chart. */
+.kr-detail .kr-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr));
+  gap: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+}
+.kr-facts .kr-fact {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--border-subtle);
+  height: auto;
+  min-height: 23px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.kr-facts .kr-fact:only-child, .kr-facts .kr-fact:last-child { grid-column: 1 / -1; }
+.kr-detail .kr-section:has(> .kr-line) { gap: 0; }
+.kr-section .kr-line {
+  background: var(--bg-surface);
+  border-radius: 0;
+  box-shadow: inset 0 -1px var(--border-subtle);
+  padding-block: 4px;
+}
+.kr-detail .kr-bar { border-radius: 0; height: 9px; outline: 1px solid var(--border-default); }
+
+/* Native thumbs get a three-line grip. No decorative arrow targets. */
+html:root[data-theme] ::-webkit-scrollbar-thumb:vertical {
+  background:
+    repeating-linear-gradient(0deg, #fff9 0 1px, #17376380 1px 2px, transparent 2px 3px) center / 7px 8px no-repeat,
+    linear-gradient(90deg,color-mix(in srgb,var(--scrollbar-thumb) 56%,white),var(--scrollbar-thumb) 72%,color-mix(in srgb,var(--scrollbar-thumb) 82%,black)) !important;
+  min-height: 22px;
+}
+html:root[data-theme] ::-webkit-scrollbar-thumb:horizontal {
+  background:
+    repeating-linear-gradient(90deg, #fff9 0 1px, #17376380 1px 2px, transparent 2px 3px) center / 8px 7px no-repeat,
+    linear-gradient(color-mix(in srgb,var(--scrollbar-thumb) 56%,white),var(--scrollbar-thumb) 72%,color-mix(in srgb,var(--scrollbar-thumb) 82%,black)) !important;
+  min-width: 22px;
+}
+html:root[data-theme] ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); border-color: var(--primary-ring); }
+[data-kettu-slot='scrollbar-thumb'] { border-radius: var(--scrollbar-radius, 2px) !important; }
+
+/* Optional local typefaces, with no bundled proprietary fonts. Respect user overrides. */
+:root[data-font-ui='system'][data-font-code='system'] {
+  --theme-ui-face: Tahoma, SimSun, "Songti SC", "Microsoft YaHei", sans-serif;
+  --theme-ui-latin: Tahoma, sans-serif;
+  --theme-code-face: "Lucida Console", "Courier New", SimSun, "Songti SC", monospace;
+  --theme-code-latin: "Lucida Console", "Courier New", monospace;
+}
+[data-kettu-region='thread'].ks-thread { background-color: var(--bg-surface); }
+.ks-thread.scroll-fade-y-overlay:not(:has(> [data-theme-bg-region='thread']))::before,
+.ks-thread.scroll-fade-y-overlay:not(:has(> [data-theme-bg-region='thread']))::after {
+  display: none !important;
+}
+/* Provide a second line without changing height on hover without shrinking descriptions. */
+.ui-mdpc__option .ui-mdpc__desc {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.ui-mdpc__option:has(.ui-mdpc__desc) {
+  height: auto;
+  max-height: none;
+}
+/* Plain document mode uses one reading surface. */
+html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-answer .ui-ansc__card {
+  background: var(--bg-surface) !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  border-bottom-color: var(--border-subtle) !important;
+  border-radius: 0 !important;
 }

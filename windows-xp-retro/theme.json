@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Windows XP Retro",
   "author": "Kettu Community",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "license": "MIT",
-  "description": "Windows XP SP2 复古双模式主题：浅色还原经典 Luna 蓝、温润米灰与 Bliss 草原桌面，深色致敬 Royale Noir 曜黑曜蓝；内置 128 枚 3/4 立体光泽 Windows XP SP2 (shell32.dll) 风格 SVG 图标、纯正零动画瞬时响应、3D 绿勾复选框、Luna 蓝钮下拉框、光泽分段进度条、5 套经典配色方案、Visual Studio 代码配色与合成提示音效。",
+  "description": "Windows XP Retro · Luna 蓝与 Royale Noir 双模式。经典标题栏、属性页、立体滚动条、分段进度条、复古图标与提示音。提供经典本机字体、纯色阅读区与可选 Bliss 背景，保留五种配色和三种密度。",
   "preview": "assets/preview.png",
   "fonts": {
     "ui": "system",
@@ -36,8 +36,8 @@
     "elevation-control-hover": "0 0 0 1px rgb(245 166 35 / 85%) inset, 0 1px 2px rgb(0 0 0 / 14%)",
     "elevation-raised": "0 1px 0 rgb(255 255 255 / 65%) inset, 0 2px 5px rgb(0 0 0 / 16%)",
     "elevation-float": "2px 3px 8px rgb(0 0 0 / 22%)",
-    "elevation-popover": "2px 3px 6px rgb(0 0 0 / 26%)",
-    "elevation-dialog": "0 8px 22px rgb(0 0 0 / 34%), 0 2px 4px rgb(0 0 0 / 18%)",
+    "elevation-popover": "2px 2px 0 rgb(0 0 0 / 23%)",
+    "elevation-dialog": "3px 4px 6px rgb(0 0 0 / 26%)",
     "elevation-toast": "2px 3px 10px rgb(0 0 0 / 36%)",
     "elevation-primary": "0 1px 0 rgb(255 255 255 / 42%) inset, 0 1px 2px rgb(0 0 0 / 22%)",
     "elevation-thumb": "0 1px 0 rgb(255 255 255 / 75%) inset, 0 1px 2px rgb(0 0 0 / 25%)",
@@ -83,7 +83,7 @@
     "composer-radius": 2,
     "composer-border-width": 1.5,
     "composer-shadow": "inset 1px 1px 2px rgb(0 0 0 / 15%), 0 0 0 1.5px #7f9db9",
-    "sidebar-item-radius": 2,
+    "sidebar-item-radius": 0,
     "tab-height": 26,
     "tab-radius": 3,
     "tab-active-shadow": "inset 0 3px 0 #f59b23, 0 -1px 2px rgb(0 0 0 / 8%)",
@@ -942,6 +942,25 @@
       ]
     },
     {
+      "id": "xp-fonts",
+      "type": "toggle",
+      "label": {
+        "zh-CN": "经典 XP 字体",
+        "en": "Classic XP fonts"
+      },
+      "description": {
+        "zh-CN": "界面优先使用本机 Tahoma 与宋体，代码使用 Lucida Console 或 Courier New。关闭后恢复系统界面字体与 JetBrains Mono。正文和个人字体优先设置不变。",
+        "en": "Local Tahoma, SimSun and classic monospace fonts. Turn off for system UI and JetBrains Mono."
+      },
+      "default": true,
+      "whenTrue": {
+        "fonts": {
+          "ui": "system",
+          "code": "system"
+        }
+      }
+    },
+    {
       "id": "code-palette",
       "type": "choice",
       "label": {
@@ -1027,10 +1046,10 @@
         "en": "Bliss Thread Backdrop"
       },
       "description": {
-        "zh-CN": "在对话区底层叠加清晰的 Bliss 草原远山 / 月夜丘陵背景，同时保持 4.5:1 以上清晰对比度。",
-        "en": "Shows the Bliss rolling-hills backdrop behind the chat thread while preserving ≥ 4.5:1 contrast."
+        "zh-CN": "默认使用经典纯色阅读区。开启后在聊天内容后显示草原或月夜背景，不影响窗口壁纸。",
+        "en": "Classic solid reading pane by default. Enable Bliss behind messages without changing the window wallpaper."
       },
-      "default": true,
+      "default": false,
       "whenFalse": {
         "light": {
           "backgrounds": {
