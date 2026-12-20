@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.7 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.8 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2691,4 +2691,142 @@ html[data-theme] :is(
   .mx-sechead__end > button.mx-more
 ) > :last-child:is(svg, img, picture, [aria-hidden='true'], span:has(> :is(svg, img))) {
   display: none !important;
+}
+
+/* 1.7.8 · Named settings groups. Keep hints outside and actions in the header. */
+html[data-theme='dark'] .kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card) {
+  --xp-group-line: #516587;
+  --xp-group-text: #98caff;
+}
+.kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card) {
+  --xp-group-line: #aca899;
+  --xp-group-text: #0046a8;
+  & > .ui-sg-head:has(+ .ui-sg-card) {
+    position: relative;
+    margin-block: 18px 0 !important;
+    padding: 0 12px 3px;
+    background: var(--bg-app);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 10px 0 0;
+      border: 1px solid var(--xp-group-line);
+      border-bottom: 0;
+      border-radius: 3px 3px 0 0;
+      pointer-events: none;
+    }
+    & > span { min-width: 0; }
+    & h2, & > .k-head-actions {
+      position: relative;
+      background: var(--bg-app);
+      padding-inline: 5px;
+    }
+    & h2 {
+      width: fit-content;
+      max-width: 100%;
+      margin-inline-start: -5px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--xp-group-text);
+      overflow-wrap: anywhere;
+    }
+    & p { padding-block: 3px; }
+    &.ui-ss-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; }
+  }
+  & > .ui-sg-head + .ui-sg-card {
+    margin-top: 0;
+    background: var(--bg-app) !important;
+    border: 1px solid var(--xp-group-line) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 3px 3px !important;
+    box-shadow: 0 1px var(--bg-surface) !important;
+  }
+}
+
+/* Standard confirmations only. Keep the host's action order, focus and scroll container. */
+[data-slot='alert-dialog-content']:has(> [data-slot='alert-dialog-header'] > [data-slot='alert-dialog-title']):has(> [data-slot='alert-dialog-footer']) {
+  background: var(--bg-app) !important;
+  padding: 0 14px 12px !important;
+  row-gap: 12px;
+  &:has(> [data-slot='alert-dialog-footer'] [data-variant='destructive']) {
+    --xp-confirm-icon: url("assets/icons/ui-alert.svg");
+  }
+  & > [data-slot='alert-dialog-header'] {
+    display: grid;
+    grid-template: auto auto / auto minmax(0,1fr) !important;
+    place-items: start stretch;
+    text-align: start;
+    gap: 14px 10px;
+    margin-inline: -14px;
+    & > [data-slot='alert-dialog-title'] {
+      grid-area: 1 / 1 / 2 / -1 !important;
+      margin: 0;
+      padding: 5px 8px;
+      background: linear-gradient(color-mix(in srgb,var(--primary-from) 62%,white),
+        var(--primary-from) 22%,var(--primary-to) 68%,var(--primary-from));
+      color: white;
+      font: bold 14px/20px var(--theme-ui-face, sans-serif);
+      text-shadow: 1px 1px 1px #00276a;
+      overflow-wrap: anywhere;
+    }
+    & > [data-slot='alert-dialog-description'] {
+      grid-area: 2 / 2 / 3 / -1 !important;
+      align-self: center;
+      margin: 0;
+      padding-inline-end: 14px;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+    & > [data-slot='alert-dialog-media'], &:not(:has(> [data-slot='alert-dialog-media'])):has(> [data-slot='alert-dialog-description'])::before {
+      grid-area: 2 / 1 / 3 / 2 !important;
+      margin: 0 0 0 12px;
+      background: transparent;
+    }
+    &:not(:has(> [data-slot='alert-dialog-media'])):has(> [data-slot='alert-dialog-description'])::before {
+      content: "";
+      width: 36px;
+      height: 36px;
+      background: var(--xp-confirm-icon, url("assets/icons/ui-help.svg")) center / contain no-repeat;
+    }
+  }
+  & > [data-slot='alert-dialog-footer'] {
+    display: flex !important;
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    padding-top: 0;
+    gap: 7px;
+    & > button { min-width: min(75px,100%); max-width: 100%; height: auto; min-height: 24px; white-space: normal; overflow-wrap: anywhere; }
+  }
+}
+
+/* Marketplace list views. Keep rich theme previews in their responsive grid. */
+:is(.mx-grid:not(:has(> .mx-theme-card)), .mx-feat, .mx-best, .mx-rows) {
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  & > :is(.mx-card,.mx-fcard,.mx-hit), & > .mx-rows__col > .mx-drow {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 6px 10px;
+    row-gap: 3px;
+    min-height: 0;
+    &:not(:first-child) { border-top: 1px solid var(--border-subtle); }
+    &:is(:hover,:focus-visible):not([aria-hidden='true']) { background: var(--sidebar-item-hover-bg); }
+    &:focus-visible { outline: 1px dotted currentColor; outline-offset: -2px; }
+  }
+  & > .mx-rows__col + .mx-rows__col { border-top: 1px solid var(--border-subtle); }
+  & > .mx-rows__col > .mx-drow::before { display: none; }
+  & .mx-fcard__desc { min-height: 0; margin-top: 0; }
+}
+.mx-grid > .mx-theme-card {
+  border: 1px solid var(--border-default);
+  border-radius: 2px;
+  padding: 8px;
+  gap: 6px;
+  box-shadow: none;
+  &:hover { border-color: var(--primary-from); }
+  & .mx-theme-card__stage { border-radius: 0; }
 }
