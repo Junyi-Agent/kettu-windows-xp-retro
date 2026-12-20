@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.5 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.6 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -1208,7 +1208,7 @@ html[data-theme='dark'] [data-slot='radio-group-item']:is([data-checked], [aria-
     linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
 }
 
-/* 1.7.5 · XP combo box. The control owns the outline, not the arrow. */
+/* 1.7.4 · XP combo box. The control owns the outline, not the arrow. */
 html[data-theme='light'] {
   --xp-select-paper: #fff;
   --xp-select-ink: #101010;
@@ -2301,7 +2301,7 @@ html[data-theme='dark'] :is([data-slot='dialog-content'], [data-slot='alert-dial
   border: 1px solid var(--border-subtle);
 }
 
-/* 1.7.5 · Luna scrollbar. Use the active palette for alternate XP schemes. */
+/* 1.7.3 · Luna scrollbar. Use the active palette for alternate XP schemes. */
 html[data-theme] {
   --xp-scroll-edge: color-mix(in srgb, var(--scrollbar-thumb) 61%, #274b93);
   --xp-scroll-high: #ffffff;
@@ -2570,7 +2570,7 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   border-radius: 0 !important;
 }
 
-/* 1.7.5 · Side panel caption. Keep the original buttons, hit targets and tooltips.
+/* 1.7.2 · Side panel caption. Keep the original buttons, hit targets and tooltips.
    Match Kettu's action names so the terminal dock and tab counter never change. */
 @media not (forced-colors: active) {
   [data-kettu-region='side-panel'] > .kp-head--tabs > .kp-head__tools > button.kp-tool:is(
@@ -2635,8 +2635,11 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
   }
 }
 
-/* 1.7.5 · Only the quote and copy actions under side-chat answers.
-   Keep the original buttons, icons and target sizes. */
+/* 1.7.6 · Only the quote and copy actions under side-chat answers.
+   Keep the original buttons and padding. Only hide their leading decorative icons. */
+.kc-acts > button.kc-act > :first-child:is(svg, img, picture, [aria-hidden='true'], span:has(> :is(svg, img))) {
+  display: none !important;
+}
 .kc-acts > button.kc-act {
   --xp-action-link: #000080;
   --xp-action-hover: #0000cf;
