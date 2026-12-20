@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="umb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9cf587"/><stop offset="100%" stop-color="#269420"/></linearGradient>
+    <linearGradient id="umb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7ac2ff"/><stop offset="100%" stop-color="#1956cc"/></linearGradient>
+    <radialGradient id="umh" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fff0d9"/><stop offset="100%" stop-color="#cc8352"/></radialGradient>
+  </defs>
+  <path d="M11 19.6c0-3.4 2.4-5.6 5.6-5.6s5.4 2.2 5.4 5.6Z" fill="url(#umb1)" stroke="#185c14" stroke-width="0.8"/>
+  <circle cx="16.4" cy="9.2" r="3.2" fill="url(#umh)" stroke="#8c542e" stroke-width="0.8"/>
+  <path d="M2.2 20c0-4.2 3-6.8 6.8-6.8s6.8 2.6 6.8 6.8Z" fill="url(#umb2)" stroke="#103685" stroke-width="0.9"/>
+  <circle cx="9" cy="8.2" r="3.9" fill="url(#umh)" stroke="#8c542e" stroke-width="0.85"/>
+</svg>

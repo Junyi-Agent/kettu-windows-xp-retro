@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <radialGradient id="uah" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fff0d9"/><stop offset="100%" stop-color="#cc8352"/></radialGradient>
+    <linearGradient id="uab" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7ac2ff"/><stop offset="100%" stop-color="#1956cc"/></linearGradient>
+  </defs>
+  <path d="M2.6 20c0-4.4 3.4-7.2 7.4-7.2s7.2 2.8 7.2 7.2Z" fill="url(#uab)" stroke="#103685" stroke-width="0.95"/>
+  <circle cx="10" cy="7.6" r="4.2" fill="url(#uah)" stroke="#8c542e" stroke-width="0.9"/>
+  <circle cx="18" cy="15.8" r="4.5" fill="#35b52e" stroke="#185c14" stroke-width="0.8"/>
+  <path d="M18 13.6v4.4M15.8 15.8h4.4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

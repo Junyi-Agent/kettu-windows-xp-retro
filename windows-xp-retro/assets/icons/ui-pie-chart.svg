@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="pcbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#69b5ff"/><stop offset="100%" stop-color="#1954cc"/></linearGradient>
+    <linearGradient id="pcbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c56cc"/><stop offset="100%" stop-color="#0d2e7d"/></linearGradient>
+    <linearGradient id="pcgn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#98f582"/><stop offset="100%" stop-color="#269420"/></linearGradient>
+    <linearGradient id="pcgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#299422"/><stop offset="100%" stop-color="#145910"/></linearGradient>
+    <linearGradient id="pcgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff099"/><stop offset="100%" stop-color="#eb9e14"/></linearGradient>
+    <linearGradient id="pcrd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff8c78"/><stop offset="100%" stop-color="#d42b1a"/></linearGradient>
+  </defs>
+  <ellipse cx="12" cy="18.2" rx="9.2" ry="3.6" fill="#0a204a" fill-opacity="0.22"/>
+  <path d="M3 10.6v3.4c0 3.2 4 5.8 9 5.8v-3.4c-5 0-9-2.6-9-5.8Z" fill="url(#pcbs)" stroke="#0d2a6e" stroke-width="0.6"/>
+  <path d="M12 16.4v3.4c5 0 9-2.6 9-5.8v-3.4c0 3.2-4 5.8-9 5.8Z" fill="url(#pcgs)" stroke="#144d10" stroke-width="0.6"/>
+  <path d="M12 10.6L12 4.8C7 4.8 3 7.4 3 10.6s4 5.8 9 5.8Z" fill="url(#pcbl)" stroke="#103685" stroke-width="0.75"/>
+  <path d="M12 10.6h9c0 3.2-4 5.8-9 5.8Z" fill="url(#pcgn)" stroke="#185c14" stroke-width="0.75"/>
+  <path d="M12 10.6V4.8c5 0 9 2.6 9 5.8Z" fill="url(#pcgd)" stroke="#9e6204" stroke-width="0.75"/>
+  <path d="M13 9.2l1.2-5c2.9.4 5.2 1.8 6 3.7Z" fill="url(#pcrd)" stroke="#8c180c" stroke-width="0.75"/>
+</svg>

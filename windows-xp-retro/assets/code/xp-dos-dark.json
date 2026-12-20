@@ -1,0 +1,52 @@
+{
+  "name": "XP Retro Borland DOS Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0b1536",
+    "editor.foreground": "#f5f5e0",
+    "editor.lineHighlightBackground": "#142454",
+    "editor.selectionBackground": "#275599"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#80ff80", "fontStyle": "italic" }
+    },
+    {
+      "name": "Keywords",
+      "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.expression"],
+      "settings": { "foreground": "#ffff66", "fontStyle": "bold" }
+    },
+    {
+      "name": "Strings",
+      "scope": ["string", "punctuation.definition.string", "constant.character.escape"],
+      "settings": { "foreground": "#7ef0ff" }
+    },
+    {
+      "name": "Numbers & Constants",
+      "scope": ["constant.numeric", "constant.language", "variable.other.enummember"],
+      "settings": { "foreground": "#ffb86c" }
+    },
+    {
+      "name": "Types & Classes",
+      "scope": ["entity.name.type", "entity.name.class", "support.type", "support.class", "entity.other.inherited-class"],
+      "settings": { "foreground": "#a6e6ff" }
+    },
+    {
+      "name": "Functions & Methods",
+      "scope": ["entity.name.function", "support.function", "meta.function-call"],
+      "settings": { "foreground": "#ffe082" }
+    },
+    {
+      "name": "Variables & Properties",
+      "scope": ["variable", "variable.other.property", "entity.other.attribute-name"],
+      "settings": { "foreground": "#f5f5e0" }
+    },
+    {
+      "name": "Tags",
+      "scope": ["entity.name.tag", "support.tag"],
+      "settings": { "foreground": "#ffff66" }
+    }
+  ]
+}

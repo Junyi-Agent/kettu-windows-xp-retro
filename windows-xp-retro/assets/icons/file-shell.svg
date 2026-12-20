@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="shwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#69abff"/><stop offset="50%" stop-color="#1f5ce0"/><stop offset="100%" stop-color="#0b369c"/></linearGradient>
+    <linearGradient id="shscr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#262b33"/><stop offset="100%" stop-color="#07080a"/></linearGradient>
+  </defs>
+  <ellipse cx="12.2" cy="20.4" rx="9" ry="1.4" fill="#0a204a" fill-opacity="0.24"/>
+  <rect x="2.5" y="4" width="19" height="15.5" rx="1.8" fill="url(#shscr)" stroke="#0f3282" stroke-width="0.95"/>
+  <rect x="2.5" y="4" width="19" height="4.2" rx="1.4" fill="url(#shwin)" stroke="#0f3282" stroke-width="0.8"/>
+  <path d="M3.8 5.2h12" stroke="#c8e2ff" stroke-width="0.7" stroke-linecap="round"/>
+  <rect x="17.8" y="4.8" width="2.4" height="2.4" rx=".5" fill="#e6452e" stroke="#ffffff" stroke-width="0.4"/>
+  <path d="M5.6 11.2l2.6 2-2.6 2M9.6 15.2h4.2" fill="none" stroke="#85f781" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

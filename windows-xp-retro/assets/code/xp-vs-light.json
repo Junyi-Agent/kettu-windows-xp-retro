@@ -1,0 +1,52 @@
+{
+  "name": "XP Visual Studio 2003 Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#000000",
+    "editor.lineHighlightBackground": "#eef4fc",
+    "editor.selectionBackground": "#b2d2ff"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#007000", "fontStyle": "italic" }
+    },
+    {
+      "name": "Keywords",
+      "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.expression"],
+      "settings": { "foreground": "#0000ff", "fontStyle": "bold" }
+    },
+    {
+      "name": "Strings",
+      "scope": ["string", "punctuation.definition.string", "constant.character.escape"],
+      "settings": { "foreground": "#a31515" }
+    },
+    {
+      "name": "Numbers & Constants",
+      "scope": ["constant.numeric", "constant.language", "variable.other.enummember"],
+      "settings": { "foreground": "#096958" }
+    },
+    {
+      "name": "Types & Classes",
+      "scope": ["entity.name.type", "entity.name.class", "support.type", "support.class", "entity.other.inherited-class"],
+      "settings": { "foreground": "#0e6b85" }
+    },
+    {
+      "name": "Functions & Methods",
+      "scope": ["entity.name.function", "support.function", "meta.function-call"],
+      "settings": { "foreground": "#6a1b9a" }
+    },
+    {
+      "name": "Variables & Properties",
+      "scope": ["variable", "variable.other.property", "entity.other.attribute-name"],
+      "settings": { "foreground": "#1e3a5f" }
+    },
+    {
+      "name": "Tags",
+      "scope": ["entity.name.tag", "support.tag"],
+      "settings": { "foreground": "#800000" }
+    }
+  ]
+}

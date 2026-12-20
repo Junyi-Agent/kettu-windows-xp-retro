@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="gtb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#c3d4eb"/><stop offset="100%" stop-color="#6982a6"/></linearGradient>
+    <linearGradient id="gtl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#80c2ff"/><stop offset="52%" stop-color="#286ae6"/><stop offset="100%" stop-color="#113d99"/></linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21" rx="7.6" ry="1.4" fill="#0a204a" fill-opacity="0.22"/>
+  <circle cx="12" cy="12" r="7.2" fill="url(#gtb)" stroke="#435a7a" stroke-width="0.9"/>
+  <path d="M12 2.4v2.8M12 18.8v2.8M2.4 12h2.8M18.8 12h2.8M5.2 5.2l2 2M16.8 16.8l2 2M18.8 5.2l-2 2M7.2 16.8l-2 2" stroke="#536d91" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="12" cy="12" r="6.4" fill="url(#gtb)" stroke="#435a7a" stroke-width="0.7"/>
+  <circle cx="12" cy="12" r="3.4" fill="url(#gtl)" stroke="#0f3480" stroke-width="0.85"/>
+  <circle cx="12" cy="12" r="1.4" fill="#eef6ff"/>
+  <path d="M7.6 7.8a5.5 5.5 0 0 1 6.5-1.4" fill="none" stroke="#ffffff" stroke-width="1.05" stroke-linecap="round"/>
+</svg>

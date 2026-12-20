@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="plyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#98f784"/><stop offset="52%" stop-color="#36b52f"/><stop offset="100%" stop-color="#176613"/></linearGradient>
+  </defs>
+  <path d="M6.2 4.2l13.2 7.8-13.2 7.8Z" fill="url(#plyg)" stroke="#145411" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M7.6 6.4l9.2 5.4" stroke="#dbffd4" stroke-width="0.9" stroke-linecap="round"/>
+</svg>

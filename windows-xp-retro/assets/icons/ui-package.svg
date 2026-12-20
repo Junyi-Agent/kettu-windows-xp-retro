@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="pxt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0a6"/><stop offset="100%" stop-color="#e3a024"/></linearGradient>
+    <linearGradient id="pxl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2be49"/><stop offset="100%" stop-color="#bd780c"/></linearGradient>
+    <linearGradient id="pxr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d6921c"/><stop offset="100%" stop-color="#8f5404"/></linearGradient>
+    <radialGradient id="pxcd" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#b8e4ff"/><stop offset="76%" stop-color="#f0c8ff"/><stop offset="100%" stop-color="#7fa4d1"/></radialGradient>
+  </defs>
+  <ellipse cx="12" cy="21" rx="8.6" ry="1.4" fill="#0a204a" fill-opacity="0.22"/>
+  <path d="M2.6 6.8L10.6 3l8 3.8v9.8l-8 3.8-8-3.8Z" fill="url(#pxl)" stroke="#7d4a04" stroke-width="0.85" stroke-linejoin="round"/>
+  <path d="M10.6 10.6l8-3.8v9.8l-8 3.8Z" fill="url(#pxr)" stroke="#7d4a04" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M2.6 6.8L10.6 3l8 3.8-8 3.8Z" fill="url(#pxt)" stroke="#8c5404" stroke-width="0.75" stroke-linejoin="round"/>
+  <circle cx="16.8" cy="15.8" r="5" fill="url(#pxcd)" stroke="#486387" stroke-width="0.85"/>
+  <circle cx="16.8" cy="15.8" r="1.45" fill="#ffffff" stroke="#486387" stroke-width="0.65"/>
+</svg>

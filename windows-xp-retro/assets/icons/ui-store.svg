@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs>
+    <linearGradient id="stwall" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fffdf2"/><stop offset="100%" stop-color="#dcd5c2"/></linearGradient>
+    <linearGradient id="stawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff8c78"/><stop offset="55%" stop-color="#de3822"/><stop offset="100%" stop-color="#9c1b0c"/></linearGradient>
+    <linearGradient id="stgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8e4ff"/><stop offset="100%" stop-color="#2c7be0"/></linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21" rx="8.8" ry="1.4" fill="#0a204a" fill-opacity="0.22"/>
+  <rect x="3.8" y="9.6" width="16.4" height="10.4" rx=".8" fill="url(#stwall)" stroke="#5c6f8c" stroke-width="0.9"/>
+  <rect x="6" y="12.2" width="5.6" height="5" rx=".6" fill="url(#stgl)" stroke="#1b4d91" stroke-width="0.7"/>
+  <rect x="13.4" y="12.2" width="4.4" height="7.8" rx=".6" fill="#d9a14a" stroke="#7d510b" stroke-width="0.75"/>
+  <path d="M2.6 9.8l1.6-5.6h15.6l1.6 5.6Z" fill="url(#stawn)" stroke="#8c180a" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M7.6 4.2L6.8 9.8h3.4l.4-5.6ZM13.8 4.2l.4 5.6h3.4l-.8-5.6Z" fill="#ffffff" fill-opacity="0.88"/>
+</svg>

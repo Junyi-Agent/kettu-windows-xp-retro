@@ -1,0 +1,52 @@
+{
+  "name": "XP Royale Noir Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#141820",
+    "editor.foreground": "#e6ecf5",
+    "editor.lineHighlightBackground": "#1e2533",
+    "editor.selectionBackground": "#274375"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#6cc670", "fontStyle": "italic" }
+    },
+    {
+      "name": "Keywords",
+      "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.expression"],
+      "settings": { "foreground": "#6cb6ff", "fontStyle": "bold" }
+    },
+    {
+      "name": "Strings",
+      "scope": ["string", "punctuation.definition.string", "constant.character.escape"],
+      "settings": { "foreground": "#f2a679" }
+    },
+    {
+      "name": "Numbers & Constants",
+      "scope": ["constant.numeric", "constant.language", "variable.other.enummember"],
+      "settings": { "foreground": "#b8d7a3" }
+    },
+    {
+      "name": "Types & Classes",
+      "scope": ["entity.name.type", "entity.name.class", "support.type", "support.class", "entity.other.inherited-class"],
+      "settings": { "foreground": "#5bd4be" }
+    },
+    {
+      "name": "Functions & Methods",
+      "scope": ["entity.name.function", "support.function", "meta.function-call"],
+      "settings": { "foreground": "#e6d687" }
+    },
+    {
+      "name": "Variables & Properties",
+      "scope": ["variable", "variable.other.property", "entity.other.attribute-name"],
+      "settings": { "foreground": "#b8d4ff" }
+    },
+    {
+      "name": "Tags",
+      "scope": ["entity.name.tag", "support.tag"],
+      "settings": { "foreground": "#73b9ff" }
+    }
+  ]
+}

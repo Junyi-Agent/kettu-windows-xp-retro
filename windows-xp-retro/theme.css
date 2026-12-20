@@ -1,0 +1,2323 @@
+/* Windows XP Retro (Luna Blue & Royale Noir) v1.6.0 for Kettu — Format 2 Stylesheet
+ * v1.6.0 fix: adds message-agent-* geometry tokens (14px/10px padding, 1px border, 3px radius),
+ * XP SP2 ivory-white document card styling on .ks-answer .ui-ansc__card, and bordered inline code.
+ */
+
+/* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
+[data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
+  padding-left: var(--sheet-gap) !important;
+}
+
+/* --- 1. Authentic XP Window Frames (Rounded Top ONLY, Sharp 0px Bottom) --- */
+[data-kettu-region='sheet'],
+[data-kettu-region='side-panel'],
+[data-kettu-region='bottom-dock'],
+[data-kettu-region='settings'],
+[data-kettu-slot='dialog'] {
+  border: 3px solid var(--primary-from) !important;
+  border-radius: calc(var(--radius) * 2.6) calc(var(--radius) * 2.6) 0 0 !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary-from) 38%, #ffffff),
+    0 0 0 1px var(--primary-ring),
+    0 6px 18px rgb(0 18 64 / 32%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-region='sheet'],
+html[data-theme='dark'] [data-kettu-region='side-panel'],
+html[data-theme='dark'] [data-kettu-region='bottom-dock'],
+html[data-theme='dark'] [data-kettu-region='settings'],
+html[data-theme='dark'] [data-kettu-slot='dialog'] {
+  border: 3px solid color-mix(in srgb, var(--primary-from) 88%, #4d86e8) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 22%),
+    0 0 0 1px #081226,
+    0 10px 26px rgb(0 0 0 / 56%) !important;
+}
+
+/* Keep sheet thread scroller transparent so Bliss thread backdrop shines through */
+[data-kettu-region='thread'] .ks-thread__slot {
+  background: transparent;
+}
+
+/* --- 2. Iconic Cylindrical Glossy Windows XP Title Bar --- */
+[data-kettu-region='topbar'] {
+  --text-primary: #ffffff;
+  --text-secondary: #e8f2ff;
+  --text-tertiary: #cfe2ff;
+  --icon-default: #ffffff;
+  --foreground: #ffffff;
+  --muted-foreground: #e8f2ff;
+  --ink: #ffffff;
+  --text: #f0f6ff;
+  --muted: #dcebff;
+  --shell-ink: #ffffff;
+  --shell-row: #ffffff;
+  --shell-text: #f0f6ff;
+  --shell-muted: #dcebff;
+  --button-ghost-fg: #ffffff;
+  --button-ghost-hover-bg: rgb(255 255 255 / 24%);
+  --bg-hover: rgb(255 255 255 / 22%);
+  --hover: rgb(255 255 255 / 22%);
+  --accent: rgb(255 255 255 / 22%);
+  --shell-hover: rgb(255 255 255 / 22%);
+  --tab-fg: #e8f2ff;
+  --tab-hover-fg: #ffffff;
+  color: #ffffff !important;
+  border-top-left-radius: calc(var(--radius) * 1.6);
+  border-top-right-radius: calc(var(--radius) * 1.6);
+  border-bottom: 2px solid color-mix(in srgb, var(--primary-to) 72%, #000000) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 36%, #ffffff) 0%,
+    color-mix(in srgb, var(--primary-from) 76%, #ffffff) 11%,
+    var(--primary-from) 28%,
+    var(--primary-to) 56%,
+    var(--primary-from) 86%,
+    color-mix(in srgb, var(--primary-to) 62%, #000000) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    inset 0 -1px 0 rgb(0 0 0 / 32%) !important;
+  text-shadow: 0 1px 1px rgb(0 16 64 / 72%);
+}
+
+[data-kettu-region='topbar'] :is(.ks-title, .ks-crumb, .ks-chip, .ks-title-more, .kp-tool, .ui-as-icon-btn),
+[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost'],
+[data-kettu-region='topbar'] button:not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-kettu-slot='tab']) {
+  color: #ffffff !important;
+}
+
+[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='outline'],
+[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='secondary'] {
+  color: var(--button-outline-fg) !important;
+  text-shadow: none;
+}
+
+[data-kettu-region='topbar'] [data-kettu-slot='tab'][data-active],
+[data-kettu-region='topbar'] [data-kettu-slot='tab'][data-selected],
+[data-kettu-region='topbar'] [data-kettu-slot='tab'][aria-selected='true'] {
+  color: var(--tab-active-fg) !important;
+  text-shadow: none !important;
+}
+
+[data-kettu-region='topbar'] :is(.ui-as-icon-btn, .kp-tool):hover,
+[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost']:hover {
+  background: rgb(255 255 255 / 24%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 58%),
+    0 1px 2px rgb(0 0 0 / 24%) !important;
+}
+
+/* --- 3. Aligned 54px Top Cap + True XP Explorer Task Pane + Luna Taskbar Footer --- */
+html[data-theme='light'] [data-kettu-region='sidebar'] {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--primary-from) 36%, #ffffff) 0%,
+      color-mix(in srgb, var(--primary-from) 76%, #ffffff) 6px,
+      var(--primary-from) 16px,
+      var(--primary-to) 32px,
+      var(--primary-from) 46px,
+      color-mix(in srgb, var(--primary-to) 70%, #000000) 54px,
+      transparent 54px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--primary-from) 50%, #99b9f0) 54px,
+      color-mix(in srgb, var(--primary-from) 58%, #83a3e8) 58%,
+      color-mix(in srgb, var(--primary-to) 62%, #7f91e0) 100%
+    ) !important;
+  border-right: 2px solid var(--primary-ring) !important;
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 38%);
+}
+
+html[data-theme='dark'] [data-kettu-region='sidebar'] {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--primary-from) 42%, #ffffff) 0%,
+      color-mix(in srgb, var(--primary-from) 78%, #ffffff) 6px,
+      var(--primary-from) 16px,
+      var(--primary-to) 32px,
+      var(--primary-from) 46px,
+      color-mix(in srgb, var(--primary-to) 68%, #000000) 54px,
+      transparent 54px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-sidebar) 84%, var(--primary-from)) 54px,
+      var(--bg-sidebar) 65%,
+      color-mix(in srgb, var(--bg-sidebar) 82%, #000000) 100%
+    ) !important;
+  border-right: 2px solid color-mix(in srgb, var(--primary-from) 78%, var(--border-strong)) !important;
+}
+
+/* Keep macOS corner controls snugly centered inside the 54px Luna top strip */
+[data-kettu-region='sidebar'] > .ui-as-side__head[data-chrome='mac'] {
+  height: 46px !important;
+  padding-top: 8px !important;
+  align-items: center;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__head,
+[data-kettu-region='workbench'] .ui-as-corner {
+  --icon-default: #ffffff;
+  --muted: #e6f0ff;
+  --ink: #ffffff;
+  --text: #ffffff;
+  --hover: rgb(255 255 255 / 22%);
+  color: #ffffff;
+}
+
+[data-kettu-region='workbench'] .ui-as-corner .ui-as-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px !important;
+  color: #ffffff !important;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__head .ui-as-icon-btn:hover,
+[data-kettu-region='workbench'] .ui-as-corner .ui-as-icon-btn:hover {
+  background: rgb(255 255 255 / 22%) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%);
+}
+
+/* White-bordered XP Explorer Task Boxes inside the blue left pane */
+html[data-theme='light'] [data-kettu-region='sidebar'] .ui-as-side__ws,
+html[data-theme='light'] [data-kettu-region='sidebar'] .ui-as-side__nav > .ui-as-side__group,
+html[data-theme='light'] [data-kettu-region='sidebar'] .kettu-side-list {
+  background: #e8efff !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 4px !important;
+  padding: 4px !important;
+  margin: 6px 6px !important;
+  box-shadow: 0 2px 5px rgb(0 20 80 / 24%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-region='sidebar'] .ui-as-side__ws,
+html[data-theme='dark'] [data-kettu-region='sidebar'] .ui-as-side__nav > .ui-as-side__group,
+html[data-theme='dark'] [data-kettu-region='sidebar'] .kettu-side-list {
+  background: #1b2233 !important;
+  border: 1px solid #3c4f75 !important;
+  border-radius: 4px !important;
+  padding: 4px !important;
+  margin: 6px 6px !important;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 35%) !important;
+}
+
+/* Collapsible Explorer group header bar — beats affect.css (0,4,0) */
+html[data-theme='light'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-group'] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px 9px;
+  border-radius: 3px 3px 0 0;
+  border: 1px solid rgb(255 255 255 / 90%);
+  color: var(--sidebar-group-fg) !important;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--bg-sidebar) 55%, #ffffff) 64%,
+    color-mix(in srgb, var(--primary-from) 34%, var(--bg-sidebar)) 100%
+  ) !important;
+  box-shadow: 0 1px 2px rgb(0 28 96 / 16%);
+}
+
+html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-group'] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px 9px;
+  border-radius: 3px 3px 0 0;
+  border: 1px solid rgb(255 255 255 / 16%);
+  color: var(--sidebar-group-fg) !important;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--primary-from) 44%, var(--bg-sidebar)) 0%,
+    color-mix(in srgb, var(--bg-sidebar) 88%, #000000) 100%
+  ) !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 32%);
+}
+
+/* Active sidebar item: Iconic XP Selection Blue (#316ac5) + crisp white text */
+html[data-theme='light'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'],
+html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--sidebar-item-active-bg) 82%, #ffffff) 0%,
+    var(--sidebar-item-active-bg) 48%,
+    color-mix(in srgb, var(--sidebar-item-active-bg) 84%, #000000) 100%
+  ) !important;
+  color: var(--sidebar-item-active-fg) !important;
+  border: 1px solid color-mix(in srgb, var(--sidebar-item-active-bg) 68%, #000000) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 38%),
+    0 1px 2px rgb(0 20 68 / 22%) !important;
+}
+
+html[data-theme='light'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'] :not(.kettu-draft-tag),
+html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item'][aria-current='page'] :not(.kettu-draft-tag) {
+  color: var(--sidebar-item-active-fg);
+}
+
+/* Authentic XP sticky-note Draft badge across all sidebar rows (selected & unselected) */
+html[data-theme='light'] [data-kettu-region='sidebar'] .kettu-draft-tag {
+  background: #ffffe1 !important;
+  color: #07193d !important;
+  border: 1px solid #8a7b3b !important;
+  border-radius: 2px !important;
+  font-weight: 600;
+}
+
+html[data-theme='dark'] [data-kettu-region='sidebar'] .kettu-draft-tag {
+  background: #3b3520 !important;
+  color: #fff4c2 !important;
+  border: 1px solid #8c7b3e !important;
+  border-radius: 2px !important;
+  font-weight: 600;
+}
+
+/* Replace hardcoded flat blue macOS project folders everywhere with 3D golden XP folders */
+svg.kettu-project-folder {
+  background: url("assets/icons/folder.svg") center / contain no-repeat !important;
+}
+
+svg.kettu-project-folder[data-repo='true'] {
+  background: url("assets/icons/folder-git.svg") center / contain no-repeat !important;
+}
+
+svg.kettu-project-folder > * {
+  opacity: 0 !important;
+}
+
+html[data-theme='light'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item']:hover:not([aria-current='page']),
+html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-item']:hover:not([aria-current='page']) {
+  background: var(--sidebar-item-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-from) 42%, transparent);
+}
+
+/* Authentic Luna Blue XP Taskbar Footer + Iconic Green Start User Button */
+[data-kettu-region='sidebar'] > .ui-as-side__foot {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 38%, #ffffff) 0%,
+    var(--primary-from) 16%,
+    var(--primary-to) 84%,
+    color-mix(in srgb, var(--primary-to) 65%, #000000) 100%
+  ) !important;
+  border-top: 1px solid color-mix(in srgb, var(--primary-from) 60%, #ffffff) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%);
+  color: #ffffff !important;
+  --icon-default: #ffffff;
+  --ink: #ffffff;
+  --muted: #e8f2ff;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-user {
+  background: linear-gradient(180deg, #74d962 0%, #42b03c 26%, #2f8c29 82%, #236e1e 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #164f13 !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 58%),
+    0 1px 2px rgb(0 0 0 / 32%) !important;
+  text-shadow: 0 1px 1px rgb(0 40 0 / 60%);
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-user * {
+  color: #ffffff !important;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-user:hover {
+  background: linear-gradient(180deg, #86e675 0%, #4ec247 26%, #369e2f 82%, #297d23 100%) !important;
+  box-shadow:
+    inset 0 0 0 1.5px #ffe27a,
+    inset 0 1px 0 rgb(255 255 255 / 62%) !important;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-icon-btn {
+  color: #ffffff !important;
+  border-radius: 3px !important;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-icon-btn:hover {
+  background: rgb(255 255 255 / 22%) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 48%);
+}
+
+/* --- 4. Right Side Panel Header & Usage Page Header (True XP Blue Titlebars) --- */
+[data-kettu-region='side-panel'] .kp-head {
+  --text-primary: #ffffff;
+  --text-secondary: #e8f2ff;
+  --icon-default: #ffffff;
+  --ink: #ffffff;
+  --muted: #e8f2ff;
+  --hover: rgb(255 255 255 / 22%);
+  color: #ffffff !important;
+  border-top-left-radius: calc(var(--radius) * 1.4);
+  border-top-right-radius: calc(var(--radius) * 1.4);
+  border-bottom: 2px solid color-mix(in srgb, var(--primary-to) 72%, #000000) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 36%, #ffffff) 0%,
+    color-mix(in srgb, var(--primary-from) 76%, #ffffff) 11%,
+    var(--primary-from) 28%,
+    var(--primary-to) 56%,
+    var(--primary-from) 86%,
+    color-mix(in srgb, var(--primary-to) 62%, #000000) 100%
+  ) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 50%) !important;
+}
+
+[data-kettu-region='side-panel'] .kp-head .ui-as-icon-btn,
+[data-kettu-region='side-panel'] .kp-head .kp-tool {
+  color: #ffffff !important;
+}
+
+[data-kettu-region='side-panel'] .kp-head [data-kettu-slot='tab']:not([data-active]):not([data-selected]):not([aria-selected='true']) {
+  background: rgb(255 255 255 / 16%) !important;
+  color: #f0f6ff !important;
+  border: 1px solid rgb(255 255 255 / 28%) !important;
+  border-radius: 3px 3px 0 0 !important;
+}
+
+html[data-theme='light'] [data-kettu-region='side-panel'] .kp-head [data-kettu-slot='tab']:is([data-active], [data-selected], [aria-selected='true']),
+html[data-theme='light'] [data-kettu-region='topbar'] [data-kettu-slot='tab']:is([data-active], [data-selected], [aria-selected='true']) {
+  --text-primary: #000000;
+  --text-secondary: #1e3254;
+  --ink: #000000;
+  --text: #000000;
+  --muted: #24344d;
+  --icon-default: #000000;
+  --pane-tab-ink-active: #000000;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfe 62%, var(--bg-app) 100%) !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+  border: 1px solid #919b9c !important;
+  border-bottom-color: var(--bg-app) !important;
+  border-radius: 3px 3px 0 0 !important;
+  box-shadow:
+    inset 0 3px 0 #ffc73c,
+    inset 0 1px 0 #e68b2c !important;
+}
+
+html[data-theme='light'] [data-kettu-region='side-panel'] .kp-head [data-kettu-slot='tab']:is([data-active], [data-selected], [aria-selected='true']) :not(svg):not(path):not(rect):not(circle):not(polygon):not(line),
+html[data-theme='light'] [data-kettu-region='topbar'] [data-kettu-slot='tab']:is([data-active], [data-selected], [aria-selected='true']) :not(svg):not(path):not(rect):not(circle):not(polygon):not(line) {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme='dark'] [data-kettu-region='side-panel'] .kp-head [data-kettu-slot='tab']:is([data-active], [data-selected], [aria-selected='true']),
+html[data-theme='dark'] [data-kettu-region='topbar'] [data-kettu-slot='tab']:is([data-active], [data-selected], [aria-selected='true']) {
+  --text-primary: #eef2fa;
+  --ink: #eef2fa;
+  --text: #eef2fa;
+  --pane-tab-ink-active: #eef2fa;
+  background: var(--bg-app) !important;
+  color: #eef2fa !important;
+  text-shadow: none !important;
+  border: 1px solid #4d6085 !important;
+  border-bottom-color: var(--bg-app) !important;
+  border-radius: 3px 3px 0 0 !important;
+  box-shadow: inset 0 3px 0 #f5a623 !important;
+}
+
+/* Usage page glossy Luna header bar + beige toolbar strip */
+.k-u .k-u__bar {
+  --text-primary: #ffffff;
+  --text-secondary: #e8f2ff;
+  --ink: #ffffff;
+  --muted: #e8f2ff;
+  --icon-default: #ffffff;
+  color: #ffffff !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--primary-to) 72%, #000000) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 36%, #ffffff) 0%,
+    color-mix(in srgb, var(--primary-from) 76%, #ffffff) 11%,
+    var(--primary-from) 28%,
+    var(--primary-to) 56%,
+    var(--primary-from) 86%,
+    color-mix(in srgb, var(--primary-to) 62%, #000000) 100%
+  ) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 50%);
+  text-shadow: 0 1px 1px rgb(0 16 64 / 72%);
+}
+
+.k-u .k-u__bar .k-u__title {
+  color: #ffffff !important;
+}
+
+.k-u .k-u__bar :is(button, .k-u-pick, .ui-segc) {
+  text-shadow: none;
+}
+
+.k-u .k-u__toolbar {
+  background: var(--bg-app) !important;
+  border-bottom: 1px solid var(--border-default) !important;
+}
+
+/* --- 5. Settings Dialog: XP Blue Titlebar + Control Panel Rail + GroupBox Cards --- */
+[data-kettu-region='settings'] {
+  padding-top: 38px !important;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--primary-from) 36%, #ffffff) 0%,
+      color-mix(in srgb, var(--primary-from) 76%, #ffffff) 5px,
+      var(--primary-from) 13px,
+      var(--primary-to) 26px,
+      var(--primary-from) 34px,
+      color-mix(in srgb, var(--primary-to) 65%, #000000) 38px,
+      var(--bg-app) 38px
+    ) !important;
+}
+
+[data-kettu-region='settings'] > [data-kettu-region='settings-nav'] {
+  border-top: 1px solid color-mix(in srgb, var(--primary-to) 75%, #000000);
+  border-right: 1.5px solid var(--border-default) !important;
+  background: #dce7fc !important;
+}
+
+html[data-theme='dark'] [data-kettu-region='settings'] > [data-kettu-region='settings-nav'] {
+  background: #161d2b !important;
+}
+
+[data-kettu-region='settings'] > [data-kettu-region='settings-body'] {
+  border-top: 1px solid color-mix(in srgb, var(--primary-to) 75%, #000000);
+  background: var(--bg-app) !important;
+}
+
+/* Crisp raised red XP Close button in Settings */
+.kettu-settings .kettu-settings__close {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 3px !important;
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #f27a66 0%, #dc442d 48%, #b02112 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    0 1px 2px rgb(0 0 0 / 32%) !important;
+}
+
+.kettu-settings .kettu-settings__close:hover {
+  background: linear-gradient(180deg, #ff8f7d 0%, #ea5038 48%, #c42b1c 100%) !important;
+}
+
+/* Kill modern iOS rounded settings cards -> Crisp XP GroupBox containers */
+html[data-theme='light'] .kettu-settings .ui-sg-card {
+  border-radius: 3px !important;
+  border: 1px solid #c4bfb0 !important;
+  background: #f8f7f1 !important;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    0 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] .kettu-settings .ui-sg-card {
+  border-radius: 3px !important;
+  border: 1px solid #3f4d69 !important;
+  background: #222838 !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 8%) !important;
+}
+
+/* Kill modern rounded inputs -> Classic XP sunken text wells */
+html[data-theme='light'] :is(.kettu-settings__search, .ui-sg-input, .ui-sg-url) {
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='dark'] :is(.kettu-settings__search, .ui-sg-input, .ui-sg-url) {
+  border-radius: 2px !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 38%) !important;
+}
+
+/* --- 6. Classic XP 3D Beveled Buttons & Amber Hover Halo --- */
+html[data-theme='light'] [data-kettu-slot='button'][data-variant='outline'],
+html[data-theme='light'] [data-kettu-slot='button'][data-variant='secondary'] {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ea 58%, #e2dfd1 100%) !important;
+  border: 1px solid var(--button-outline-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 -1px 0 rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-slot='button'][data-variant='outline'],
+html[data-theme='dark'] [data-kettu-slot='button'][data-variant='secondary'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--button-outline-bg) 80%, #ffffff) 0%,
+    var(--button-outline-bg) 55%,
+    color-mix(in srgb, var(--button-outline-bg) 82%, #000000) 100%
+  ) !important;
+  border: 1px solid var(--button-outline-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    inset 0 -1px 0 rgb(0 0 0 / 36%) !important;
+}
+
+[data-kettu-slot='button'][data-variant='outline']:hover:not(:disabled),
+[data-kettu-slot='button'][data-variant='secondary']:hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1.5px #f5a623,
+    inset 0 1px 0 rgb(255 255 255 / 76%) !important;
+}
+
+[data-kettu-slot='button'][data-variant='outline']:active:not(:disabled),
+[data-kettu-slot='button'][data-variant='secondary']:active:not(:disabled) {
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 28%) !important;
+}
+
+[data-kettu-slot='button'][data-variant='default'] {
+  border: 1px solid var(--primary-ring) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 68%, #ffffff) 0%,
+    var(--primary-from) 26%,
+    var(--primary-to) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 48%),
+    0 1px 2px rgb(0 0 0 / 22%) !important;
+}
+
+[data-kettu-slot='button'][data-variant='default']:hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1.5px #f5a623,
+    inset 0 1px 0 rgb(255 255 255 / 55%) !important;
+}
+
+[data-kettu-slot='button'][data-variant='destructive'] {
+  border: 1px solid #7a150b !important;
+  background: linear-gradient(180deg, #f27a66 0%, #dc442d 44%, #b02112 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 46%),
+    0 1px 2px rgb(0 0 0 / 24%) !important;
+}
+
+/* --- 7. Iconic XP Green "Start" Send Button (chunky beveled XP arrow, disabled & stop states) --- */
+[data-kettu-slot='composer-send'] > svg {
+  opacity: 0 !important;
+}
+
+[data-kettu-region='composer'] [data-kettu-slot='composer-send']:not(:disabled):not([data-stop]),
+[data-kettu-slot='composer-send']:not(:disabled):not([data-stop]) {
+  color: #ffffff !important;
+  border: 1px solid #165213 !important;
+  border-radius: calc(var(--radius) * 1.4) !important;
+  background:
+    url("assets/icons/ui-send-arrow.svg") center / 16px 16px no-repeat,
+    linear-gradient(180deg, #7be067 0%, #44b53e 42%, #2b8a26 78%, #1f6b1b 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 65%),
+    inset 0 -1px 0 rgb(0 0 0 / 26%),
+    0 2px 4px rgb(0 0 0 / 26%) !important;
+  text-shadow: 0 1px 1px rgb(0 38 0 / 60%);
+}
+
+[data-kettu-region='composer'] [data-kettu-slot='composer-send']:not(:disabled):not([data-stop]):hover,
+[data-kettu-slot='composer-send']:not(:disabled):not([data-stop]):hover {
+  background:
+    url("assets/icons/ui-send-arrow.svg") center / 16px 16px no-repeat,
+    linear-gradient(180deg, #8ceb78 0%, #4ec447 42%, #32992c 78%, #247a1f 100%) !important;
+  box-shadow:
+    inset 0 0 0 1.5px #ffe27a,
+    inset 0 1px 0 rgb(255 255 255 / 68%) !important;
+}
+
+[data-kettu-region='composer'] [data-kettu-slot='composer-send']:not(:disabled):not([data-stop]):active,
+[data-kettu-slot='composer-send']:not(:disabled):not([data-stop]):active {
+  background:
+    url("assets/icons/ui-send-arrow.svg") center / 16px 16px no-repeat,
+    linear-gradient(180deg, #21661d 0%, #2f852a 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 34%) !important;
+}
+
+/* Disabled Send button: muted XP sage-green square with matching chunky arrow */
+[data-kettu-region='composer'] [data-kettu-slot='composer-send']:disabled,
+[data-kettu-slot='composer-send']:disabled {
+  border-radius: 4px !important;
+  border: 1px solid #6e8f6b !important;
+  background:
+    url("assets/icons/ui-send-arrow-disabled.svg") center / 16px 16px no-repeat,
+    linear-gradient(180deg, #e5f2e4 0%, #c6dec4 100%) !important;
+  color: #2d5e2a !important;
+  opacity: 0.85 !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-slot='composer-send']:disabled {
+  border-color: #3f633e !important;
+  background:
+    url("assets/icons/ui-send-arrow-disabled-dark.svg") center / 16px 16px no-repeat,
+    linear-gradient(180deg, #283b27 0%, #1c2b1b 100%) !important;
+  color: #93bd90 !important;
+}
+
+[data-kettu-region='composer'] [data-kettu-slot='composer-send'][data-stop],
+[data-kettu-slot='composer-send'][data-stop] {
+  color: #ffffff !important;
+  border: 1px solid #7a150b !important;
+  border-radius: calc(var(--radius) * 1.4) !important;
+  background:
+    url("assets/icons/ui-stop-square.svg") center / 14px 14px no-repeat,
+    linear-gradient(180deg, #f27a66 0%, #dc442d 48%, #b02112 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 48%),
+    0 2px 4px rgb(0 0 0 / 28%) !important;
+  text-shadow: 0 1px 1px rgb(64 0 0 / 55%);
+}
+
+/* --- 8. XP Control Panel Property Tabs & Segmented Controls (Orange Top Stripe) --- */
+[data-kettu-slot='tabs'] {
+  border-bottom: 1px solid var(--border-default);
+}
+
+[data-kettu-slot='tab']:hover:not([data-active]):not([data-selected]):not([aria-selected='true']) {
+  box-shadow: inset 0 3px 0 color-mix(in srgb, #f59b23 78%, transparent) !important;
+}
+
+[data-kettu-slot='tab'][data-active],
+[data-kettu-slot='tab'][data-selected],
+[data-kettu-slot='tab'][aria-selected='true'] {
+  border: 1px solid var(--border-default) !important;
+  border-bottom-color: var(--tab-active-bg) !important;
+  box-shadow:
+    inset 0 3px 0 #f59b23,
+    0 -1px 2px rgb(0 0 0 / 8%) !important;
+}
+
+/* Kill modern capsule segmented controls -> Recessed XP tracks + Orange-topped thumbs */
+.ui-segc,
+[data-slot='toggle-group'] {
+  border-radius: 3px !important;
+  border: 1px solid var(--border-default) !important;
+  background: var(--tab-track-bg) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 10%) !important;
+}
+
+html[data-theme='light'] [data-slot='segmented-thumb'] {
+  border-radius: 2px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f2e8 65%, #e1ddd0 100%) !important;
+  box-shadow: inset 0 2.5px 0 #f59b23 !important;
+}
+
+html[data-theme='dark'] [data-slot='segmented-thumb'] {
+  border-radius: 2px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #323c52 0%, #242b3d 100%) !important;
+  box-shadow: inset 0 2.5px 0 #f5a623 !important;
+}
+
+/* --- 9. Recessed XP Text Box Composer Writing Well & Tray --- */
+[data-kettu-region='composer'] .ui-ccc__write {
+  border: 1.5px solid var(--composer-border) !important;
+  border-radius: var(--composer-radius) !important;
+  box-shadow:
+    inset 1px 1px 3px rgb(0 0 0 / 12%),
+    0 1px 0 rgb(255 255 255 / 50%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-region='composer'] .ui-ccc__write {
+  box-shadow:
+    inset 1px 1px 4px rgb(0 0 0 / 45%),
+    0 1px 0 rgb(255 255 255 / 6%) !important;
+}
+
+[data-kettu-slot='composer-tray'] {
+  border: 1.5px solid var(--border-default) !important;
+  border-bottom: none !important;
+  background: var(--composer-tray-bg) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
+}
+
+/* --- 10. Messages, Code Blocks, Classic XP Menus, Tooltips, Switches & Scrollbars --- */
+html[data-theme='light'] [data-kettu-slot='message-user-bubble'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--message-user-bg) 72%, #ffffff) 0%,
+    var(--message-user-bg) 100%
+  ) !important;
+  border: 1.5px solid var(--message-user-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    2px 2px 0 rgb(0 38 110 / 12%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-slot='message-user-bubble'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--message-user-bg) 80%, #ffffff) 0%,
+    var(--message-user-bg) 100%
+  ) !important;
+  border: 1.5px solid var(--message-user-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    2px 2px 0 rgb(0 0 0 / 32%) !important;
+}
+
+/* Crisp XP SP2 document-card polish for agent replies (padding driven by --message-agent-padding-*) */
+html[data-theme='light'] .ks-answer .ui-ansc__card {
+  background: linear-gradient(180deg, #ffffff 0%, var(--message-agent-bg) 100%) !important;
+  border: 1px solid var(--message-agent-border) !important;
+  border-radius: var(--message-agent-radius) !important;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    2px 2px 0 rgb(0 38 110 / 10%) !important;
+}
+
+html[data-theme='dark'] .ks-answer .ui-ansc__card {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--message-agent-bg) 88%, #ffffff) 0%,
+    var(--message-agent-bg) 100%
+  ) !important;
+  border: 1px solid var(--message-agent-border) !important;
+  border-radius: var(--message-agent-radius) !important;
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 10%),
+    2px 2px 0 rgb(0 0 0 / 32%) !important;
+}
+
+/* Crisp bordered XP inline code chips inside messages */
+html[data-theme='light'] .ks-thread .markdown :not(pre) > code {
+  border: 1px solid #c4bfb0 !important;
+  border-radius: 2px !important;
+  background: #f3f0e4 !important;
+  padding: 1px 5px;
+}
+
+html[data-theme='dark'] .ks-thread .markdown :not(pre) > code {
+  border: 1px solid #3c4b66 !important;
+  border-radius: 2px !important;
+  background: #262d3f !important;
+  padding: 1px 5px;
+}
+
+[data-kettu-slot='code-block'] {
+  border: 1.5px solid var(--code-block-border) !important;
+  box-shadow:
+    inset 1px 1px 2px rgb(0 0 0 / 8%),
+    2px 2px 0 rgb(0 0 0 / 8%) !important;
+}
+
+html[data-theme='light'] [data-kettu-slot='code-block-header'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--code-block-header-bg) 72%, #ffffff) 0%,
+    var(--code-block-header-bg) 100%
+  ) !important;
+  border-bottom: 1px solid var(--code-block-border) !important;
+}
+
+html[data-theme='dark'] [data-kettu-slot='code-block-header'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--code-block-header-bg) 82%, #ffffff) 0%,
+    var(--code-block-header-bg) 100%
+  ) !important;
+  border-bottom: 1px solid var(--code-block-border) !important;
+}
+
+/* Sharp classic XP context menus & popovers */
+html[data-theme='light'] [data-kettu-slot='popover'],
+html[data-theme='light'] .ui-as-menu,
+html[data-theme='light'] .ui-ccc__menu-panel {
+  border-radius: 2px !important;
+  border: 1.5px solid #003c74 !important;
+  background: #ffffff !important;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    3px 3px 0 rgb(0 0 0 / 24%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-slot='popover'],
+html[data-theme='dark'] .ui-as-menu,
+html[data-theme='dark'] .ui-ccc__menu-panel {
+  border-radius: 2px !important;
+  border: 1.5px solid #5b76a8 !important;
+  background: #1d2333 !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 48%) !important;
+}
+
+/* Crisp retro square Jump-to-bottom button */
+.ks-jump,
+[data-slot='message-scroller-button'] {
+  border-radius: 3px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e1d5 100%) !important;
+  color: var(--text-primary) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    2px 2px 0 rgb(0 0 0 / 16%) !important;
+}
+
+html[data-theme='dark'] .ks-jump,
+html[data-theme='dark'] [data-slot='message-scroller-button'] {
+  background: linear-gradient(180deg, #323c52 0%, #202636 100%) !important;
+}
+
+[data-kettu-slot='tooltip'] {
+  background: var(--tooltip-bg) !important;
+  color: var(--tooltip-fg) !important;
+  border: 1px solid var(--tooltip-border) !important;
+  border-radius: 2px !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 30%) !important;
+}
+
+[data-kettu-slot='toast'] {
+  border: 1.5px solid color-mix(in srgb, var(--primary-from) 75%, #ffffff) !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    3px 3px 0 rgb(0 0 0 / 28%) !important;
+}
+
+/* --- 11. Authentic Windows XP SP2 Zero-Motion Override (retro-motion toggle) --- */
+:root[data-motion-none] *,
+:root[data-motion-none] *::before,
+:root[data-motion-none] *::after {
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+}
+
+:root[data-motion-none] :is(.ui-buttonc, [data-kettu-slot='button'], .ctl-action, .ui-ts__close, .kettu-ctx__mcp-toggle):active {
+  transform: none !important;
+}
+
+/* Hide gliding hover highlight overlays so hovers snap instantly without sliding */
+:root[data-motion-none] :is(.kettu-glide-fill, .ui-mdpc__fill) {
+  display: none !important;
+}
+
+/* Restore instant direct hover fills on rows previously covered by gliding overlays */
+:root[data-motion-none] [data-glide-fill] [data-glide-covered]:hover:not([aria-current='page']) {
+  background: var(--sidebar-item-hover-bg) !important;
+}
+
+:root[data-motion-none] .ui-as-menu [data-glide-covered]:hover,
+:root[data-motion-none] .ui-as-menu__item:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--sidebar-item-active-bg) !important;
+  color: #ffffff !important;
+}
+
+:root[data-motion-none] .kettu-settings__item:hover:not([aria-current='page']) {
+  background: var(--sidebar-item-hover-bg) !important;
+}
+
+/* Kill ALL Model Picker & Agent Rail animations and transitions */
+:root[data-motion-none] .ui-mdpc,
+:root[data-motion-none] .ui-mdpc *,
+:root[data-motion-none] .ui-mdpc *::before,
+:root[data-motion-none] .ui-mdpc *::after,
+:root[data-motion-none] :is(
+  .kettu-agent-picker__rail-sel,
+  .kettu-agent-picker__rail-hover,
+  .kettu-agent-picker__rail-bar,
+  .kettu-agent-picker__rtip,
+  .kettu-agent-picker__head-who,
+  .kettu-agent-picker__agent > :first-child,
+  .kettu-agent-picker__glyph-in
+) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Kill decorative/entrance/glide/wave animations while keeping functional loading spinners */
+:root[data-motion-none] :is(
+  .ui-as-menu,
+  .ui-as-popover,
+  .ui-ss-rise,
+  [data-kettu-slot='popover'],
+  [data-kettu-slot='dialog'],
+  [data-kettu-slot='tooltip'],
+  [data-kettu-slot='toast'],
+  .ui-segc,
+  .ui-segc *,
+  .kettu-ctx__plan-thumb,
+  .kettu-ctx__plan-opt,
+  .kettu-ctx__collapse,
+  .kettu-ctx__collapse-inner,
+  .kettu-wave__level,
+  .kettu-wave__glint,
+  .kettu-wave__front,
+  .kettu-wave__back,
+  .ctl-light,
+  .ctl-light *,
+  .ctl-pill-nudge,
+  .ctl-pill-nudge *,
+  [data-arriving] .kettu-frame.ui-as-app > .ui-as-main,
+  [data-arriving] .kettu-frame.ui-as-app > .ui-as-side,
+  .kettu-frame.ui-as-app[data-peek] > .ui-as-side,
+  [data-slot='dropdown-menu-content'],
+  [data-slot='dropdown-menu-sub-content'],
+  [data-slot='context-menu-content'],
+  [data-slot='select-content'],
+  [data-slot='combobox-content'],
+  [data-slot='popover-content'],
+  [data-slot='dialog-content'],
+  [data-slot='alert-dialog-content'],
+  [data-slot='tooltip-content'],
+  .ui-drpc,
+  .ui-drpc *,
+  .ui-fmc,
+  .ui-fmc *
+) {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion-none] :is(.ctl-light__flare, .ctl-pointer__ring, .ctl-click) {
+  display: none !important;
+}
+
+/* --- 12. Authentic Windows XP SP2 3D Checkboxes (Replaces All Switches) & Radios --- */
+html[data-theme] button.ui-ss-switch.ui-ss-switch::after,
+html[data-theme] .ui-mdpc__switch.ui-mdpc__switch::after,
+[data-kettu-slot='switch-thumb'],
+[data-slot='checkbox'] [data-slot='checkbox-indicator'] {
+  display: none !important;
+}
+
+html[data-theme] button.ui-ss-switch.ui-ss-switch::before {
+  inset: -8px !important;
+}
+
+html[data-theme='light'] button.ui-ss-switch.ui-ss-switch,
+html[data-theme='light'] [data-kettu-slot='switch'],
+html[data-theme='light'] .ui-mdpc__switch.ui-mdpc__switch,
+html[data-theme='light'] [data-slot='checkbox'] {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(135deg, #d8d7cf 0%, #f4f3ee 36%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 16%) !important;
+  cursor: pointer;
+}
+
+html[data-theme='dark'] button.ui-ss-switch.ui-ss-switch,
+html[data-theme='dark'] [data-kettu-slot='switch'],
+html[data-theme='dark'] .ui-mdpc__switch.ui-mdpc__switch,
+html[data-theme='dark'] [data-slot='checkbox'] {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border: 1px solid #5e84c4 !important;
+  background: linear-gradient(135deg, #101520 0%, #171e2d 42%, #20283a 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+  cursor: pointer;
+}
+
+html[data-theme] .ui-mdpc__switch.ui-mdpc__switch {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+}
+
+html[data-theme] [data-kettu-slot='switch'][data-size='sm'] {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+}
+
+html[data-theme='light'] :is(
+  button.ui-ss-switch.ui-ss-switch:hover:not(:disabled),
+  [data-kettu-slot='switch']:hover:not(:disabled):not([data-disabled]),
+  [data-slot='checkbox']:hover:not(:disabled):not([data-disabled]),
+  .ui-mdpc__toggle:hover:not(:disabled) .ui-mdpc__switch.ui-mdpc__switch
+) {
+  box-shadow:
+    inset 0 0 0 2px #f8b330,
+    inset 0 0 0 1px #e59700 !important;
+}
+
+html[data-theme='dark'] :is(
+  button.ui-ss-switch.ui-ss-switch:hover:not(:disabled),
+  [data-kettu-slot='switch']:hover:not(:disabled):not([data-disabled]),
+  [data-slot='checkbox']:hover:not(:disabled):not([data-disabled]),
+  .ui-mdpc__toggle:hover:not(:disabled) .ui-mdpc__switch.ui-mdpc__switch
+) {
+  box-shadow: inset 0 0 0 2px #f5a623 !important;
+}
+
+html[data-theme='light'] :is(
+  button.ui-ss-switch.ui-ss-switch:active:not(:disabled),
+  [data-kettu-slot='switch']:active:not(:disabled):not([data-disabled]),
+  [data-slot='checkbox']:active:not(:disabled):not([data-disabled])
+) {
+  background: linear-gradient(135deg, #b0afa6 0%, #dedcd2 58%, #eceae0 100%) !important;
+}
+
+html[data-theme='light'] :is(
+  button.ui-ss-switch.ui-ss-switch[aria-checked='true'],
+  [data-kettu-slot='switch'][data-checked],
+  [data-kettu-slot='switch'][aria-checked='true'],
+  [data-slot='checkbox'][data-checked],
+  [data-slot='checkbox'][aria-checked='true'],
+  .ui-mdpc__toggle[aria-checked='true'] .ui-mdpc__switch.ui-mdpc__switch
+) {
+  background:
+    url("assets/icons/xp-checkbox-checked.svg") center / 12px 12px no-repeat,
+    linear-gradient(135deg, #d8d7cf 0%, #f4f3ee 36%, #ffffff 100%) !important;
+}
+
+html[data-theme='light'] :is(
+  button.ui-ss-switch.ui-ss-switch[aria-checked='true']:active:not(:disabled),
+  [data-kettu-slot='switch'][data-checked]:active:not(:disabled):not([data-disabled]),
+  [data-slot='checkbox'][data-checked]:active:not(:disabled):not([data-disabled])
+) {
+  background:
+    url("assets/icons/xp-checkbox-checked.svg") center / 12px 12px no-repeat,
+    linear-gradient(135deg, #b0afa6 0%, #dedcd2 58%, #eceae0 100%) !important;
+}
+
+html[data-theme='dark'] :is(
+  button.ui-ss-switch.ui-ss-switch[aria-checked='true'],
+  [data-kettu-slot='switch'][data-checked],
+  [data-kettu-slot='switch'][aria-checked='true'],
+  [data-slot='checkbox'][data-checked],
+  [data-slot='checkbox'][aria-checked='true'],
+  .ui-mdpc__toggle[aria-checked='true'] .ui-mdpc__switch.ui-mdpc__switch
+) {
+  background:
+    url("assets/icons/xp-checkbox-checked-dark.svg") center / 12px 12px no-repeat,
+    linear-gradient(135deg, #101520 0%, #171e2d 42%, #20283a 100%) !important;
+}
+
+html[data-theme='light'] :is(
+  button.ui-ss-switch.ui-ss-switch:disabled,
+  [data-kettu-slot='switch']:disabled,
+  [data-kettu-slot='switch'][data-disabled],
+  [data-slot='checkbox']:disabled,
+  [data-slot='checkbox'][data-disabled],
+  .ui-mdpc__toggle:disabled .ui-mdpc__switch.ui-mdpc__switch
+) {
+  border-color: #c2bfb2 !important;
+  background-color: #f3f2eb !important;
+  opacity: 0.65 !important;
+  filter: grayscale(0.75);
+  cursor: default !important;
+}
+
+html[data-theme='dark'] :is(
+  button.ui-ss-switch.ui-ss-switch:disabled,
+  [data-kettu-slot='switch']:disabled,
+  [data-kettu-slot='switch'][data-disabled],
+  [data-slot='checkbox']:disabled,
+  [data-slot='checkbox'][data-disabled],
+  .ui-mdpc__toggle:disabled .ui-mdpc__switch.ui-mdpc__switch
+) {
+  border-color: #364159 !important;
+  opacity: 0.55 !important;
+  filter: grayscale(0.75);
+  cursor: default !important;
+}
+
+html[data-theme] :is(button.ui-ss-switch.ui-ss-switch, [data-kettu-slot='switch'], [data-slot='checkbox']):focus-visible {
+  outline: 1px dotted var(--text-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Classic XP SP2 Radio Buttons */
+html[data-theme='light'] [data-slot='radio-group-item'] {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  border-radius: 9999px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(135deg, #d8d7cf 0%, #f4f3ee 40%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 16%) !important;
+}
+
+html[data-theme='dark'] [data-slot='radio-group-item'] {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #5e84c4 !important;
+  background: linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+}
+
+html[data-theme] [data-slot='radio-group-item']:hover:not(:disabled):not([data-disabled]) {
+  box-shadow: inset 0 0 0 2px #f8b330 !important;
+}
+
+html[data-theme='light'] [data-slot='radio-group-item']:is([data-checked], [aria-checked='true']) {
+  background:
+    radial-gradient(circle, #21a121 0%, #21a121 34%, #147514 40%, transparent 45%),
+    linear-gradient(135deg, #d8d7cf 0%, #f4f3ee 40%, #ffffff 100%) !important;
+}
+
+html[data-theme='dark'] [data-slot='radio-group-item']:is([data-checked], [aria-checked='true']) {
+  background:
+    radial-gradient(circle, #73db78 0%, #73db78 34%, #1e6e1c 40%, transparent 45%),
+    linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
+}
+
+/* --- 13. Authentic Windows XP SP2 ComboBoxes & Selects --- */
+html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) {
+  border-radius: 0 !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
+  color: var(--text-primary) !important;
+  padding: 0 2px 0 8px !important;
+}
+
+html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) {
+  border-radius: 0 !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+  color: var(--text-primary) !important;
+  padding: 0 2px 0 8px !important;
+}
+
+html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) > svg:last-child {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: 22px !important;
+  height: calc(100% - 4px) !important;
+  min-height: 18px !important;
+  margin-left: 4px !important;
+  padding: 3px !important;
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: linear-gradient(180deg, #eff6ff 0%, #c8ddfc 48%, #a6c7fa 100%) !important;
+  color: #163063 !important;
+  box-shadow: inset 1px 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']) > svg:last-child {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: 22px !important;
+  height: calc(100% - 4px) !important;
+  min-height: 18px !important;
+  margin-left: 4px !important;
+  padding: 3px !important;
+  border-radius: 2px !important;
+  border: 1px solid #5b76a8 !important;
+  background: linear-gradient(180deg, #3e527d 0%, #2a3959 50%, #1e2a45 100%) !important;
+  color: #e6f0ff !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 22%) !important;
+}
+
+html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) {
+  border-color: #3c7fb1 !important;
+}
+
+html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) > svg:last-child {
+  border-color: #3c7fb1 !important;
+  background: linear-gradient(180deg, #f7fbff 0%, #d8e9ff 48%, #b6d4ff 100%) !important;
+}
+
+html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) {
+  border-color: #0055e5 !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
+}
+
+html[data-theme='light'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) > svg:last-child {
+  background: linear-gradient(180deg, #98baf0 0%, #bad4fc 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 28 80 / 28%) !important;
+}
+
+html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) {
+  border-color: #6b96d6 !important;
+}
+
+html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):hover:not(:disabled) > svg:last-child {
+  background: linear-gradient(180deg, #4b6396 0%, #32446b 50%, #243354 100%) !important;
+}
+
+html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) {
+  border-color: #5e9eff !important;
+}
+
+html[data-theme='dark'] :is(.ui-ss-select.k-select, [data-slot='select-trigger'], [data-slot='combobox-trigger']):is([aria-expanded='true'], [data-popup-open]) > svg:last-child {
+  background: linear-gradient(180deg, #1b2740 0%, #2a3c61 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+}
+
+/* Keep inline row selects inside Settings › Agents styled as crisp XP ComboBoxes */
+html[data-theme='light'] .kettu-settings .kmp-row__r .ui-ss-select {
+  height: 26px !important;
+  padding: 0 2px 0 8px !important;
+  border-radius: 0 !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
+}
+
+html[data-theme='dark'] .kettu-settings .kmp-row__r .ui-ss-select {
+  height: 26px !important;
+  padding: 0 2px 0 8px !important;
+  border-radius: 0 !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+}
+
+/* Sidebar workspace switcher styled as a crisp XP computer/address combobox */
+html[data-theme='light'] [data-kettu-region='sidebar'] .ui-as-ws {
+  border-radius: 0 !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  color: var(--text-primary) !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 10%) !important;
+}
+
+html[data-theme='dark'] [data-kettu-region='sidebar'] .ui-as-ws {
+  border-radius: 0 !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  color: var(--text-primary) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+}
+
+/* --- 14. Authentic Windows XP SP2 Model Picker & Submenus --- */
+html[data-theme='light'] :is(.ui-mdpc__pop, .ui-mdpc__fly) {
+  border-radius: 0 !important;
+  border: 1.5px solid #003c74 !important;
+  background: #ffffff !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 26%) !important;
+}
+
+html[data-theme='dark'] :is(.ui-mdpc__pop, .ui-mdpc__fly) {
+  border-radius: 0 !important;
+  border: 1.5px solid #5b76a8 !important;
+  background: #1d2333 !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 50%) !important;
+}
+
+/* Kill modern non-hovered row dimming & ambient bottom glow */
+.ui-mdpc__list[data-pointing] .ui-mdpc__option:not([data-active]) {
+  opacity: 1 !important;
+}
+
+.ui-mdpc__glow,
+.k-ef-glow {
+  display: none !important;
+}
+
+/* Classic XP Selection Blue (#316ac5) + crisp white text (only when hovered/active/focused) */
+:is(
+  .ui-mdpc__list[data-pointing] .ui-mdpc__option[data-active],
+  .ui-mdpc__list:focus-visible .ui-mdpc__option[data-active],
+  .ui-mdpc__option:hover:not([data-disabled='true']),
+  .ui-mdpc__fly-row[data-active]:not([data-disabled='true']),
+  .ui-mdpc__fly-row:hover:not([data-disabled='true']),
+  .ui-mdpc__more-btn:hover,
+  .ui-mdpc__more-btn[data-open],
+  .ui-mdpc__toggle:hover:not(:disabled)
+) {
+  background: var(--sidebar-item-active-bg) !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+  outline: none !important;
+}
+
+:is(
+  .ui-mdpc__list[data-pointing] .ui-mdpc__option[data-active],
+  .ui-mdpc__list:focus-visible .ui-mdpc__option[data-active],
+  .ui-mdpc__option:hover:not([data-disabled='true']),
+  .ui-mdpc__fly-row[data-active]:not([data-disabled='true']),
+  .ui-mdpc__fly-row:hover:not([data-disabled='true']),
+  .ui-mdpc__more-btn:hover,
+  .ui-mdpc__more-btn[data-open],
+  .ui-mdpc__toggle:hover:not(:disabled)
+) :is(
+  .ui-mdpc__title,
+  .ui-mdpc__title-name,
+  .ui-mdpc__desc,
+  .ui-mdpc__check,
+  .ui-mdpc__more-count,
+  .ui-mdpc__chevron,
+  .ui-mdpc__fly-detail,
+  .ui-mdpc__toggle-label,
+  .ui-mdpc__toggle-icon
+) {
+  color: #ffffff !important;
+}
+
+:is(
+  .ui-mdpc__list[data-pointing] .ui-mdpc__option[data-active],
+  .ui-mdpc__list:focus-visible .ui-mdpc__option[data-active],
+  .ui-mdpc__option:hover:not([data-disabled='true'])
+) .ui-mdpc__seg {
+  background: rgb(255 255 255 / 32%) !important;
+}
+
+:is(
+  .ui-mdpc__list[data-pointing] .ui-mdpc__option[data-active],
+  .ui-mdpc__list:focus-visible .ui-mdpc__option[data-active],
+  .ui-mdpc__option:hover:not([data-disabled='true'])
+) .ui-mdpc__seg[data-on] {
+  background: #ffffff !important;
+}
+
+.ui-mdpc__seg {
+  border-radius: 0 !important;
+}
+
+.ui-mdpc__option,
+.ui-mdpc__fly-row,
+.ui-mdpc__more-btn,
+.ui-mdpc__toggle {
+  border-radius: 0 !important;
+}
+
+/* Sunken XP search input inside More Models submenu */
+html[data-theme='light'] .ui-mdpc__search {
+  border-radius: 0 !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='dark'] .ui-mdpc__search {
+  border-radius: 0 !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 40%) !important;
+}
+
+/* Footer status bar, dividers & 3D beveled XP keycaps */
+html[data-theme='light'] .ui-mdpc__settings {
+  border-top: 1px solid #aca899 !important;
+}
+
+html[data-theme='dark'] .ui-mdpc__settings {
+  border-top: 1px solid #3c4b66 !important;
+}
+
+html[data-theme='light'] .ui-mdpc__foot {
+  border-top: 1px solid #aca899 !important;
+  background: #ece9d8 !important;
+}
+
+html[data-theme='dark'] .ui-mdpc__foot {
+  border-top: 1px solid #3c4b66 !important;
+  background: #181d29 !important;
+}
+
+html[data-theme='light'] :is(.ui-mdpc__keys kbd, [data-slot='kbd']) {
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 0 #aca899 !important;
+  color: #07193d !important;
+}
+
+html[data-theme='dark'] :is(.ui-mdpc__keys kbd, [data-slot='kbd']) {
+  border-radius: 2px !important;
+  border: 1px solid #5b76a8 !important;
+  background: linear-gradient(180deg, #343f59 0%, #232b3d 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 1px 0 #101520 !important;
+  color: #eef2fa !important;
+}
+
+/* Model Picker left agent rail */
+html[data-theme='light'] .ui-mdpc__pop[data-rail] > :first-child {
+  background: #ece9d8 !important;
+  border-right: 1px solid #aca899 !important;
+}
+
+html[data-theme='dark'] .ui-mdpc__pop[data-rail] > :first-child {
+  background: #161b28 !important;
+  border-right: 1px solid #3c4b66 !important;
+}
+
+html[data-theme='light'] :is(.kettu-agent-picker__rail-sel, .kettu-agent-picker__rail-hover) {
+  border-radius: 2px !important;
+  border: 1px solid #316ac5 !important;
+  background: #c8dcfa !important;
+}
+
+html[data-theme='dark'] :is(.kettu-agent-picker__rail-sel, .kettu-agent-picker__rail-hover) {
+  border-radius: 2px !important;
+  border: 1px solid #5b76a8 !important;
+  background: #24437a !important;
+}
+
+/* Model Picker trigger toolbar button */
+.ui-mdpc__trigger {
+  border-radius: 2px !important;
+  border: 1px solid transparent !important;
+}
+
+html[data-theme='light'] :is(.ui-mdpc__trigger:hover, .ui-mdpc[data-open] .ui-mdpc__trigger) {
+  border-color: #316ac5 !important;
+  background: #dce8ff !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] :is(.ui-mdpc__trigger:hover, .ui-mdpc[data-open] .ui-mdpc__trigger) {
+  border-color: #5b76a8 !important;
+  background: #24437a !important;
+  color: #eef2fa !important;
+}
+
+/* Effort selector inside Model Picker */
+.ui-mdpc__segmented,
+.k-ef-classic__track {
+  border-radius: 2px !important;
+  border: 1px solid var(--border-default) !important;
+  background: var(--tab-track-bg) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 10%) !important;
+}
+
+html[data-theme='light'] :is(.ui-mdpc__thumb, .k-ef-classic__thumb) {
+  border-radius: 2px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f2e8 65%, #e1ddd0 100%) !important;
+  box-shadow: inset 0 2.5px 0 #f59b23 !important;
+}
+
+html[data-theme='dark'] :is(.ui-mdpc__thumb, .k-ef-classic__thumb) {
+  border-radius: 2px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #323c52 0%, #242b3d 100%) !important;
+  box-shadow: inset 0 2.5px 0 #f5a623 !important;
+}
+
+.ui-mdpc__seg-btn {
+  border-radius: 2px !important;
+}
+
+/* --- 15. Authentic Windows XP SP2 Usage Quota Cards & Sharp Badges --- */
+html[data-theme='light'] .kettu-limit {
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='dark'] .kettu-limit {
+  border-radius: 2px !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+}
+
+.kettu-limit[data-tier='warn'] {
+  border-color: #c47d00 !important;
+}
+
+.kettu-limit[data-tier='crit'] {
+  border-color: #c42b1c !important;
+}
+
+.kettu-plan-group[data-current] .kettu-limit:is([data-tier='safe'], [data-tier='mid']) {
+  border-color: var(--primary-from) !important;
+}
+
+/* Flatten animated SVG liquid waves into crisp straight XP SP2 segmented bars */
+.kettu-wave__front,
+.kettu-wave__back,
+.kettu-wave__glint {
+  display: none !important;
+}
+
+html[data-theme='light'] .kettu-wave__level::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -16px;
+  right: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wave-color) 20%, transparent) 0px,
+      color-mix(in srgb, var(--wave-color) 20%, transparent) 8px,
+      transparent 8px,
+      transparent 10px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--wave-color) 24%, #ffffff) 0%,
+      color-mix(in srgb, var(--wave-color) 18%, transparent) 48%,
+      color-mix(in srgb, var(--wave-color) 28%, transparent) 100%
+    );
+  border-right: 2px solid var(--wave-color);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
+}
+
+html[data-theme='dark'] .kettu-wave__level::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -16px;
+  right: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wave-color) 24%, transparent) 0px,
+      color-mix(in srgb, var(--wave-color) 24%, transparent) 8px,
+      transparent 8px,
+      transparent 10px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--wave-color) 26%, #1a2234) 0%,
+      color-mix(in srgb, var(--wave-color) 16%, transparent) 48%,
+      color-mix(in srgb, var(--wave-color) 28%, transparent) 100%
+    );
+  border-right: 2px solid var(--wave-color);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+
+/* Sharp XP SP2 badges replacing 999px capsules */
+.kettu-plan-group__badge {
+  border-radius: 2px !important;
+  border: 1px solid var(--primary-ring) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 72%, #ffffff) 0%,
+    var(--primary-from) 30%,
+    var(--primary-to) 100%
+  ) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%) !important;
+  color: #ffffff !important;
+}
+
+.kettu-plan-group__dot {
+  border-radius: 1px !important;
+}
+
+html[data-theme='light'] :is(.kettu-ctx__tier, .ui-ss-badge, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eae6d5 100%) !important;
+  color: var(--text-primary) !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] :is(.kettu-ctx__tier, .ui-ss-badge, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
+  border-radius: 2px !important;
+  border: 1px solid #4d6085 !important;
+  background: #242c3e !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='light'] .ui-ss-badge[data-tone='ok'] {
+  border-color: #4b9e47 !important;
+  background: #eaf5e8 !important;
+  color: #175e15 !important;
+}
+
+html[data-theme='dark'] .ui-ss-badge[data-tone='ok'] {
+  border-color: #36693c !important;
+  background: #1a2e20 !important;
+  color: #73db78 !important;
+}
+
+html[data-theme='light'] .ui-ss-badge[data-tone='warn'] {
+  border-color: #c47d00 !important;
+  background: #fcf4dc !important;
+  color: #804900 !important;
+}
+
+html[data-theme='dark'] .ui-ss-badge[data-tone='warn'] {
+  border-color: #8f6214 !important;
+  background: #302718 !important;
+  color: #f5c25b !important;
+}
+
+/* --- 16. Full Component-Wide Windows XP SP2 UI Sweep --- */
+/* Affect Buttons (.ui-buttonc) & Danger Buttons (.ui-sg-danger) */
+html[data-theme='light'] .ui-buttonc[data-variant='secondary'] {
+  border-radius: var(--button-radius) !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ea 58%, #e2dfd1 100%) !important;
+  color: var(--button-outline-fg) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 -1px 0 rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='dark'] .ui-buttonc[data-variant='secondary'] {
+  border-radius: var(--button-radius) !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--button-outline-bg) 80%, #ffffff) 0%,
+    var(--button-outline-bg) 55%,
+    color-mix(in srgb, var(--button-outline-bg) 82%, #000000) 100%
+  ) !important;
+  color: var(--button-outline-fg) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    inset 0 -1px 0 rgb(0 0 0 / 36%) !important;
+}
+
+.ui-buttonc[data-variant='secondary']:hover:not(:disabled),
+.ui-buttonc[data-variant='primary']:hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1.5px #f5a623,
+    inset 0 1px 0 rgb(255 255 255 / 76%) !important;
+}
+
+.ui-buttonc[data-variant='secondary']:active:not(:disabled) {
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 28%) !important;
+}
+
+.ui-buttonc[data-variant='primary'] {
+  border-radius: var(--button-radius) !important;
+  border: 1px solid var(--primary-ring) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-from) 68%, #ffffff) 0%,
+    var(--primary-from) 26%,
+    var(--primary-to) 100%
+  ) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 48%),
+    0 1px 2px rgb(0 0 0 / 22%) !important;
+}
+
+.ui-buttonc[data-variant='destructive'],
+.ui-sg-danger {
+  border-radius: var(--button-radius) !important;
+  border: 1px solid #7a150b !important;
+  background: linear-gradient(180deg, #f27a66 0%, #dc442d 44%, #b02112 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 46%),
+    0 1px 2px rgb(0 0 0 / 24%) !important;
+}
+
+.ui-buttonc[data-variant='ghost'] {
+  border-radius: 2px !important;
+  border: 1px solid transparent !important;
+}
+
+html[data-theme='light'] .ui-buttonc[data-variant='ghost']:hover:not(:disabled) {
+  border-color: #316ac5 !important;
+  background: #dce8ff !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] .ui-buttonc[data-variant='ghost']:hover:not(:disabled) {
+  border-color: #5b76a8 !important;
+  background: #24437a !important;
+  color: #eef2fa !important;
+}
+
+/* Segmented Controls (.ui-segc, toggle-group, context plan view) */
+.ui-segc,
+.ui-segc__opt,
+[data-slot='toggle-group'],
+[data-slot='toggle-group-item'],
+.kettu-ctx__plan-view {
+  border-radius: 2px !important;
+}
+
+.kettu-ctx__plan-view {
+  border: 1px solid var(--border-default) !important;
+  background: var(--tab-track-bg) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 10%) !important;
+}
+
+html[data-theme='light'] :is(.ui-segc__pill, .kettu-ctx__plan-thumb) {
+  border-radius: 2px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f2e8 65%, #e1ddd0 100%) !important;
+  box-shadow: inset 0 2.5px 0 #f59b23 !important;
+}
+
+html[data-theme='dark'] :is(.ui-segc__pill, .kettu-ctx__plan-thumb) {
+  border-radius: 2px !important;
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(180deg, #323c52 0%, #242b3d 100%) !important;
+  box-shadow: inset 0 2.5px 0 #f5a623 !important;
+}
+
+/* Sunken XP Text Inputs & Textareas */
+html[data-theme='light'] :is([data-slot='input'], [data-slot='textarea'], [data-slot='input-group'], .ui-sg-input, .ui-sg-url, .kettu-settings__search) {
+  border-radius: 0 !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='dark'] :is([data-slot='input'], [data-slot='textarea'], [data-slot='input-group'], .ui-sg-input, .ui-sg-url, .kettu-settings__search) {
+  border-radius: 0 !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+}
+
+/* All Dropdown, Select, Combobox & Context Menus + Selection Blue Items */
+html[data-theme='light'] :is(
+  [data-slot='dropdown-menu-content'],
+  [data-slot='dropdown-menu-sub-content'],
+  [data-slot='context-menu-content'],
+  [data-slot='select-content'],
+  [data-slot='combobox-content'],
+  [data-slot='popover-content'],
+  [data-kettu-slot='popover'],
+  .ui-as-menu,
+  .ui-ccc__menu-panel,
+  .k-host-menu
+) {
+  border-radius: 0 !important;
+  border: 1.5px solid #003c74 !important;
+  background: #ffffff !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 24%) !important;
+}
+
+html[data-theme='dark'] :is(
+  [data-slot='dropdown-menu-content'],
+  [data-slot='dropdown-menu-sub-content'],
+  [data-slot='context-menu-content'],
+  [data-slot='select-content'],
+  [data-slot='combobox-content'],
+  [data-slot='popover-content'],
+  [data-kettu-slot='popover'],
+  .ui-as-menu,
+  .ui-ccc__menu-panel,
+  .k-host-menu
+) {
+  border-radius: 0 !important;
+  border: 1.5px solid #5b76a8 !important;
+  background: #1d2333 !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 48%) !important;
+}
+
+:is(
+  [data-slot='dropdown-menu-item'],
+  [data-slot='dropdown-menu-checkbox-item'],
+  [data-slot='dropdown-menu-radio-item'],
+  [data-slot='context-menu-item'],
+  [data-slot='select-item'],
+  [data-slot='combobox-item'],
+  .ui-as-menu__item,
+  .ui-ccc__menu-item
+) {
+  border-radius: 0 !important;
+}
+
+:is(
+  [data-slot='dropdown-menu-item'],
+  [data-slot='dropdown-menu-checkbox-item'],
+  [data-slot='dropdown-menu-radio-item'],
+  [data-slot='context-menu-item'],
+  [data-slot='select-item'],
+  [data-slot='combobox-item'],
+  .ui-as-menu__item,
+  .ui-ccc__menu-item
+):is(:hover, [data-highlighted]):not(:disabled):not([aria-disabled='true']) {
+  background: var(--sidebar-item-active-bg) !important;
+  color: #ffffff !important;
+}
+
+/* Chunky 13px Sunken XP SP2 Progress Bars with Glossy Segmented Blocks */
+:is(.kettu-settings, .kettu-sd) .k-meter__bar,
+.k-meter__bar,
+[data-slot='progress-track'],
+.k-u-import__bar {
+  box-sizing: border-box !important;
+  height: 13px !important;
+  min-height: 13px !important;
+  border-radius: 2px !important;
+  padding: 1px 2px !important;
+  overflow: hidden !important;
+}
+
+:is(.kettu-settings, .kettu-sd) .k-meter__bar {
+  width: 86px !important;
+}
+
+:is(.kettu-settings, .kettu-sd) .k-meter__bar--long {
+  width: 200px !important;
+}
+
+:is(.kettu-settings, .kettu-sd) .k-load-col .k-meter__bar {
+  width: 48px !important;
+}
+
+html[data-theme='light'] :is([data-slot='progress-track'], .k-meter__bar, .k-u-import__bar) {
+  border: 1px solid #686868 !important;
+  background: linear-gradient(180deg, #dedede 0%, #ffffff 36%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%) !important;
+}
+
+html[data-theme='dark'] :is([data-slot='progress-track'], .k-meter__bar, .k-u-import__bar) {
+  border: 1px solid #4d6085 !important;
+  background: linear-gradient(180deg, #0e121b 0%, #161c29 40%, #1a2130 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+}
+
+:is(.kettu-settings, .kettu-sd) .k-meter__bar > span,
+.k-meter__bar > span,
+[data-slot='progress-indicator'],
+.k-u-import__bar > i {
+  display: block !important;
+  height: 100% !important;
+  min-height: 9px !important;
+  border-radius: 0 !important;
+}
+
+html[data-theme='light'] :is([data-slot='progress-indicator'], .k-meter__bar > span, .k-u-import__bar > i) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%) !important;
+}
+
+html[data-theme='light'] .k-meter__bar > .bg-limit-warn {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%) !important;
+}
+
+html[data-theme='light'] .k-meter__bar > .bg-limit-bad {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%) !important;
+}
+
+html[data-theme='dark'] :is([data-slot='progress-indicator'], .k-meter__bar > span, .k-u-import__bar > i) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%) !important;
+}
+
+html[data-theme='dark'] .k-meter__bar > .bg-limit-warn {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%) !important;
+}
+
+html[data-theme='dark'] .k-meter__bar > .bg-limit-bad {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%) !important;
+}
+
+/* --- 17. Usage Page Header/Toolbar Buttons, Plan Cards & Popups (v1.4.0) --- */
+html[data-theme='light'] :is(.ui-as-tool, .k-u-pick, .k-u-export, .k-u__sync, .k-u__cal .ui-drpc__trigger, .k-u__cal-stub) {
+  --ink: #000000;
+  --text: #000000;
+  --text-primary: #000000;
+  --text-secondary: #1e3254;
+  --muted: #1e3254;
+  --icon-default: #163063;
+  color: #000000 !important;
+  text-shadow: none !important;
+  border-radius: 3px !important;
+  border: 1px solid #003c74 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ea 58%, #e2dfd1 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 -1px 0 rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='light'] .k-u .k-u__bar :is(.ui-as-tool, .k-u-pick, .k-u__sync) :is(.k-u-pick__value, .k-u-pick__label, span),
+html[data-theme='light'] .k-u-export :is(.k-u-pick__value, .k-u-pick__label, span) {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme='light'] .k-u .k-u__bar :is(.ui-as-tool, .k-u-pick, .k-u__sync) svg,
+html[data-theme='light'] .k-u-export svg,
+html[data-theme='light'] .k-u__cal .ui-drpc__trigger svg,
+html[data-theme='light'] .k-u__cal-stub svg {
+  color: #163063 !important;
+}
+
+html[data-theme='light'] :is(.ui-as-tool, .k-u-pick, .k-u-export, .k-u__sync, .k-u__cal .ui-drpc__trigger, .k-u__cal-stub):hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1.5px #f5a623,
+    inset 0 1px 0 rgb(255 255 255 / 80%) !important;
+}
+
+html[data-theme='light'] :is(.ui-as-tool, .k-u-pick, .k-u-export, .k-u__sync, .k-u__cal .ui-drpc__trigger, .k-u__cal-stub):is(:active, [aria-expanded='true']):not(:disabled) {
+  background: linear-gradient(180deg, #dedbd0 0%, #ece9dc 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 26%) !important;
+}
+
+html[data-theme='dark'] :is(.ui-as-tool, .k-u-pick, .k-u-export, .k-u__sync, .k-u__cal .ui-drpc__trigger, .k-u__cal-stub) {
+  --ink: #eef2fa;
+  --text: #eef2fa;
+  --text-primary: #eef2fa;
+  --muted: #c2cde0;
+  --icon-default: #a8c2f0;
+  color: #eef2fa !important;
+  text-shadow: none !important;
+  border-radius: 3px !important;
+  border: 1px solid #4d5f80 !important;
+  background: linear-gradient(180deg, #323b52 0%, #222736 56%, #191d29 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    inset 0 -1px 0 rgb(0 0 0 / 36%) !important;
+}
+
+html[data-theme='dark'] .k-u .k-u__bar :is(.ui-as-tool, .k-u-pick, .k-u__sync) :is(.k-u-pick__value, .k-u-pick__label, span),
+html[data-theme='dark'] .k-u-export :is(.k-u-pick__value, .k-u-pick__label, span) {
+  color: #eef2fa !important;
+  text-shadow: none !important;
+}
+
+html[data-theme='dark'] .k-u .k-u__bar :is(.ui-as-tool, .k-u-pick, .k-u__sync) svg,
+html[data-theme='dark'] .k-u-export svg,
+html[data-theme='dark'] .k-u__cal .ui-drpc__trigger svg,
+html[data-theme='dark'] .k-u__cal-stub svg {
+  color: #a8c2f0 !important;
+}
+
+html[data-theme='dark'] :is(.ui-as-tool, .k-u-pick, .k-u-export, .k-u__sync, .k-u__cal .ui-drpc__trigger, .k-u__cal-stub):hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1.5px #f5a623,
+    inset 0 1px 0 rgb(255 255 255 / 22%) !important;
+}
+
+html[data-theme='light'] .k-u-card {
+  border-radius: 3px !important;
+  border: 1px solid #c4bfb0 !important;
+  background: #f8f7f1 !important;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    0 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] .k-u-card {
+  border-radius: 3px !important;
+  border: 1px solid #3f4d69 !important;
+  background: #222838 !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 8%) !important;
+}
+
+html[data-theme='light'] .k-u-tier {
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eae6d5 100%) !important;
+  color: #07193d !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] .k-u-tier {
+  border-radius: 2px !important;
+  border: 1px solid #4d6085 !important;
+  background: #242c3e !important;
+  color: #eef2fa !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='light'] :is(.ui-drpc__pop, .ui-drpc__panel, .ui-fmc) {
+  border-radius: 0 !important;
+  border: 1.5px solid #003c74 !important;
+  background: #ffffff !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 24%) !important;
+}
+
+html[data-theme='dark'] :is(.ui-drpc__pop, .ui-drpc__panel, .ui-fmc) {
+  border-radius: 0 !important;
+  border: 1.5px solid #5b76a8 !important;
+  background: #1d2333 !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 48%) !important;
+}
+
+/* --- 18. Files Panel XP SP2 Overhaul (v1.4.0) --- */
+html[data-theme='light'] :is(.kp-find, .kp-find--rail) {
+  border-radius: 0 !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+  padding: 0 2px 0 6px !important;
+}
+
+html[data-theme='dark'] :is(.kp-find, .kp-find--rail) {
+  border-radius: 0 !important;
+  border: 1px solid #4d6085 !important;
+  background: #141924 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+  padding: 0 2px 0 6px !important;
+}
+
+html[data-theme='light'] .kp-find__modes {
+  border-radius: 0 !important;
+  border-left: 1px solid #aca899 !important;
+  background: #ece9d8 !important;
+  padding: 1px !important;
+  gap: 1px !important;
+  height: calc(100% - 2px) !important;
+}
+
+html[data-theme='dark'] .kp-find__modes {
+  border-radius: 0 !important;
+  border-left: 1px solid #3c4b66 !important;
+  background: #1d2333 !important;
+  padding: 1px !important;
+  gap: 1px !important;
+  height: calc(100% - 2px) !important;
+}
+
+.kp-find__mode {
+  border-radius: 0 !important;
+  border: 1px solid transparent !important;
+  height: 20px !important;
+}
+
+html[data-theme='light'] .kp-find__mode:hover {
+  border-color: #316ac5 !important;
+  background: #dce8ff !important;
+  color: #000000 !important;
+}
+
+html[data-theme='dark'] .kp-find__mode:hover {
+  border-color: #5b76a8 !important;
+  background: #24437a !important;
+  color: #eef2fa !important;
+}
+
+html[data-theme='light'] .kp-find__mode[aria-pressed='true'] {
+  border-radius: 2px !important;
+  border: 1px solid #003c74 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ea 58%, #e2dfd1 100%) !important;
+  color: #000000 !important;
+  box-shadow: inset 0 2px 0 #f59b23 !important;
+}
+
+html[data-theme='dark'] .kp-find__mode[aria-pressed='true'] {
+  border-radius: 2px !important;
+  border: 1px solid #5b76a8 !important;
+  background: linear-gradient(180deg, #323c52 0%, #242b3d 100%) !important;
+  color: #eef2fa !important;
+  box-shadow: inset 0 2px 0 #f5a623 !important;
+}
+
+html[data-theme='light'] :is(.kp-node__reviews, .ui-segc__badge, .kp-rail__scope .ui-segc__opt span:last-child) {
+  border-radius: 2px !important;
+  border: 1px solid #7f9db9 !important;
+  background: #ffffff !important;
+  color: #003c74 !important;
+  padding: 0 4px;
+}
+
+html[data-theme='dark'] :is(.kp-node__reviews, .ui-segc__badge, .kp-rail__scope .ui-segc__opt span:last-child) {
+  border-radius: 2px !important;
+  border: 1px solid #4d6085 !important;
+  background: #242c3e !important;
+  color: #aad0ff !important;
+  padding: 0 4px;
+}
+
+.kp-ftab {
+  border-radius: 3px 3px 0 0 !important;
+}
+
+html[data-theme='light'] .kp-ftab[data-selected] {
+  border: 1px solid #919b9c !important;
+  border-bottom-color: #ffffff !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfe 62%, #f8f7f1 100%) !important;
+  color: #000000 !important;
+  box-shadow:
+    inset 0 3px 0 #ffc73c,
+    inset 0 1px 0 #e68b2c !important;
+}
+
+html[data-theme='dark'] .kp-ftab[data-selected] {
+  border: 1px solid #4d6085 !important;
+  border-bottom-color: var(--bg-surface) !important;
+  background: var(--bg-surface) !important;
+  color: #eef2fa !important;
+  box-shadow: inset 0 3px 0 #f5a623 !important;
+}
+
+.kp-node {
+  border-radius: 0 !important;
+}
+
+.kp-node:is([aria-selected='true'], [data-selected], [data-active]) {
+  border-radius: 0 !important;
+  background: var(--sidebar-item-active-bg) !important;
+  color: #ffffff !important;
+}
+
+.kp-node:is([aria-selected='true'], [data-selected], [data-active]) :is(.kp-node__name, .kp-node__chev, .kp-node__name > span) {
+  color: #ffffff !important;
+}
+
+html[data-theme='light'] .kp-node:hover:not([aria-selected='true']):not([data-selected]):not([data-active]) {
+  background: #dce8ff !important;
+  box-shadow: inset 0 0 0 1px #9ab8e8 !important;
+}
+
+html[data-theme='dark'] .kp-node:hover:not([aria-selected='true']):not([data-selected]):not([data-active]) {
+  background: #242c3e !important;
+  box-shadow: inset 0 0 0 1px #405478 !important;
+}
+
+/* --- 19. XP SP2 Button Focus Rim & Primary Icon Contrast (v1.4.0) --- */
+html[data-theme='light'] :is(
+  [data-kettu-slot='button'][data-variant='outline'],
+  [data-kettu-slot='button'][data-variant='secondary'],
+  .ui-buttonc[data-variant='secondary'],
+  .ui-as-tool
+):focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #9bc2f7,
+    inset 0 1px 0 rgb(255 255 255 / 88%) !important;
+  outline: 1px dotted #000000 !important;
+  outline-offset: -4px !important;
+}
+
+html[data-theme='dark'] :is(
+  [data-kettu-slot='button'][data-variant='outline'],
+  [data-kettu-slot='button'][data-variant='secondary'],
+  .ui-buttonc[data-variant='secondary'],
+  .ui-as-tool
+):focus-visible {
+  box-shadow: inset 0 0 0 2px #5e9eff !important;
+  outline: 1px dotted #eef2fa !important;
+  outline-offset: -4px !important;
+}
+
+:is(.ui-buttonc[data-variant='primary'], [data-kettu-slot='button'][data-variant='default']) :is(svg, img) {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 55%)) brightness(1.15);
+}
+
+/* XP GroupBox Cards, Alerts & Luna Dialog Frames */
+html[data-theme='light'] :is([data-slot='card'], [data-slot='alert']) {
+  border-radius: 3px !important;
+  border: 1px solid #c4bfb0 !important;
+  background: #f8f7f1 !important;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    0 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] :is([data-slot='card'], [data-slot='alert']) {
+  border-radius: 3px !important;
+  border: 1px solid #3f4d69 !important;
+  background: #222838 !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 8%) !important;
+}
+
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'] {
+  border: 3px solid var(--primary-from) !important;
+  border-radius: 8px 8px 0 0 !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary-from) 38%, #ffffff),
+    0 0 0 1px var(--primary-ring),
+    0 6px 18px rgb(0 18 64 / 32%) !important;
+}
+
+html[data-theme='dark'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  border: 3px solid color-mix(in srgb, var(--primary-from) 88%, #4d86e8) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 22%),
+    0 0 0 1px #081226,
+    0 10px 26px rgb(0 0 0 / 56%) !important;
+}
+
+[data-kettu-slot='subagent-result'] {
+  border: 1px solid var(--subagent-border) !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 50%),
+    2px 2px 0 rgb(0 0 0 / 8%);
+}
+
+[data-kettu-slot='subagent-result'][data-state='failed'] {
+  border-left: 3px solid var(--subagent-failed) !important;
+}
+
+[data-kettu-slot='subagent-result'][data-state='done'] {
+  border-left: 3px solid var(--subagent-done) !important;
+}
+
+/* Chunky retro XP scrollbars (custom ScrollArea + native Chromium bars) */
+[data-kettu-slot='scrollbar'] {
+  background: var(--scrollbar-track);
+  border-left: 1px solid var(--border-subtle);
+}
+
+html[data-theme='light'] [data-kettu-slot='scrollbar-thumb'] {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--scrollbar-thumb) 65%, #ffffff) 0%,
+    var(--scrollbar-thumb) 62%,
+    color-mix(in srgb, var(--scrollbar-thumb) 76%, #000000) 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--scrollbar-thumb) 58%, #2a4d8f) !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 72%);
+}
+
+html[data-theme='dark'] [data-kettu-slot='scrollbar-thumb'] {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--scrollbar-thumb) 82%, #ffffff) 0%,
+    var(--scrollbar-thumb) 68%,
+    color-mix(in srgb, var(--scrollbar-thumb) 75%, #000000) 100%
+  ) !important;
+  border: 1px solid var(--border-default) !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 18%);
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--scrollbar-thumb) 62%, #ffffff) 0%,
+    var(--scrollbar-thumb) 62%,
+    color-mix(in srgb, var(--scrollbar-thumb) 74%, #000000) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--scrollbar-thumb) 55%, #2a4d8f);
+  border-radius: var(--scrollbar-radius);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 70%);
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--scrollbar-thumb) 80%, #ffffff) 0%,
+    var(--scrollbar-thumb) 65%,
+    color-mix(in srgb, var(--scrollbar-thumb) 72%, #000000) 100%
+  );
+  border: 1px solid var(--border-default);
+  border-radius: var(--scrollbar-radius);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 16%);
+}
