@@ -2,7 +2,7 @@
   "kettuTheme": 2,
   "name": "Windows XP Retro",
   "author": "Kettu Community",
-  "version": "1.7.9",
+  "version": "1.7.10",
   "license": "MIT",
   "description": "Windows XP Retro · Luna 蓝与 Royale Noir 双模式。经典标题栏、属性页、立体滚动条、分段进度条、复古图标与提示音。提供经典本机字体、纯色阅读区与可选 Bliss 背景，保留五种配色和三种密度。",
   "preview": "assets/preview.png",
@@ -1309,6 +1309,11 @@
   "dark": {
     "code": "assets/code/xp-vs-dark.json",
     "tokens": {
+      "elevation-card": "0 1px 2px rgb(0 0 0 / 22%)",
+      "elevation-control": "inset 0 1px 0 rgb(255 255 255 / 7%), 0 1px 2px rgb(0 0 0 / 24%)",
+      "elevation-raised": "inset 0 1px 0 rgb(255 255 255 / 8%), 0 2px 4px rgb(0 0 0 / 28%)",
+      "elevation-primary": "inset 0 1px 0 rgb(255 255 255 / 12%), 0 1px 2px rgb(0 0 0 / 26%)",
+      "elevation-thumb": "inset 0 1px 0 rgb(255 255 255 / 9%), 0 1px 2px rgb(0 0 0 / 30%)",
       "composer-shadow": "inset 1px 1px 3px rgb(0 0 0 / 45%), 0 0 0 1.5px #4c628a",
       "message-user-shadow": "inset 0 1px 0 rgb(255 255 255 / 14%), 2px 2px 0 rgb(0 0 0 / 32%)",
       "message-agent-shadow": "inset 1px 1px 0 rgb(255 255 255 / 8%), 2px 2px 0 rgb(0 0 0 / 28%)"

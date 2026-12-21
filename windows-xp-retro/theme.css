@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.9 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.10 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -80,7 +80,7 @@ html[data-theme='dark'] [data-kettu-slot='dialog'] {
 
 [data-kettu-region='topbar'] :is(.ks-title, .ks-crumb, .ks-chip, .ks-title-more, .kp-tool, .ui-as-icon-btn),
 [data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost'],
-[data-kettu-region='topbar'] button:not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-kettu-slot='tab']) {
+[data-kettu-region='topbar'] button:not(.ui-segc__opt):not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-kettu-slot='tab']) {
   color: #ffffff !important;
 }
 
@@ -179,8 +179,8 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%);
 }
 
-/* White-bordered XP Explorer Task Boxes inside the blue left pane */
-html[data-theme='light'] [data-kettu-region='sidebar'] .ui-as-side__ws,
+/* Activity mode already wraps the workspace switcher inside the task pane. */
+html[data-theme='light'] [data-kettu-region='sidebar'] .ui-as-side__ws:not(.kettu-ab-panel > *),
 html[data-theme='light'] [data-kettu-region='sidebar'] .ui-as-side__nav > .ui-as-side__group,
 html[data-theme='light'] [data-kettu-region='sidebar'] .kettu-side-list {
   background: #e8efff !important;
@@ -191,7 +191,7 @@ html[data-theme='light'] [data-kettu-region='sidebar'] .kettu-side-list {
   box-shadow: 0 2px 5px rgb(0 20 80 / 24%) !important;
 }
 
-html[data-theme='dark'] [data-kettu-region='sidebar'] .ui-as-side__ws,
+html[data-theme='dark'] [data-kettu-region='sidebar'] .ui-as-side__ws:not(.kettu-ab-panel > *),
 html[data-theme='dark'] [data-kettu-region='sidebar'] .ui-as-side__nav > .ui-as-side__group,
 html[data-theme='dark'] [data-kettu-region='sidebar'] .kettu-side-list {
   background: #1b2233 !important;
@@ -2831,4 +2831,30 @@ html[data-theme='dark'] .kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card
   box-shadow: none;
   &:hover { border-color: var(--primary-from); }
   & .mx-theme-card__stage { border-radius: 0; }
+}
+
+
+/* 1.7.10 · A topbar segment sits on its own tray, outside the caption's color scheme. */
+[data-kettu-region='topbar'] .ui-segc {
+  --ui-segc-ink: var(--button-outline-fg);
+  --ui-segc-text: var(--button-outline-fg);
+  --ui-segc-hover-text: var(--button-outline-fg);
+  color: var(--button-outline-fg);
+  text-shadow: none;
+}
+[data-kettu-region='topbar'] .ui-segc button.ui-segc__opt {
+  color: var(--button-outline-fg) !important;
+  text-shadow: none;
+}
+.k-ov-topbar .k-ov-topbar__title { color: #fff; }
+.k-ov-topbar .k-ov-seg-count--muted { color: inherit; }
+.k-ov-topbar .k-ov-seg-count--blocking {
+  color: #fff;
+  background: #a02a14;
+  border-radius: 2px;
+}
+.k-ov-topbar .k-ov-host-btn { border-radius: 3px; }
+.k-ov-topbar .k-ov-host-btn:hover { background: rgb(255 255 255 / 12%); }
+:is(.k-ov-pulse-card, .k-ov-surface-card, .k-ov-surface-box, .k-ov-art-card, .k-ov-art-thumb) {
+  border-radius: var(--radius-card);
 }
