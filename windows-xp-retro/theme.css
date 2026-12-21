@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.16 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.17 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -3152,7 +3152,9 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
   line-height: 1.15;
 }
 
-/* 1.7.15 · Granted system permissions are read-only status indicators. */
+/* Granted permissions and computer status are read-only indicators. */
+.kettu-settings [data-section='hosts'] :is(.k-row-title, .ui-sg-control) > .ui-ss-badge[data-tone='ok'],
+.kettu-settings [data-section='hosts'] .k-host-title .ui-ss-badge[data-tone='ok'],
 .kettu-settings :is([data-setting-row='full-disk-access'], [data-setting-row='accessibility'], [data-setting-row='screen-recording'])
   .ui-sg-control > .ui-ss-badge[data-tone='ok'] {
   background: transparent !important;
@@ -3169,5 +3171,117 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
     height: 16px;
     border-radius: 0;
     background: url("assets/icons/ui-check.svg") center / contain no-repeat;
+  }
+}
+
+/* 1.7.17 · A green lamp denotes live connections and available computers.
+   The separate "Added" indicator keeps the check mark. */
+.kettu-settings [data-section='hosts'] :is(.k-host-title, .k-row-title) .ui-ss-badge[data-tone='ok'] {
+  color: var(--text-secondary) !important;
+  gap: 5px;
+  font-weight: 400;
+  &::before {
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid #336b28;
+    background: radial-gradient(circle at 34% 26%, #f4ffdc, #93e862 24%, #46af27 55%, #197815 85%);
+  }
+}
+
+/* XP radio groups in Conversation settings and the account theme picker. */
+.kettu-settings :is(
+  [data-setting-row='send-key'],
+  [data-setting-row='running-send'],
+  [data-setting-row='thought-expand'],
+  [data-setting-row='auto-expand-tools'],
+  [data-setting-row='auto-expand-depth'],
+  [data-setting-row='board-placement'],
+  [data-setting-row='new-session-board']
+) .ui-segc,
+.kettu-theme-row > .ui-segc {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  & .ui-segc__pill { display: none !important; }
+  & .ui-segc__track[role='radiogroup'] { gap: 7px; }
+  @container ui-as-main (max-width: 360px) {
+    & .ui-segc__track[role='radiogroup'] { gap: 3px; }
+    & .ui-segc__track > .ui-segc__opt[role='radio'] { padding-inline: 2px; }
+  }
+  /* The host dims both the group and its options. Dim the whole group once. */
+  &[data-disabled] .ui-segc__opt[role='radio']:disabled { opacity: 1; }
+  & .ui-segc__opt[role='radio'] {
+    padding-inline: 4px;
+    color: var(--text-primary);
+    background: transparent !important;
+    box-shadow: none !important;
+    font-weight: 400;
+    &:focus-visible { outline: 1px dotted currentColor; outline-offset: -1px; }
+    & .ui-segc__content { display: inline-flex; align-items: center; gap: 5px; }
+    & .ui-segc__content::before {
+      content: "";
+      flex: none;
+      box-sizing: border-box;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid var(--xp-select-edge);
+      background: linear-gradient(145deg, var(--border-subtle), var(--xp-select-paper) 60%);
+      box-shadow: inset 1px 1px 1px rgb(0 0 0 / 13%);
+    }
+    &[aria-checked='true'] .ui-segc__content::before {
+      background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px),
+                  linear-gradient(145deg, var(--border-subtle), var(--xp-select-paper) 60%);
+    }
+    &:hover:not(:disabled) .ui-segc__content::before { border-color: #dd9617; }
+    &:active:not(:disabled) .ui-segc__content::before { box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%); }
+    @media (forced-colors: active) {
+      &[aria-checked='true'] .ui-segc__content::before { border: 4px double ButtonText; }
+    }
+  }
+}
+
+/* Keep the palette and the row title. Allow a second line in narrow menus. */
+.kettu-theme-row {
+  height: auto;
+  min-height: 30px;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  & > .kettu-theme-row__label { flex: 1 0 auto; }
+  & > .ui-segc {
+    flex: none;
+    margin-inline-start: auto;
+    & .ui-segc__track[role='radiogroup'] { gap: 4px; }
+    & .ui-segc__opt[role='radio'][aria-label] {
+      width: auto !important;
+      padding-inline: 3px;
+      & .ui-segc__content { gap: 4px; }
+      &[aria-label='跟随系统'], &[aria-label='浅色'], &[aria-label='深色'] {
+        --xp-mode-labels: url("assets/icons/theme-modes-zh.svg");
+        --xp-mode-width: 2.1667em;
+      }
+      &[aria-label='System'], &[aria-label='Light'], &[aria-label='Dark'] {
+        --xp-mode-labels: url("assets/icons/theme-modes-en.svg");
+        --xp-mode-width: 3em;
+      }
+      &:is([aria-label='跟随系统'], [aria-label='System']) { --xp-mode-y: 0%; }
+      &:is([aria-label='浅色'], [aria-label='Light']) { --xp-mode-y: 50%; }
+      &:is([aria-label='深色'], [aria-label='Dark']) { --xp-mode-y: 100%; }
+      /* Keep an icon fallback for unrecognized translations. */
+      &:is([aria-label='跟随系统'], [aria-label='浅色'], [aria-label='深色'],
+           [aria-label='System'], [aria-label='Light'], [aria-label='Dark']) {
+        & .ui-segc__icon { display: none !important; }
+        & .ui-segc__content::after {
+          content: "";
+          width: var(--xp-mode-width);
+          height: 1.3333em;
+          background-color: currentColor;
+          mask: var(--xp-mode-labels) center var(--xp-mode-y) / 100% 300% no-repeat;
+          forced-color-adjust: none;
+        }
+      }
+    }
   }
 }
