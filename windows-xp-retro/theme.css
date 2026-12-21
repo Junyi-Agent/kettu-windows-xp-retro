@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.14 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.15 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -3147,4 +3147,24 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
   height: auto;
   align-self: stretch;
   line-height: 1.15;
+}
+
+/* 1.7.15 · Granted system permissions are read-only status indicators. */
+.kettu-settings :is([data-setting-row='full-disk-access'], [data-setting-row='accessibility'], [data-setting-row='screen-recording'])
+  .ui-sg-control > .ui-ss-badge[data-tone='ok'] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  padding: 0;
+  gap: 4px;
+  font-size: var(--text-small, 12px);
+  line-height: 18px;
+  &::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 0;
+    background: url("assets/icons/ui-check.svg") center / contain no-repeat;
+  }
 }
