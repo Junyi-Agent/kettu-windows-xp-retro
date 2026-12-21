@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.11 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.12 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -3087,4 +3087,49 @@ html[data-theme='dark'] .ui-ts .ui-ts__toast[data-type='success'] {
 .ui-ts[data-x='left'] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
   left: 26px;
   right: auto;
+}
+
+/* 1.7.12 · Text selection toolbar. Only the popup owns the frame. */
+html[data-theme] .ks-reply-pop[data-slot='popover-content'] {
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 65%, var(--bg-app)) !important;
+  background: linear-gradient(var(--button-outline-bg), var(--bg-app)) !important;
+  box-shadow: inset 1px 1px var(--xp-pane-glint), 2px 2px 0 rgb(0 0 0 / 20%) !important;
+  & .ks-reply-pills {
+    padding: 2px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  & .ks-reply-pills > .ks-reply-pill {
+    height: 24px;
+    padding: 0 9px;
+    color: var(--button-outline-fg);
+    background: transparent;
+    border: 0;
+    border-radius: 2px;
+    box-shadow: none;
+    font-weight: 400;
+    transition: none;
+    scale: none;
+    &:is(:hover, :focus-visible):not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+    &:focus-visible { outline: 1px dotted currentColor; outline-offset: -3px; }
+    &:active:not(:disabled) {
+      background: var(--bg-selected);
+      box-shadow: inset 0 0 0 1px var(--border-strong), inset 2px 2px 2px rgb(0 0 0 / 25%);
+    }
+    & + .ks-reply-pill { margin-left: 5px; }
+    & + .ks-reply-pill::before {
+      left: -3px;
+      top: 5px;
+      bottom: 5px;
+      background: color-mix(in srgb, var(--text-secondary) 38%, transparent);
+      box-shadow: 1px 0 var(--xp-pane-glint);
+      pointer-events: none;
+    }
+  }
 }
