@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.17 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.18 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -1208,6 +1208,117 @@ html[data-theme='dark'] [data-slot='radio-group-item']:is([data-checked], [aria-
     linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
 }
 
+/* 1.7.18 · Unify remaining circular radio-dot controls into XP SP2 green-dot radios */
+[data-slot='radio-group-tile'] > span[aria-hidden='true']::before,
+.k-relay-node__check--radio > svg {
+  display: none !important;
+}
+
+html[data-theme] :is(
+  [data-slot='radio-group-tile'] > span[aria-hidden='true'],
+  .k-radio__mark,
+  .fa-opt__radio,
+  .k-relay-node__check--radio,
+  input[type='radio']:not(.k-radio input)
+) {
+  box-sizing: border-box !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  border-radius: 9999px !important;
+}
+
+input[type='radio']:not(.k-radio input) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  margin: 0;
+  flex: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[type='radio']:not(.k-radio input):focus-visible {
+  outline: 1px dotted var(--text-primary) !important;
+  outline-offset: 2px !important;
+}
+
+input[type='radio']:not(.k-radio input):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+html[data-theme='light'] :is(
+  [data-slot='radio-group-tile'] > span[aria-hidden='true'],
+  .k-radio__mark,
+  .fa-opt__radio,
+  .k-relay-node__check--radio,
+  input[type='radio']:not(.k-radio input)
+) {
+  border: 1px solid var(--button-outline-border) !important;
+  background: linear-gradient(135deg, #d8d7cf 0%, #f4f3ee 40%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 16%) !important;
+}
+
+html[data-theme='dark'] :is(
+  [data-slot='radio-group-tile'] > span[aria-hidden='true'],
+  .k-radio__mark,
+  .fa-opt__radio,
+  .k-relay-node__check--radio,
+  input[type='radio']:not(.k-radio input)
+) {
+  border: 1px solid #5e84c4 !important;
+  background: linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+}
+
+html[data-theme] :is(
+  [data-slot='radio-group-tile']:hover:not(:disabled):not([data-disabled]) > span[aria-hidden='true'],
+  .k-radio:hover .k-radio__mark,
+  .fa-opt:hover:not(:disabled) .fa-opt__radio,
+  .k-relay-node:hover:not(:disabled) .k-relay-node__check--radio,
+  input[type='radio']:not(.k-radio input):hover:not(:disabled)
+) {
+  box-shadow: inset 0 0 0 2px #f8b330 !important;
+}
+
+html[data-theme='light'] :is(
+  [data-slot='radio-group-tile']:is([data-checked], [aria-checked='true']) > span[aria-hidden='true'],
+  .k-radio[data-on] .k-radio__mark,
+  .fa-opt:is([data-picked='true'], [aria-checked='true']) .fa-opt__radio,
+  .k-relay-node:is([data-selected], [aria-checked='true']) .k-relay-node__check--radio,
+  input[type='radio']:not(.k-radio input):checked
+) {
+  background:
+    radial-gradient(circle, #21a121 0%, #21a121 34%, #147514 40%, transparent 45%),
+    linear-gradient(135deg, #d8d7cf 0%, #f4f3ee 40%, #ffffff 100%) !important;
+}
+
+html[data-theme='dark'] :is(
+  [data-slot='radio-group-tile']:is([data-checked], [aria-checked='true']) > span[aria-hidden='true'],
+  .k-radio[data-on] .k-radio__mark,
+  .fa-opt:is([data-picked='true'], [aria-checked='true']) .fa-opt__radio,
+  .k-relay-node:is([data-selected], [aria-checked='true']) .k-relay-node__check--radio,
+  input[type='radio']:not(.k-radio input):checked
+) {
+  background:
+    radial-gradient(circle, #73db78 0%, #73db78 34%, #1e6e1c 40%, transparent 45%),
+    linear-gradient(135deg, #101520 0%, #171e2d 44%, #20283a 100%) !important;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] :is(
+    [data-slot='radio-group-item']:is([data-checked], [aria-checked='true']),
+    [data-slot='radio-group-tile']:is([data-checked], [aria-checked='true']) > span[aria-hidden='true'],
+    .k-radio[data-on] .k-radio__mark,
+    .fa-opt:is([data-picked='true'], [aria-checked='true']) .fa-opt__radio,
+    .k-relay-node:is([data-selected], [aria-checked='true']) .k-relay-node__check--radio,
+    input[type='radio']:not(.k-radio input):checked
+  ) {
+    border: 4px double ButtonText !important;
+  }
+}
+
 /* 1.7.4 · XP combo box. The control owns the outline, not the arrow. */
 html[data-theme='light'] {
   --xp-select-paper: #fff;
@@ -1746,29 +1857,22 @@ html[data-theme='dark'] .ui-buttonc[data-variant='ghost']:hover:not(:disabled) {
   color: #eef2fa !important;
 }
 
-/* Segmented Controls (.ui-segc, toggle-group, context plan view) */
+/* Segmented Controls (.ui-segc, toggle-group) */
 .ui-segc,
 .ui-segc__opt,
 [data-slot='toggle-group'],
-[data-slot='toggle-group-item'],
-.kettu-ctx__plan-view {
+[data-slot='toggle-group-item'] {
   border-radius: 2px !important;
 }
 
-.kettu-ctx__plan-view {
-  border: 1px solid var(--border-default) !important;
-  background: var(--tab-track-bg) !important;
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 10%) !important;
-}
-
-html[data-theme='light'] :is(.ui-segc__pill, .kettu-ctx__plan-thumb) {
+html[data-theme='light'] .ui-segc__pill {
   border-radius: 2px !important;
   border: 1px solid var(--button-outline-border) !important;
   background: linear-gradient(180deg, #ffffff 0%, #f4f2e8 65%, #e1ddd0 100%) !important;
   box-shadow: inset 0 2.5px 0 #f59b23 !important;
 }
 
-html[data-theme='dark'] :is(.ui-segc__pill, .kettu-ctx__plan-thumb) {
+html[data-theme='dark'] .ui-segc__pill {
   border-radius: 2px !important;
   border: 1px solid var(--button-outline-border) !important;
   background: linear-gradient(180deg, #323c52 0%, #242b3d 100%) !important;
@@ -3190,22 +3294,52 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
   }
 }
 
-/* XP radio groups in Conversation settings and the account theme picker. */
-.kettu-settings :is(
-  [data-setting-row='send-key'],
-  [data-setting-row='running-send'],
-  [data-setting-row='thought-expand'],
-  [data-setting-row='auto-expand-tools'],
-  [data-setting-row='auto-expand-depth'],
-  [data-setting-row='board-placement'],
-  [data-setting-row='new-session-board']
-) .ui-segc,
-.kettu-theme-row > .ui-segc {
+/* 1.7.18 · XP radio groups across Settings, plugins, dialogs, popovers and forms. */
+:is(
+  .kettu-settings .ui-sg-card .ui-segc,
+  .kettu-sd .kettu-sd__stack > .ui-segc,
+  .kettu-sd .kettu-sd__field > .ui-segc,
+  .k-native-row__end > .ui-segc,
+  .k-mcp-projects > .ui-segc,
+  .ui-sg-card > .ui-sg-row > .ui-segc,
+  span.k-field + .ui-segc,
+  [id$='-default-workspace'] + .ui-segc,
+  [data-slot='popover-content'] .ui-segc[data-full],
+  .k-share__choose > .ui-segc,
+  .ks-pub-row > .ui-segc,
+  .kp-office__q + .ui-segc,
+  fieldset .ui-segc,
+  .ks-plan__label + .ui-segc,
+  .k-vt-field-row__ctl > .ui-segc,
+  .kettu-plan-pop__head > .ui-segc,
+  .kettu-theme-row > .ui-segc
+) {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   & .ui-segc__pill { display: none !important; }
   & .ui-segc__track[role='radiogroup'] { gap: 7px; }
+  &[data-full] .ui-segc__scroller {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  &[data-full] .ui-segc__track[role='radiogroup'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px 12px;
+    width: 100%;
+  }
+  &[data-full] .ui-segc__opt[role='radio'] {
+    flex: 0 1 auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    justify-content: flex-start;
+    padding-inline: 2px;
+  }
   @container ui-as-main (max-width: 360px) {
     & .ui-segc__track[role='radiogroup'] { gap: 3px; }
     & .ui-segc__track > .ui-segc__opt[role='radio'] { padding-inline: 2px; }
@@ -3240,6 +3374,139 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
     @media (forced-colors: active) {
       &[aria-checked='true'] .ui-segc__content::before { border: 4px double ButtonText; }
     }
+  }
+}
+
+/* 1.7.18 · Dialog, form and overview toggle-group radio controls. */
+:is(
+  [data-slot='dialog-content'] [data-slot='field'] [data-slot='toggle-group'],
+  .ks-form__field [data-slot='toggle-group'],
+  [data-slot='dialog-content']:has(#report-what) [data-slot='toggle-group'],
+  .k-ov-plan-modes [data-slot='toggle-group']
+) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 10px !important;
+  & [data-slot='segmented-thumb'] { display: none !important; }
+  & [data-slot='toggle-group-item'] {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 22px;
+    padding: 2px 4px !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+    font-weight: 400 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    &:focus-visible { outline: 1px dotted currentColor !important; outline-offset: -1px; }
+    &::before {
+      content: "";
+      flex: none;
+      box-sizing: border-box;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid var(--xp-select-edge);
+      background: linear-gradient(145deg, var(--border-subtle), var(--xp-select-paper) 60%);
+      box-shadow: inset 1px 1px 1px rgb(0 0 0 / 13%);
+    }
+    &:is([data-active], [data-pressed], [aria-pressed='true'])::before {
+      background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px),
+                  linear-gradient(145deg, var(--border-subtle), var(--xp-select-paper) 60%);
+    }
+    &:hover:not(:disabled):not([aria-disabled='true'])::before { border-color: #dd9617; }
+    &:active:not(:disabled):not([aria-disabled='true'])::before { box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%); }
+    @media (forced-colors: active) {
+      &:is([data-active], [data-pressed], [aria-pressed='true'])::before { border: 4px double ButtonText; }
+    }
+  }
+}
+
+/* 1.7.18 · Custom radiogroup controls in dialogs, popovers and permission cards. */
+:is(
+  [data-slot='dialog-content'] .mx-tweak-seg[role='radiogroup'],
+  div[role='radiogroup'].grid.grid-cols-2.bg-subtle,
+  .ui-prc__scopes[role='radiogroup'],
+  div[role='radiogroup'].inline-flex.bg-surface,
+  .kettu-ctx__plan-view[role='radiogroup']
+) {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px 10px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  & > .kettu-ctx__plan-thumb { display: none !important; }
+  & > button[role='radio'] {
+    flex: 0 1 auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    height: auto !important;
+    min-height: 22px;
+    padding: 2px 4px !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+    font-weight: 400 !important;
+    text-align: left !important;
+    &:hover {
+      background: transparent !important;
+      color: var(--text-primary) !important;
+    }
+    &:focus-visible { outline: 1px dotted currentColor !important; outline-offset: -1px; }
+    &::before {
+      content: "";
+      flex: none;
+      box-sizing: border-box;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid var(--xp-select-edge);
+      background: linear-gradient(145deg, var(--border-subtle), var(--xp-select-paper) 60%);
+      box-shadow: inset 1px 1px 1px rgb(0 0 0 / 13%);
+    }
+    &[aria-checked='true']::before {
+      background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px),
+                  linear-gradient(145deg, var(--border-subtle), var(--xp-select-paper) 60%);
+    }
+    &:hover:not(:disabled)::before { border-color: #dd9617; }
+    &:active:not(:disabled)::before { box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%); }
+    @media (forced-colors: active) {
+      &[aria-checked='true']::before { border: 4px double ButtonText; }
+    }
+  }
+}
+
+:is(.ui-prc__scopes[role='radiogroup'], div[role='radiogroup'].grid.grid-cols-2.bg-subtle) {
+  display: flex !important;
+  width: 100%;
+}
+
+.kettu-ctx__plan-view[role='radiogroup'] > .kettu-ctx__plan-opt[role='radio'] {
+  min-height: 18px !important;
+  padding: 0 2px !important;
+  gap: 4px !important;
+  &::before {
+    width: 12px !important;
+    height: 12px !important;
   }
 }
 
