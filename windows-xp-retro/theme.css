@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.12 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.13 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -3132,4 +3132,11 @@ html[data-theme] .ks-reply-pop[data-slot='popover-content'] {
       pointer-events: none;
     }
   }
+}
+
+/* 1.7.13 · Let the Memory project picker set the height of its Add button. */
+html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-actions > .ui-ss-select.k-select + .ui-buttonc {
+  height: auto;
+  align-self: stretch;
+  line-height: 1.15;
 }
