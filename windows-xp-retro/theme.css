@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.15 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.16 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2656,6 +2656,7 @@ html[data-theme] :is(
   button.kettu-agent-picker__head-link,
   .kmp-adv__foot-links > button.kmp-link:is(:first-child, :last-child),
   .kr-raw > .block-frame-header > button[data-variant='quiet'][data-size='xs'],
+  .kr-raw > button.block-frame-more,
   button.k-u-plans__more,
   .mx-sechead__end > button.mx-more
 ):not(:disabled, [aria-disabled='true']) {
@@ -2678,6 +2679,8 @@ html[data-theme] :is(
     &, &:is(:hover, :focus-visible) { color: LinkText !important; }
   }
 }
+
+.kr-raw > button.block-frame-more { border-radius: 0; }
 
 /* Remove only the decorative glyphs next to link text. Preserve labels and quota warnings. */
 :is(
