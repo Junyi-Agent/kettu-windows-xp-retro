@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.18 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.19 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -289,6 +289,15 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-
 
 /* Authentic Luna Blue XP Taskbar Footer + Iconic Green Start User Button */
 [data-kettu-region='sidebar'] > .ui-as-side__foot {
+  background: transparent !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu {
+  box-sizing: border-box;
+  padding: 3px 4px;
+  border-radius: 3px;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--primary-from) 38%, #ffffff) 0%,
@@ -298,13 +307,9 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-
   ) !important;
   border-top: 1px solid color-mix(in srgb, var(--primary-from) 60%, #ffffff) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%);
-  color: #ffffff !important;
-  --icon-default: #ffffff;
-  --ink: #ffffff;
-  --muted: #e8f2ff;
 }
 
-[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-user {
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user {
   background: linear-gradient(180deg, #74d962 0%, #42b03c 26%, #2f8c29 82%, #236e1e 100%) !important;
   color: #ffffff !important;
   border: 1px solid #164f13 !important;
@@ -315,23 +320,30 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] [data-kettu-slot='sidebar-
   text-shadow: 0 1px 1px rgb(0 40 0 / 60%);
 }
 
-[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-user * {
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user * {
   color: #ffffff !important;
 }
 
-[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-user:hover {
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user:hover {
   background: linear-gradient(180deg, #86e675 0%, #4ec247 26%, #369e2f 82%, #297d23 100%) !important;
   box-shadow:
     inset 0 0 0 1.5px #ffe27a,
     inset 0 1px 0 rgb(255 255 255 / 62%) !important;
 }
 
-[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-icon-btn {
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-icon-btn,
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .kettu-plan-ring > .ui-as-icon-btn,
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .kettu-plan-ring > .kettu-plan-ring__button {
   color: #ffffff !important;
+  --icon-default: #ffffff;
+  --ink: #ffffff;
+  --muted: #e8f2ff;
   border-radius: 3px !important;
 }
 
-[data-kettu-region='sidebar'] > .ui-as-side__foot .ui-as-icon-btn:hover {
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-icon-btn:hover,
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .kettu-plan-ring > .ui-as-icon-btn:hover,
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .kettu-plan-ring > .kettu-plan-ring__button:hover {
   background: rgb(255 255 255 / 22%) !important;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 48%);
 }
@@ -1736,7 +1748,7 @@ html[data-theme='dark'] .kettu-wave__level::before {
   border-radius: 1px !important;
 }
 
-html[data-theme='light'] :is(.kettu-ctx__tier, .ui-ss-badge, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
+html[data-theme='light'] :is(.kettu-ctx__tier, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
   border-radius: 2px !important;
   border: 1px solid #7f9db9 !important;
   background: linear-gradient(180deg, #ffffff 0%, #eae6d5 100%) !important;
@@ -1744,7 +1756,7 @@ html[data-theme='light'] :is(.kettu-ctx__tier, .ui-ss-badge, .k-multi-pill, .ket
   box-shadow: inset 0 1px 0 #ffffff !important;
 }
 
-html[data-theme='dark'] :is(.kettu-ctx__tier, .ui-ss-badge, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
+html[data-theme='dark'] :is(.kettu-ctx__tier, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
   border-radius: 2px !important;
   border: 1px solid #4d6085 !important;
   background: #242c3e !important;
@@ -1752,28 +1764,75 @@ html[data-theme='dark'] :is(.kettu-ctx__tier, .ui-ss-badge, .k-multi-pill, .kett
   box-shadow: none !important;
 }
 
-html[data-theme='light'] .ui-ss-badge[data-tone='ok'] {
-  border-color: #4b9e47 !important;
-  background: #eaf5e8 !important;
-  color: #175e15 !important;
+/* Windows XP SP2 sunken status-bar panes for inline badges (never button-like) */
+.ui-ss-badge {
+  border-radius: 0 !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+  padding: 0 5px;
+  line-height: 17px;
 }
 
-html[data-theme='dark'] .ui-ss-badge[data-tone='ok'] {
-  border-color: #36693c !important;
-  background: #1a2e20 !important;
-  color: #73db78 !important;
+html[data-theme='light'] .ui-ss-badge {
+  background: #e6e2d3 !important;
+  border-color: #9e9a8a #ffffff #ffffff #9e9a8a !important;
+  color: #384659 !important;
 }
 
-html[data-theme='light'] .ui-ss-badge[data-tone='warn'] {
-  border-color: #c47d00 !important;
-  background: #fcf4dc !important;
-  color: #804900 !important;
+html[data-theme='dark'] .ui-ss-badge {
+  background: #171d2b !important;
+  border-color: #0c1018 #3b4966 #3b4966 #0c1018 !important;
+  color: #b8c6de !important;
 }
 
-html[data-theme='dark'] .ui-ss-badge[data-tone='warn'] {
-  border-color: #8f6214 !important;
-  background: #302718 !important;
+html[data-theme='light'] .ui-ss-badge:is([data-tone='warn'], .ks-badge-warn) {
+  background: #ffffe1 !important;
+  border-color: #b5a36b #ffffff #ffffff #b5a36b !important;
+  color: #703d00 !important;
+}
+
+html[data-theme='dark'] .ui-ss-badge:is([data-tone='warn'], .ks-badge-warn) {
+  background: #302816 !important;
+  border-color: #171208 #6b582c #6b582c #171208 !important;
   color: #f5c25b !important;
+}
+
+html[data-theme='light'] .ui-ss-badge:is([data-tone='primary'], .ks-badge-pro) {
+  background: #e3edfc !important;
+  border-color: #8ba6cc #ffffff #ffffff #8ba6cc !important;
+  color: #0a3b8c !important;
+}
+
+html[data-theme='dark'] .ui-ss-badge:is([data-tone='primary'], .ks-badge-pro) {
+  background: #1a2942 !important;
+  border-color: #0c1526 #496596 #496596 #0c1526 !important;
+  color: #9bc5ff !important;
+}
+
+html[data-theme='light'] .ui-ss-badge:is([data-tone='danger'], .k-badge-error, .ks-badge-danger) {
+  background: #fce8e6 !important;
+  border-color: #c98a84 #ffffff #ffffff #c98a84 !important;
+  color: #9e1b1b !important;
+}
+
+html[data-theme='dark'] .ui-ss-badge:is([data-tone='danger'], .k-badge-error, .ks-badge-danger) {
+  background: #33191d !important;
+  border-color: #170a0d #6e373f #6e373f #170a0d !important;
+  color: #ff9c9c !important;
+}
+
+html[data-theme='light'] .ui-ss-badge.k-beta-points-pill {
+  background: #fff6dc !important;
+  border-color: #bfa15e #ffffff #ffffff #bfa15e !important;
+  color: #703d00 !important;
+}
+
+html[data-theme='dark'] .ui-ss-badge.k-beta-points-pill {
+  background: #332917 !important;
+  border-color: #171108 #755b2c #755b2c #171108 !important;
+  color: #f6cb70 !important;
 }
 
 /* --- 16. Full Component-Wide Windows XP SP2 UI Sweep --- */
@@ -2800,6 +2859,76 @@ html[data-theme] :is(
   display: none !important;
 }
 
+/* XP hyperlinks for inline labeled ghost .ui-buttonc actions (e.g. "打开目录").
+ * Keep icon-only buttons, active toggle pills, shell chrome, and dialog footers intact. */
+html[data-theme] :is(
+  a.ui-buttonc[data-variant='ghost']:has(> .ui-buttonc__label),
+  button.ui-buttonc[data-variant='ghost']:not([data-icon-only], .k-agy-aux-btn[data-open='true']):has(> .ui-buttonc__label[data-text])
+):not(
+  [data-kettu-region='topbar'] .ui-buttonc,
+  [data-kettu-region='sidebar'] .ui-buttonc,
+  .kettu-sd__foot > .ui-buttonc,
+  .k-mem__savebar > .ui-buttonc,
+  .k-relay-buttons > .ui-buttonc,
+  .k-mkt-connect__actions > .ui-buttonc,
+  .mx-sheet-foot__acts > .ui-buttonc,
+  .kp-review-pop__foot > .ui-buttonc,
+  .k-vt-pop__foot > .ui-buttonc,
+  .ks-handoff-actions > .ui-buttonc,
+  .kbs-ask-acts > .ui-buttonc,
+  .k-beta-well__actions > .ui-buttonc,
+  .k-fleet-drawer__actions > .ui-buttonc
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 2px !important;
+  font-weight: 400 !important;
+  transform: none !important;
+
+  &:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  &:not([data-loading]) > .ui-buttonc__icon:not(:has(.ui-buttonc__spinner)) {
+    display: none !important;
+  }
+
+  &:not(:disabled, [aria-disabled='true']) {
+    color: var(--xp-action-link) !important;
+    text-decoration: underline solid currentColor 1px !important;
+    text-underline-offset: 2px;
+    text-decoration-skip-ink: none;
+    cursor: pointer;
+
+    & > .ui-buttonc__label {
+      padding-bottom: 1px;
+      text-decoration: underline solid currentColor 1px !important;
+      text-underline-offset: 2px;
+      text-decoration-skip-ink: none;
+    }
+
+    &:is(:hover, :focus-visible) {
+      color: var(--xp-action-hover) !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor !important;
+      outline-offset: -1px;
+    }
+
+    @media (forced-colors: active) {
+      &, &:is(:hover, :focus-visible) { color: LinkText !important; }
+    }
+  }
+}
+
 /* 1.7.8 · Named settings groups. Keep hints outside and actions in the header. */
 html[data-theme='dark'] .kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card) {
   --xp-group-line: #516587;
@@ -3078,14 +3207,6 @@ html[data-theme] button.avs-mode {
 :is(.kettu-settings, .kettu-sd) .k-mem-search {
   box-sizing: border-box;
   height: 28px;
-  border: 1px solid var(--xp-select-edge);
-  border-radius: 0;
-  background: var(--xp-select-paper);
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%);
-  &:focus-within {
-    border-color: var(--xp-select-hot);
-    box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%), 0 0 0 1px var(--xp-select-hot);
-  }
   & > input { color: var(--xp-select-ink); }
   & > input::placeholder { color: var(--text-placeholder); opacity: 1; }
 }
@@ -3109,7 +3230,7 @@ html[data-theme] button.avs-mode {
     & .k-thing { gap: 8px; }
     & .k-end { flex-wrap: wrap; max-width: 60%; justify-content: flex-end; }
     & .k-end .ui-ss-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-    & .k-end .ui-ss-badge[data-tone='ok'] { padding: 1px 5px 1px 3px; gap: 4px; }
+    & .k-end .ui-ss-badge[data-tone='ok'] { gap: 4px; }
     & .k-end .ui-ss-badge[data-tone='ok']::before {
       width: 14px;
       height: 14px;
@@ -3256,41 +3377,110 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
   line-height: 1.15;
 }
 
-/* Granted permissions and computer status are read-only indicators. */
-.kettu-settings [data-section='hosts'] :is(.k-row-title, .ui-sg-control) > .ui-ss-badge[data-tone='ok'],
-.kettu-settings [data-section='hosts'] .k-host-title .ui-ss-badge[data-tone='ok'],
-.kettu-settings :is([data-setting-row='full-disk-access'], [data-setting-row='accessibility'], [data-setting-row='screen-recording'])
-  .ui-sg-control > .ui-ss-badge[data-tone='ok'] {
+/* Read-only status text and XP SP2 3D LED lamps app-wide (Settings, dialogs, Bots, Routines, Marketplace). */
+.ui-ss-badge:is([data-tone='ok'], .ks-badge-ok):not(.k-beta-confirmed-pill) {
+  display: inline-flex;
+  align-items: center;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  color: var(--text-primary) !important;
-  padding: 0;
-  gap: 4px;
+  padding: 0 !important;
+  gap: 5px;
   font-size: var(--text-small, 12px);
+  font-weight: 400 !important;
   line-height: 18px;
+  color: var(--text-secondary) !important;
   &::before {
     content: "";
-    width: 16px;
-    height: 16px;
-    border-radius: 0;
-    background: url("assets/icons/ui-check.svg") center / contain no-repeat;
-  }
-}
-
-/* 1.7.17 · A green lamp denotes live connections and available computers.
-   The separate "Added" indicator keeps the check mark. */
-.kettu-settings [data-section='hosts'] :is(.k-host-title, .k-row-title) .ui-ss-badge[data-tone='ok'] {
-  color: var(--text-secondary) !important;
-  gap: 5px;
-  font-weight: 400;
-  &::before {
+    flex: none;
     box-sizing: border-box;
     width: 9px;
     height: 9px;
     border-radius: 50%;
     border: 1px solid #336b28;
     background: radial-gradient(circle at 34% 26%, #f4ffdc, #93e862 24%, #46af27 55%, #197815 85%);
+  }
+}
+
+:is(.k-end, .ui-sg-control) > .ui-ss-badge:not(.k-badge-error):not(.k-beta-confirmed-pill):not(.ks-badge-warn):not(.ks-badge-pro):not(.ks-badge-danger):not([data-tone='danger']) {
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 5px;
+  font-size: var(--text-small, 12px);
+  font-weight: 400 !important;
+  line-height: 18px;
+}
+
+:is(.k-end, .ui-sg-control) > .ui-ss-badge:not(.k-badge-error):not(.k-beta-confirmed-pill):not(.ks-badge-warn):not(.ks-badge-pro):not(.ks-badge-danger):not([data-tone='danger']):not([data-tone='warn']):not([data-tone='primary']) {
+  color: var(--text-secondary) !important;
+}
+
+html[data-theme='light'] :is(.k-end, .ui-sg-control) > .ui-ss-badge[data-tone='warn'] {
+  color: #703d00 !important;
+}
+
+html[data-theme='dark'] :is(.k-end, .ui-sg-control) > .ui-ss-badge[data-tone='warn'] {
+  color: #f5c25b !important;
+}
+
+:is(.k-end, .ui-sg-control) > .ui-ss-badge[data-tone='warn']::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #8a5400;
+  background: radial-gradient(circle at 34% 26%, #fff8d6, #ffd454 26%, #e09112 58%, #9e5c00 88%);
+}
+
+html[data-theme='light'] :is(.k-end, .ui-sg-control) > .ui-ss-badge[data-tone='primary'] {
+  color: #0a3b8c !important;
+}
+
+html[data-theme='dark'] :is(.k-end, .ui-sg-control) > .ui-ss-badge[data-tone='primary'] {
+  color: #8dc0ff !important;
+}
+
+:is(.k-end, .ui-sg-control) > .ui-ss-badge[data-tone='primary']:not(:has([data-slot='spinner'], svg))::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #1b4d9c;
+  background: radial-gradient(circle at 34% 26%, #e8f4ff, #7eb8ff 26%, #2b73dc 58%, #124496 88%);
+}
+
+/* Granted permissions, added computers and harness statuses keep the green check mark. */
+.kettu-settings :is([data-section='hosts'], [data-setting-row^='account-added-']) .ui-sg-control > .ui-ss-badge[data-tone='ok'],
+.kettu-settings :is([data-setting-row='full-disk-access'], [data-setting-row='accessibility'], [data-setting-row='screen-recording'])
+  .ui-sg-control > .ui-ss-badge[data-tone='ok'] {
+  color: var(--text-primary) !important;
+  gap: 4px;
+  &::before {
+    width: 16px;
+    height: 16px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: url("assets/icons/ui-check.svg") center / contain no-repeat;
+  }
+}
+
+.kettu-settings [data-section='harnesses'] .k-end .ui-ss-badge[data-tone='ok'] {
+  color: var(--text-primary) !important;
+  gap: 4px;
+  &::before {
+    width: 14px;
+    height: 14px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: url("assets/icons/ui-check.svg") center / contain no-repeat;
   }
 }
 
@@ -3550,5 +3740,294 @@ html[data-client='desktop'] .kettu-settings [data-section='memory'] .k-head-acti
         }
       }
     }
+  }
+}
+
+/* Classic XP sunken edit boxes for search inputs app-wide (strip search icons, rounded pills & focus halos). */
+html[data-theme='light'] {
+  --xp-edit-bg: #ffffff;
+  --xp-edit-border: #7f9db9;
+  --xp-edit-focus: #003c74;
+  --xp-edit-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%);
+}
+html[data-theme='dark'] {
+  --xp-edit-bg: #141924;
+  --xp-edit-border: #4d6085;
+  --xp-edit-focus: #6da0e0;
+  --xp-edit-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%);
+}
+
+/* 1. Hide decorative magnifying-glass icons inside search inputs only (never toolbar/clear buttons). */
+:is(
+  .ui-sm-search,
+  .kettu-settings__search,
+  .k-mem-search,
+  .k-ar-search,
+  .k-ar-pop__search,
+  .kmp-m3-search,
+  .ui-as-search,
+  .mk4-search,
+  .mk4-find,
+  .mk4-hostmenu__search,
+  .k-mcp-search,
+  .kbp-search,
+  .kbg-pop__search,
+  .kl-search,
+  .kp-find,
+  .k-al-search,
+  .ksi-search,
+  .ks-family__finished-search,
+  .ui-cmc__search,
+  .ss-search,
+  .ks-find__bar,
+  .km-find__bar,
+  [data-table-modal-search]
+) > svg:first-child,
+.kp-tsearch > .kp-tsearch__icon,
+:is(div, label):has(> svg[data-kettu-theme-icon='ui.search'] + input) > svg[data-kettu-theme-icon='ui.search'],
+[data-slot='input-group'] > [data-slot='input-group-addon']:has(> svg[data-kettu-theme-icon='ui.search']) {
+  display: none !important;
+}
+
+/* 2. Flex-wrapper search boxes -> crisp sharp-cornered sunken XP edit boxes, zero outer focus halo. */
+html[data-theme] :is(
+  .ui-sm-search,
+  .kettu-settings__search,
+  .k-mem-search,
+  .k-ar-search,
+  .kmp-m3-search,
+  .ui-as-search,
+  .mk4-search,
+  .mk4-find,
+  .mk4-hostmenu__search,
+  .k-mcp-search,
+  .kbp-search,
+  .kbg-pop__search,
+  .kl-search,
+  .kp-find,
+  .kp-find--rail,
+  .k-al-search,
+  .ksi-search,
+  .ks-family__finished-search,
+  :is(div, label):has(> svg[data-kettu-theme-icon='ui.search']:not(.absolute) + input):not(.ss-search, .k-ar-pop__search, .ui-cmc__search, .ks-find__bar, .km-find__bar, .kp-tsearch, .border-b)
+) {
+  border-radius: 0 !important;
+  border: 1px solid var(--xp-edit-border) !important;
+  background: var(--xp-edit-bg) !important;
+  box-shadow: var(--xp-edit-shadow) !important;
+  outline: none !important;
+  padding-inline: 7px 6px !important;
+
+  &:is(:focus-within, [data-filled]) {
+    border-color: var(--xp-edit-border) !important;
+    background: var(--xp-edit-bg) !important;
+    box-shadow: var(--xp-edit-shadow) !important;
+    outline: none !important;
+  }
+
+  &:focus-within {
+    border-color: var(--xp-edit-focus) !important;
+  }
+
+  & > input {
+    color: var(--text-primary);
+  }
+}
+
+/* Preserve snug right padding for .kp-find__modes inside Files panel search. */
+html[data-theme] :is(.kp-find, .kp-find--rail) {
+  padding-inline: 6px 2px !important;
+}
+
+/* 3. Standalone <input> search fields (border on input itself; reset icon left-padding). */
+html[data-theme] :is(
+  .ss-search > input,
+  .k-pages__find,
+  .ks-genui-table__search,
+  .k-toc-panel__search > input,
+  .mx-tool-search,
+  .ui-ccc__menu-search,
+  [data-table-modal-search] > input,
+  div:has(> svg[data-kettu-theme-icon='ui.search'].absolute + input) > input
+) {
+  border-radius: 0 !important;
+  border: 1px solid var(--xp-edit-border) !important;
+  background: var(--xp-edit-bg) !important;
+  box-shadow: var(--xp-edit-shadow) !important;
+  outline: none !important;
+  padding-left: 7px !important;
+  color: var(--text-primary);
+
+  &:is(:focus, :focus-visible) {
+    border-color: var(--xp-edit-focus) !important;
+    box-shadow: var(--xp-edit-shadow) !important;
+    outline: none !important;
+  }
+}
+
+/* 4. Floating in-page Find bars (terminal / browser / session / markdown): square XP frame, keep nav/toggle buttons. */
+html[data-theme] :is(.kp-tsearch, .ks-find__bar, .km-find__bar) {
+  border-radius: 0 !important;
+  border: 1px solid var(--xp-edit-border) !important;
+  background: var(--xp-edit-bg) !important;
+  box-shadow: var(--xp-edit-shadow), 2px 2px 0 rgb(0 0 0 / 20%) !important;
+  padding-left: 7px !important;
+
+  &:focus-within {
+    border-color: var(--xp-edit-focus) !important;
+  }
+}
+
+/* 5. Flatten circular grey pill clear buttons inside search inputs into clean XP icon triggers. */
+:is(
+  .ui-sm-search > button,
+  .ui-as-search__clear,
+  .mk4-search__clear,
+  .k-ar-search__clear,
+  .k-mem-search__clear,
+  .kbp-search__clear,
+  .k-al-search__clear
+) {
+  border-radius: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  &:hover {
+    background: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor !important;
+    outline-offset: -1px;
+    box-shadow: none !important;
+  }
+}
+
+/* Audit sweep: sharp XP Settings pills (replace 999px capsules). */
+.kettu-settings .kettu-settings__badge,
+:is(.kettu-settings, .kettu-sd) :is(.k-mem-search__badge, .k-badge-action) {
+  border-radius: 2px !important;
+}
+.kettu-settings .kettu-settings__badge {
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+:is(.kettu-settings, .kettu-sd) .k-mem-search__badge {
+  border: 1px solid var(--border-default);
+}
+
+/* Audit sweep: remaining XP blue underlined hyperlinks with decorative icons removed
+ * (Hosts "前往更新", Model Providers catalog/detail links, [data-kettu-slot='button'][data-variant='link'],
+ * and inline ghost [data-kettu-slot='button'] actions in Bot Workbench, Bot cards & Board pane).
+ * Preserves .kmp-adv__foot-links middle credential action, topbar/sidebar, .kbw-bar-btn, and .ks-title. */
+html[data-theme] :is(
+  button.k-host-update-link,
+  :is(.kmp-cat-end, .kmp-cat-more, .kmp-row) > button.kmp-link,
+  [data-kettu-slot='button'][data-variant='link'],
+  :is(.kbmd-topbar__acts, .kbs-preview__state-acts, .kbp-none-v, .ks-botdl__acts, .ks-botrow__end, .kb-detail__acts) > [data-kettu-slot='button'][data-variant='ghost'],
+  button.kl-cmd-copy[data-kettu-slot='button'][data-variant='ghost'],
+  [data-kettu-slot='button'][data-variant='ghost']:has(> svg[data-icon='inline-start']):not(.kbw-bar-btn)
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 2px !important;
+  font-weight: 400 !important;
+  transform: none !important;
+
+  &:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  & > svg:not(.animate-spin, [data-slot='spinner']) {
+    display: none !important;
+  }
+
+  &:not(:disabled, [aria-disabled='true']) {
+    text-decoration: underline solid currentColor 1px !important;
+    text-underline-offset: 2px;
+    text-decoration-skip-ink: none;
+    cursor: pointer;
+
+    & > span {
+      text-decoration: underline solid currentColor 1px !important;
+      text-underline-offset: 2px;
+      text-decoration-skip-ink: none;
+    }
+
+    &:not([data-tone='attention']) {
+      color: var(--xp-action-link) !important;
+    }
+
+    &:not([data-tone='attention']):is(:hover, :focus-visible) {
+      color: var(--xp-action-hover) !important;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor !important;
+      outline-offset: -1px;
+    }
+
+    @media (forced-colors: active) {
+      &, &:is(:hover, :focus-visible) { color: LinkText !important; }
+    }
+  }
+}
+
+html[data-theme='light'] button.k-host-update-link[data-tone='attention']:not(:disabled, [aria-disabled='true']) {
+  color: #9e3800 !important;
+  &:is(:hover, :focus-visible) { color: #c44700 !important; }
+}
+
+html[data-theme='dark'] button.k-host-update-link[data-tone='attention']:not(:disabled, [aria-disabled='true']) {
+  color: #ffb86c !important;
+  &:is(:hover, :focus-visible) { color: #ffd4a3 !important; }
+}
+
+/* Audit sweep: strip rounded corners & 3px outer focus halos from remaining text inputs/textareas app-wide. */
+html[data-theme] :is(
+  [data-slot='input'],
+  [data-slot='textarea'],
+  [data-slot='input-group'],
+  .ui-sg-input,
+  .ui-sg-url
+):is(:focus, :focus-visible, :focus-within) {
+  border-color: var(--xp-edit-focus) !important;
+  box-shadow: var(--xp-edit-shadow) !important;
+  outline: none !important;
+}
+
+html[data-theme] :is(
+  .k-mem__field,
+  .k-mem__body--edit,
+  .mx-key-input,
+  .pf-url input,
+  .pf-input,
+  .pf-input--handle,
+  .k-prompt__textarea,
+  .k-vt-num,
+  .k-vt-color,
+  .k-vt-input,
+  .k-vt-select,
+  .kp-addr,
+  .kp-jsdialog__input,
+  .k-tray-hex-input,
+  .ss-field input:is([type='text'], [type='search'], [type='password'], [type='url'], [type='email'], [type='number'], :not([type])),
+  :is(.kettu-settings, .kettu-sd) input:is([type='text'], [type='search'], [type='password'], [type='url'], [type='email'], [type='number'])[class*='rounded']:not(.k-title-input, :is(.ui-sm-search, .kettu-settings__search, .k-mem-search, .k-ar-search, .k-ar-pop__search, .kmp-m3-search, .ui-sg-url, [data-slot='input-group']) input)
+) {
+  border-radius: 0 !important;
+  border: 1px solid var(--xp-edit-border) !important;
+  background: var(--xp-edit-bg) !important;
+  box-shadow: var(--xp-edit-shadow) !important;
+  outline: none !important;
+
+  &:is(:focus, :focus-visible, :focus-within) {
+    border-color: var(--xp-edit-focus) !important;
+    background: var(--xp-edit-bg) !important;
+    box-shadow: var(--xp-edit-shadow) !important;
+    outline: none !important;
   }
 }
