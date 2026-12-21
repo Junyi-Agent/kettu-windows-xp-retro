@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.10 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.11 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -80,7 +80,7 @@ html[data-theme='dark'] [data-kettu-slot='dialog'] {
 
 [data-kettu-region='topbar'] :is(.ks-title, .ks-crumb, .ks-chip, .ks-title-more, .kp-tool, .ui-as-icon-btn),
 [data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost'],
-[data-kettu-region='topbar'] button:not(.ui-segc__opt):not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-kettu-slot='tab']) {
+[data-kettu-region='topbar'] button:not(.ui-segc__opt, .avs-mode):not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-kettu-slot='tab']) {
   color: #ffffff !important;
 }
 
@@ -2857,4 +2857,234 @@ html[data-theme='dark'] .kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card
 .k-ov-topbar .k-ov-host-btn:hover { background: rgb(255 255 255 / 12%); }
 :is(.k-ov-pulse-card, .k-ov-surface-card, .k-ov-surface-box, .k-ov-art-card, .k-ov-art-thumb) {
   border-radius: var(--radius-card);
+}
+
+/* 1.7.11 · Explorer task panes and toolbar controls */
+html[data-theme='light'] {
+  --xp-pane-ink: color-mix(in srgb, var(--primary-from) 65%, #091737);
+  --xp-pane-glint: rgb(255 255 255 / 85%);
+  --xp-button-face: linear-gradient(#fff, var(--button-outline-bg) 55%, #dedacb);
+  --xp-photo-edge: #f8fbff;
+}
+html[data-theme='dark'] {
+  --xp-pane-ink: #e0edff;
+  --xp-pane-glint: rgb(166 190 236 / 18%);
+  --xp-button-face: linear-gradient(var(--bg-raised), var(--button-outline-bg) 55%, var(--bg-app));
+  --xp-photo-edge: #93a9c8;
+}
+html[data-theme] .kettu-ab-view > .kettu-ab-view__head {
+  --xp-pane-end: var(--bg-selected);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(100deg, var(--bg-surface), var(--bg-hover) 60%, var(--xp-pane-end));
+  box-shadow: inset 0 0 0 1px var(--border-default), inset 0 2px var(--xp-pane-glint);
+  color: var(--xp-pane-ink);
+  padding-inline: 2px 3px;
+  &:is(:hover, [data-menu]) { --xp-pane-end: color-mix(in srgb, var(--bg-selected) 74%, var(--primary-from)); }
+  & :is(.kettu-ab-view__chev, .kettu-ab-view__count, .kettu-ab-view__tools > button) { color: inherit; }
+  & :is(.kettu-ab-view__toggle, .kettu-ab-view__tools > button) { border-radius: 2px; }
+  & .kettu-ab-view__tools > button:is(:hover, [data-on], [aria-expanded='true']) {
+    background: var(--bg-surface);
+    box-shadow: inset 0 0 0 1px var(--border-default);
+  }
+}
+html[data-theme] .kettu-ab-view[data-scrolled] > .kettu-ab-view__head {
+  box-shadow: inset 0 0 0 1px var(--border-default), inset 0 2px var(--xp-pane-glint), 0 1px var(--border-subtle);
+}
+html[data-theme] .kettu-ab-btn {
+  border-radius: 3px;
+  &:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 1px var(--border-default), inset 2px 2px var(--xp-pane-glint);
+  }
+  &:is([aria-current='page'], [data-open], :active) {
+    color: var(--text-primary);
+    background: var(--bg-selected);
+    box-shadow: inset 0 0 0 1px var(--border-strong), inset 2px 2px 3px rgb(0 21 63 / 46%), 0 1px var(--xp-pane-glint);
+  }
+  &:focus-visible { outline: 1px dotted currentColor; outline-offset: -4px; }
+}
+
+html[data-theme] :is(button.avs-mode[data-mode], .k-mem-row__project) {
+  box-sizing: border-box;
+  border: 1px solid var(--button-outline-border);
+  border-radius: 3px;
+  background: var(--xp-button-face);
+  box-shadow: inset 1px 1px var(--xp-pane-glint);
+  color: var(--button-outline-fg);
+  text-shadow: none;
+  &:hover { box-shadow: inset 0 0 0 2px #eaa637; }
+  &:is(:active, [data-open]) {
+    background: var(--bg-selected);
+    box-shadow: inset 1px 1px 2px rgb(0 18 53 / 40%);
+  }
+  &:focus-visible { outline: 1px dotted currentColor; outline-offset: -3px; }
+}
+html[data-theme] button.avs-mode {
+  padding-inline: 6px 2px;
+  gap: 4px;
+  &[data-mode='edit'] { border-color: var(--xp-select-hot); color: var(--xp-pane-ink); }
+  & .avs-mode__n { border-radius: 2px; color: #fff; background: #19488e; }
+  & > svg:last-child {
+    box-sizing: border-box;
+    flex: none;
+    width: 18px;
+    height: calc(100% - 4px);
+    margin: 0;
+    padding: 2px;
+    opacity: 1;
+    background: var(--xp-select-face);
+    border: 1px solid var(--xp-select-edge);
+    border-radius: 2px;
+    box-shadow: var(--xp-select-raised);
+    color: var(--xp-select-arrow);
+  }
+  &:hover > svg:last-child { background: var(--xp-select-hover); }
+  &:is(:active, [data-open]) > svg:last-child {
+    background: var(--xp-select-down);
+    box-shadow: var(--xp-select-press-shadow);
+  }
+}
+
+/* Keep Kettu's inline CPU percentage as the sole source of fill width. */
+.k-ov-load-bar-row .k-ov-mini-bar {
+  box-sizing: border-box;
+  height: 13px;
+  padding: 1px;
+  border: 1px solid var(--xp-select-edge);
+  background: var(--xp-select-paper);
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 22%);
+  & > .k-ov-mini-bar__fill {
+    border-radius: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 6px, var(--xp-select-paper) 6px 8px),
+                linear-gradient(#a1e780, #299f19 65%, #69c94b);
+  }
+}
+:is(.kettu-settings, .kettu-sd) .k-mem-search {
+  box-sizing: border-box;
+  height: 28px;
+  border: 1px solid var(--xp-select-edge);
+  border-radius: 0;
+  background: var(--xp-select-paper);
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%);
+  &:focus-within {
+    border-color: var(--xp-select-hot);
+    box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%), 0 0 0 1px var(--xp-select-hot);
+  }
+  & > input { color: var(--xp-select-ink); }
+  & > input::placeholder { color: var(--text-placeholder); opacity: 1; }
+}
+
+/* Harnesses use a single list, keeping the row's full click target and controls. */
+.kettu-settings [data-section='harnesses'] .ui-sg-card:has(> .k-row) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  & > .k-row {
+    background: var(--bg-surface);
+    border-radius: 0;
+    &:not([data-pulse-focus]) { box-shadow: none; }
+    & + .k-row { border-top: 1px solid var(--border-subtle); }
+    & > .k-item { min-height: 42px; padding: 5px 9px; gap: 6px; }
+    & > .k-item > .k-hit {
+      inset: 0;
+      border-radius: 0;
+      &:hover { background: var(--sidebar-item-hover-bg); }
+      &:focus-visible { outline: 1px dotted var(--text-primary); outline-offset: -3px; }
+    }
+    & .k-thing { gap: 8px; }
+    & .k-end { flex-wrap: wrap; max-width: 60%; justify-content: flex-end; }
+    & .k-end .ui-ss-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    & .k-end .ui-ss-badge[data-tone='ok'] { padding: 1px 5px 1px 3px; gap: 4px; }
+    & .k-end .ui-ss-badge[data-tone='ok']::before {
+      width: 14px;
+      height: 14px;
+      background: url("assets/icons/ui-check.svg") center / contain no-repeat;
+    }
+  }
+}
+
+/* Start menu portraits, including initials and the privacy fallback. */
+html[data-theme] :is(.kettu-ab-avatar, .kettu-ab-avatar-img, .kettu-account .ui-pmc__avatar, .kettu-settings .k-avatar, .kettu-sd .k-avatar) {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--xp-photo-edge), 0 0 0 2px var(--border-default), 1px 2px 2px rgb(0 0 0 / 26%);
+}
+.kettu-account .ui-pmc__avatar > * { border-radius: inherit; }
+
+/* Keep the numeric label for pending items, and leave the running indicator alone. */
+.kettu-ab-btn .kettu-ab-badge {
+  color: #342000;
+  background: linear-gradient(#fff5ba, #ffce40 65%, #f6ae26);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #86550e, 0 0 0 1px var(--bg-sidebar);
+}
+.kettu-ab-btn .kettu-ab-dot:is([data-tone='danger'], [data-tone='fox']),
+.kettu-ab-view__sum .kettu-ab-view-dot[data-tone='fox'],
+.ui-as-app > .ui-as-side[data-rail] .kettu-overview-badge__dot {
+  width: 14px;
+  height: 14px;
+  background: url("assets/icons/ui-alert.svg") center / contain no-repeat;
+  box-shadow: none;
+  border-radius: 0;
+  pointer-events: none;
+}
+.kettu-ab-btn .kettu-ab-dot:is([data-tone='danger'], [data-tone='fox']) { top: 1px; right: 0; }
+.kettu-ab-btn .kettu-ab-dot[data-tone='danger'] { background-image: url("assets/icons/ui-cancel-circle.svg"); }
+.kettu-ab-btn .kettu-ab-dot:is([data-tone='green'], [data-tone='blue'], [data-tone='quiet']),
+.kettu-market-signal__slot .kettu-market-signal__dot {
+  border-radius: 2px;
+  background-image: linear-gradient(rgb(255 255 255 / 35%), transparent 60%, rgb(0 0 0 / 25%));
+}
+
+/* System tray balloon. The swipe layer can draw the tip without unclipping the card. */
+.ui-ts .ui-ts__toast[data-type='success'] {
+  --ui-ts-card: #ffffe1;
+  --ui-ts-ink: #1f1d13;
+  --ui-ts-text: #29271a;
+  --ui-ts-muted: #504c35;
+  --ui-ts-success: #187012;
+  --ui-ts-button: #f6f3dd;
+  --ui-ts-button-hover: #ffdf85;
+  --xp-balloon-edge: #706a49;
+  & .ui-ts__card {
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px var(--xp-balloon-edge), 2px 3px 3px rgb(0 0 0 / 26%);
+  }
+  & .ui-ts__title { font-weight: 600; }
+  & .ui-ts__action, & .ui-ts__close {
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--xp-balloon-edge);
+  }
+  & .ui-ts__timer { background: var(--ui-ts-success); bottom: 2px; }
+}
+html[data-theme='dark'] .ui-ts .ui-ts__toast[data-type='success'] {
+  --ui-ts-card: #40391f;
+  --ui-ts-ink: #fff7c4;
+  --ui-ts-text: #fff3b6;
+  --ui-ts-muted: #e8deb0;
+  --ui-ts-success: #a4e681;
+  --ui-ts-button: #504626;
+  --ui-ts-button-hover: #63572f;
+  --xp-balloon-edge: #ae9650;
+}
+.ui-ts[data-y] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: 26px;
+  width: 11px;
+  height: 11px;
+  background: var(--ui-ts-card);
+  border: solid var(--xp-balloon-edge);
+  border-width: 0 1px 1px 0;
+  bottom: -6px;
+  transform: rotate(45deg);
+}
+.ui-ts[data-y='top'] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
+  top: -6px;
+  bottom: auto;
+  transform: rotate(225deg);
+}
+.ui-ts[data-x='left'] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
+  left: 26px;
+  right: auto;
 }
