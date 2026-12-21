@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.7.13 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.7.14 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -2847,7 +2847,15 @@ html[data-theme='dark'] .kettu-settings .k-group:has(> .ui-sg-head + .ui-sg-card
   text-shadow: none;
 }
 .k-ov-topbar .k-ov-topbar__title { color: #fff; }
-.k-ov-topbar .k-ov-seg-count--muted { color: inherit; }
+/* 1.7.14 · Overview labels sit over the segment tray, not the blue caption. */
+html[data-theme='light'] .k-ov-topbar__center { --xp-overview-ink: #0b1a33; }
+html[data-theme='dark'] .k-ov-topbar__center { --xp-overview-ink: #eef2fa; }
+.k-ov-topbar__center .k-ov-seg-label,
+.k-ov-topbar__center .k-ov-seg-label > span:not(.k-ov-seg-count--blocking) {
+  color: var(--xp-overview-ink) !important;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
 .k-ov-topbar .k-ov-seg-count--blocking {
   color: #fff;
   background: #a02a14;
