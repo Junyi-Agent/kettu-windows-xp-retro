@@ -1,10 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <radialGradient id="gfn" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#9ce8ff"/><stop offset="100%" stop-color="#1d5ce0"/></radialGradient>
-    <radialGradient id="gfg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff099"/><stop offset="100%" stop-color="#d9890b"/></radialGradient>
+  <defs>
+    <linearGradient id="p2gf-rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce8f7"/>
+      <stop offset="50%" stop-color="#7c96b8"/>
+      <stop offset="100%" stop-color="#3c526e"/>
+    </linearGradient>
+    <radialGradient id="p2gf-blu" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#b5e4ff"/>
+      <stop offset="48%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </radialGradient>
+    <radialGradient id="p2gf-pur" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#e9d4ff"/>
+      <stop offset="48%" stop-color="#8a4be8"/>
+      <stop offset="100%" stop-color="#44168c"/>
+    </radialGradient>
   </defs>
-  <path d="M6.5 6.8v2.4a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3V6.8M12 12.2v5.6" fill="none" stroke="#365c96" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="6.5" cy="5.5" r="2.8" fill="url(#gfn)" stroke="#113982" stroke-width="0.85"/>
-  <circle cx="17.5" cy="5.5" r="2.8" fill="url(#gfn)" stroke="#113982" stroke-width="0.85"/>
-  <circle cx="12" cy="18.6" r="2.8" fill="url(#gfg)" stroke="#8c5404" stroke-width="0.85"/>
+  <ellipse cx="12" cy="21.5" rx="7.6" ry="1.15" fill="#081a3d" fill-opacity="0.22"/>
+  <path d="M6.4 7.0V10.0A2.6 2.6 0 0 0 9.0 12.6H15.0A2.6 2.6 0 0 0 17.6 10.0V7.0M12 12.6V17.4" fill="none" stroke="#2f435e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.4 7.0V10.0A2.6 2.6 0 0 0 9.0 12.6H15.0A2.6 2.6 0 0 0 17.6 10.0V7.0M12 12.6V17.4" fill="none" stroke="url(#p2gf-rail)" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="6.4" cy="5.8" r="2.8" fill="url(#p2gf-blu)" stroke="#0e327d" stroke-width="0.9"/>
+  <circle cx="5.6" cy="4.9" r="0.85" fill="#ffffff" fill-opacity="0.82"/>
+  <circle cx="17.6" cy="5.8" r="2.8" fill="url(#p2gf-blu)" stroke="#0e327d" stroke-width="0.9"/>
+  <circle cx="16.8" cy="4.9" r="0.85" fill="#ffffff" fill-opacity="0.82"/>
+  <circle cx="12" cy="18.0" r="2.8" fill="url(#p2gf-pur)" stroke="#341170" stroke-width="0.9"/>
+  <circle cx="11.2" cy="17.1" r="0.85" fill="#ffffff" fill-opacity="0.82"/>
 </svg>

@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<rect x="4" y="10" width="16" height="4" rx="1" fill="#e3422b" stroke="#85150a" stroke-width="0.9"/>
-  <path d="M5.2 11h13.6" stroke="#ffd8d1" stroke-width="0.7" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="p2mn-bd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d8ff"/>
+      <stop offset="46%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
+    <linearGradient id="p2mn-gl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="17.8" rx="8.0" ry="1.2" fill="#081a3d" fill-opacity="0.24"/>
+  <rect x="3.2" y="9.0" width="17.6" height="6.0" rx="1.6" fill="url(#p2mn-bd)" stroke="#0d327d" stroke-width="0.95"/>
+  <rect x="4.3" y="9.9" width="15.4" height="2.0" rx="0.8" fill="url(#p2mn-gl)"/>
 </svg>

@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94f582"/><stop offset="50%" stop-color="#38b830"/><stop offset="100%" stop-color="#1b7016"/></linearGradient>
+  <defs>
+    <linearGradient id="p2pl-g" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#d4ffaa"/>
+      <stop offset="34%" stop-color="#5ad638"/>
+      <stop offset="76%" stop-color="#229119"/>
+      <stop offset="100%" stop-color="#0f540b"/>
+    </linearGradient>
+    <linearGradient id="p2pl-sd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#196e13"/>
+      <stop offset="100%" stop-color="#0a3808"/>
+    </linearGradient>
+    <linearGradient id="p2pl-gl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="12" cy="21" rx="7.6" ry="1.3" fill="#0a204a" fill-opacity="0.2"/>
-  <path d="M9.4 4.2h5.2v5.2h5.2v5.2h-5.2v5.2H9.4v-5.2H4.2V9.4h5.2Z" fill="url(#plg)" stroke="#145711" stroke-width="0.95" stroke-linejoin="round"/>
-  <path d="M10.4 5.3h3.2M5.3 10.5h4.2M14.5 10.5h4.2" stroke="#d8ffd1" stroke-width="0.9" stroke-linecap="round"/>
+  <ellipse cx="12" cy="21.5" rx="7.6" ry="1.25" fill="#081a3d" fill-opacity="0.25"/>
+  <path d="M9.0 3.4H15.0V9.0H20.6V15.0H15.0V20.6H9.0V15.0H3.4V9.0H9.0Z" transform="translate(0,0.8)" fill="url(#p2pl-sd)" stroke="#0d3d0a" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M9.0 2.8H15.0V8.4H20.6V14.4H15.0V20.0H9.0V14.4H3.4V8.4H9.0Z" fill="url(#p2pl-g)" stroke="#124f0e" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M10.1 3.9H13.9V9.5H19.4V11.2H4.6V9.5H10.1Z" fill="url(#p2pl-gl)"/>
 </svg>

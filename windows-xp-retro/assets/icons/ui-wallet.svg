@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xwl-bd" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#d49359"/>
+      <stop offset="52%" stop-color="#9c5a24"/>
+      <stop offset="100%" stop-color="#5c300c"/>
+    </linearGradient>
+    <linearGradient id="xwl-cn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8b3"/>
+      <stop offset="50%" stop-color="#ffd038"/>
+      <stop offset="100%" stop-color="#b86704"/>
+    </linearGradient>
+    <linearGradient id="xwl-gn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bdf794"/>
+      <stop offset="100%" stop-color="#2c8f22"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.0" rx="8.8" ry="1.2" fill="#081a3d" fill-opacity="0.25"/>
+  <rect x="5.2" y="3.4" width="11.2" height="6.0" rx="0.8" transform="rotate(-8 10.8 6.4)" fill="url(#xwl-gn)" stroke="#124f0e" stroke-width="0.85"/>
+  <rect x="2.2" y="6.8" width="18.6" height="12.8" rx="1.8" fill="url(#xwl-bd)" stroke="#4f2707" stroke-width="0.95"/>
+  <path d="M3.8 8.0H19.0" stroke="#ffe5c4" stroke-opacity="0.55" stroke-width="0.8" stroke-linecap="round"/>
+  <rect x="14.2" y="10.8" width="7.4" height="4.8" rx="1.2" fill="url(#xwl-bd)" stroke="#4f2707" stroke-width="0.9"/>
+  <circle cx="16.8" cy="13.2" r="1.4" fill="url(#xwl-cn)" stroke="#703d02" stroke-width="0.65"/>
+</svg>

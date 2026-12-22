@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xim-fr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#edf2fa"/>
+      <stop offset="100%" stop-color="#b5c6de"/>
+    </linearGradient>
+    <linearGradient id="xim-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ea8f5"/>
+      <stop offset="65%" stop-color="#a8dcff"/>
+      <stop offset="100%" stop-color="#e3f4ff"/>
+    </linearGradient>
+    <linearGradient id="xim-gr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ae354"/>
+      <stop offset="55%" stop-color="#3cab29"/>
+      <stop offset="100%" stop-color="#1d6e14"/>
+    </linearGradient>
+    <radialGradient id="xim-sun" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffc7"/>
+      <stop offset="100%" stop-color="#f7b719"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="12" cy="20.9" rx="9.0" ry="1.2" fill="#081a3d" fill-opacity="0.25"/>
+  <rect x="2.2" y="3.4" width="19.6" height="16.4" rx="1.4" fill="url(#xim-fr)" stroke="#486080" stroke-width="0.95"/>
+  <rect x="4.0" y="5.2" width="16.0" height="12.8" rx="0.4" fill="url(#xim-sky)" stroke="#5b7ea8" stroke-width="0.65"/>
+  <circle cx="16.0" cy="8.4" r="2.0" fill="url(#xim-sun)"/>
+  <ellipse cx="8.6" cy="8.2" rx="2.6" ry="1.1" fill="#ffffff" fill-opacity="0.9"/>
+  <ellipse cx="10.2" cy="7.5" rx="1.8" ry="1.0" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M4.0 14.8L8.4 10.6L12.6 14.6L15.4 12.2L20.0 16.0V18.0H4.0Z" fill="url(#xim-gr)" stroke="#1b6312" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M3.2 4.3H20.8" stroke="#ffffff" stroke-opacity="0.88" stroke-width="0.7" stroke-linecap="round"/>
+</svg>

@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<rect x="3.4" y="4.6" width="4" height="3.6" rx=".7" fill="#2462e0"/>
-  <path d="M9.6 6.4h10.8" stroke="#486387" stroke-width="2" stroke-linecap="round"/>
-  <rect x="3.4" y="10.2" width="4" height="3.6" rx=".7" fill="#35b52e"/>
-  <path d="M9.6 12h10.8" stroke="#486387" stroke-width="2" stroke-linecap="round"/>
-  <rect x="3.4" y="15.8" width="4" height="3.6" rx=".7" fill="#f5b31d"/>
-  <path d="M9.6 17.6h10.8" stroke="#486387" stroke-width="2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="p2lv-pg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#ebf2fc"/>
+      <stop offset="100%" stop-color="#c3d5ec"/>
+    </linearGradient>
+    <linearGradient id="p2lv-bl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ad8ff"/>
+      <stop offset="100%" stop-color="#1e62d9"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.0" rx="8.8" ry="1.2" fill="#081a3d" fill-opacity="0.24"/>
+  <rect x="2.4" y="3.2" width="19.2" height="16.8" rx="1.8" fill="url(#p2lv-pg)" stroke="#385478" stroke-width="0.95"/>
+  <path d="M3.8 4.4H20.2" stroke="#ffffff" stroke-width="0.85" stroke-linecap="round"/>
+  <circle cx="6.4" cy="7.6" r="1.45" fill="url(#p2lv-bl)" stroke="#0d327d" stroke-width="0.55"/>
+  <circle cx="6.4" cy="11.6" r="1.45" fill="#46cc32" stroke="#124f0e" stroke-width="0.55"/>
+  <circle cx="6.4" cy="15.6" r="1.45" fill="#f7b719" stroke="#7a4402" stroke-width="0.55"/>
+  <rect x="9.6" y="6.6" width="9.2" height="2.0" rx="0.7" fill="#4d79b8"/>
+  <rect x="9.6" y="10.6" width="9.2" height="2.0" rx="0.7" fill="#5e87bf"/>
+  <rect x="9.6" y="14.6" width="7.2" height="2.0" rx="0.7" fill="#7096c9"/>
 </svg>

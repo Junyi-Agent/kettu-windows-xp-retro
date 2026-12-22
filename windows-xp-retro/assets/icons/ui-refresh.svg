@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <linearGradient id="rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#96f784"/><stop offset="50%" stop-color="#36b52f"/><stop offset="100%" stop-color="#176613"/></linearGradient>
+  <defs>
+    <linearGradient id="p2rf-g" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#d4ffaa"/>
+      <stop offset="40%" stop-color="#4fd132"/>
+      <stop offset="85%" stop-color="#1e8a16"/>
+      <stop offset="100%" stop-color="#0f540b"/>
+    </linearGradient>
+    <linearGradient id="p2rf-b" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#b5e4ff"/>
+      <stop offset="45%" stop-color="#2c7ef2"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
   </defs>
-  <path d="M18.8 9.2A7.2 7.2 0 0 0 6.5 6.8" fill="none" stroke="#185c14" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M18.8 9.2A7.2 7.2 0 0 0 6.5 6.8" fill="none" stroke="url(#rfg)" stroke-width="2" stroke-linecap="round"/>
-  <path d="M5.2 14.8a7.2 7.2 0 0 0 12.3 2.4" fill="none" stroke="#185c14" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M5.2 14.8a7.2 7.2 0 0 0 12.3 2.4" fill="none" stroke="url(#rfg)" stroke-width="2" stroke-linecap="round"/>
-  <path d="M19.8 4.4v5.8h-5.8Z" fill="url(#rfg)" stroke="#185c14" stroke-width="0.75" stroke-linejoin="round"/>
-  <path d="M4.2 19.6v-5.8h5.8Z" fill="url(#rfg)" stroke="#185c14" stroke-width="0.75" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="21.5" rx="7.6" ry="1.15" fill="#081a3d" fill-opacity="0.22"/>
+  <path d="M5.6 10.0A6.8 6.8 0 0 1 17.2 6.8" fill="none" stroke="#124f0e" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M5.6 10.0A6.8 6.8 0 0 1 17.2 6.8" fill="none" stroke="url(#p2rf-g)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18.4 3.4L19.6 9.4L13.6 8.2Z" fill="url(#p2rf-g)" stroke="#124f0e" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M6.4 8.6A6.2 6.2 0 0 1 15.8 6.2" fill="none" stroke="#ebffe0" stroke-opacity="0.8" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M18.4 14.0A6.8 6.8 0 0 1 6.8 17.2" fill="none" stroke="#0d327d" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M18.4 14.0A6.8 6.8 0 0 1 6.8 17.2" fill="none" stroke="url(#p2rf-b)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M5.6 20.6L4.4 14.6L10.4 15.8Z" fill="url(#p2rf-b)" stroke="#0d327d" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M17.6 15.4A6.2 6.2 0 0 1 8.2 17.8" fill="none" stroke="#e0f4ff" stroke-opacity="0.75" stroke-width="0.7" stroke-linecap="round"/>
 </svg>

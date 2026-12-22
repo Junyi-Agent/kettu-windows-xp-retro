@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <radialGradient id="xuc-hd" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe8cc"/>
+      <stop offset="55%" stop-color="#f2ba83"/>
+      <stop offset="100%" stop-color="#b87639"/>
+    </radialGradient>
+    <linearGradient id="xuc-bd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ad8ff"/>
+      <stop offset="50%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
+    <radialGradient id="xuc-ck" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#c9ff9c"/>
+      <stop offset="50%" stop-color="#3cbf2c"/>
+      <stop offset="100%" stop-color="#14630f"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="10.2" cy="21.0" rx="6.8" ry="1.15" fill="#081a3d" fill-opacity="0.24"/>
+  <path d="M2.8 19.8C2.8 15.2 6.0 12.6 10.2 12.6C14.4 12.6 17.6 15.2 17.6 19.8Z" fill="url(#xuc-bd)" stroke="#0d327d" stroke-width="0.95" stroke-linejoin="round"/>
+  <circle cx="10.2" cy="7.3" r="4.3" fill="url(#xuc-hd)" stroke="#7d4a1d" stroke-width="0.9"/>
+  <ellipse cx="9.0" cy="5.7" rx="1.5" ry="0.9" fill="#ffffff" fill-opacity="0.58"/>
+  <circle cx="17.2" cy="17.0" r="4.8" fill="url(#xuc-ck)" stroke="#124f0e" stroke-width="0.95"/>
+  <path d="M14.9 17.1L16.5 18.7L19.6 15.2" fill="none" stroke="#ffffff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

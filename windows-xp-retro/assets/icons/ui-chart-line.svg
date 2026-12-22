@@ -1,6 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<ellipse cx="12" cy="20.8" rx="9" ry="1.2" fill="#0a204a" fill-opacity="0.2"/>
-  <rect x="2.6" y="3.8" width="18.8" height="16" rx="1.4" fill="#ffffff" stroke="#4c6b94" stroke-width="0.95"/>
-  <path d="M4.4 9h15.2M4.4 13.8h15.2M8.8 5v13.5M14.8 5v13.5" stroke="#d5e2f5" stroke-width="0.8"/>
-  <path d="M4.4 16.4l4-4.6 3.6 2.8 6.8-7.4" fill="none" stroke="#228c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="p2cl-fr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#d8e4f2"/>
+      <stop offset="100%" stop-color="#7c96b8"/>
+    </linearGradient>
+    <linearGradient id="p2cl-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3eefc"/>
+    </linearGradient>
+    <linearGradient id="p2cl-ar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#75e35b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#3cbf2c" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="p2cl-ln" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e8a16"/>
+      <stop offset="55%" stop-color="#36c229"/>
+      <stop offset="100%" stop-color="#1e6ee6"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.0" rx="9.2" ry="1.2" fill="#081a3d" fill-opacity="0.24"/>
+  <rect x="2.0" y="3.2" width="20.0" height="16.8" rx="1.8" fill="url(#p2cl-fr)" stroke="#2f435e" stroke-width="0.95"/>
+  <rect x="3.5" y="4.7" width="17.0" height="13.8" rx="0.6" fill="url(#p2cl-bg)" stroke="#6282ab" stroke-width="0.6"/>
+  <path d="M3.8 9.2H20.2M3.8 13.8H20.2M8.8 5.0V18.2M14.8 5.0V18.2" stroke="#c8daf0" stroke-width="0.7"/>
+  <path d="M4.2 16.2L8.4 11.4L12.4 14.0L19.0 6.8V18.2H4.2Z" fill="url(#p2cl-ar)"/>
+  <path d="M4.2 16.2L8.4 11.4L12.4 14.0L19.0 6.8" fill="none" stroke="url(#p2cl-ln)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8.4" cy="11.4" r="1.45" fill="#46cc32" stroke="#124f0e" stroke-width="0.65"/>
+  <circle cx="12.4" cy="14.0" r="1.45" fill="#46cc32" stroke="#124f0e" stroke-width="0.65"/>
+  <circle cx="19.0" cy="6.8" r="1.65" fill="#3a92ff" stroke="#0d327d" stroke-width="0.65"/>
 </svg>

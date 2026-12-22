@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xgc-rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#9cb3cf"/>
+      <stop offset="100%" stop-color="#486080"/>
+    </linearGradient>
+    <radialGradient id="xgc-orb" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#cceeff"/>
+      <stop offset="42%" stop-color="#2c7ef2"/>
+      <stop offset="82%" stop-color="#1348b0"/>
+      <stop offset="100%" stop-color="#09296b"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="12" cy="19.6" rx="8.0" ry="1.2" fill="#081a3d" fill-opacity="0.22"/>
+  <rect x="2.2" y="10.2" width="19.6" height="3.6" rx="1.2" fill="url(#xgc-rail)" stroke="#2f435e" stroke-width="0.9"/>
+  <path d="M3.2 11.1H20.8" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.65"/>
+  <circle cx="12" cy="12" r="5.3" fill="url(#xgc-orb)" stroke="#0d3178" stroke-width="1.0"/>
+  <ellipse cx="10.6" cy="9.9" rx="2.3" ry="1.4" fill="#ffffff" fill-opacity="0.65"/>
+  <circle cx="12" cy="12" r="2.0" fill="#e6f4ff" stroke="#0d3b99" stroke-width="0.65"/>
+</svg>

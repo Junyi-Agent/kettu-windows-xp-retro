@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xcp-rim" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="32%" stop-color="#e3c778"/>
+      <stop offset="68%" stop-color="#a8863c"/>
+      <stop offset="100%" stop-color="#5c4619"/>
+    </linearGradient>
+    <linearGradient id="xcp-chr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#cbd8e8"/>
+      <stop offset="100%" stop-color="#536885"/>
+    </linearGradient>
+    <radialGradient id="xcp-dial" cx="38%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#eef4fc"/>
+      <stop offset="100%" stop-color="#c3d5ec"/>
+    </radialGradient>
+    <linearGradient id="xcp-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffaa96"/>
+      <stop offset="48%" stop-color="#e33a20"/>
+      <stop offset="100%" stop-color="#8c1206"/>
+    </linearGradient>
+    <linearGradient id="xcp-sil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3eefc"/>
+      <stop offset="50%" stop-color="#8aa6c9"/>
+      <stop offset="100%" stop-color="#3c526e"/>
+    </linearGradient>
+    <linearGradient id="xcp-gl" x1="0.2" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.5" rx="7.2" ry="1.25" fill="#081a3d" fill-opacity="0.26"/>
+  <circle cx="12" cy="11.5" r="9.4" fill="url(#xcp-rim)" stroke="#4f3a12" stroke-width="0.95"/>
+  <circle cx="12" cy="11.5" r="7.9" fill="url(#xcp-chr)" stroke="#5c6e85" stroke-width="0.45"/>
+  <circle cx="12" cy="11.5" r="7.1" fill="url(#xcp-dial)" stroke="#446591" stroke-width="0.5"/>
+  <!-- Sapphire cardinal ticks -->
+  <path d="M12 5.2V6.7M12 16.3V17.8M5.7 11.5H7.2M16.8 11.5H18.3" stroke="#1854b8" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Sculpted 3D compass needle (NE red north, SW silver south) -->
+  <polygon points="15.8,7.7 13.0,12.5 11.0,10.5" fill="url(#xcp-red)" stroke="#6e1005" stroke-width="0.65" stroke-linejoin="round"/>
+  <polygon points="8.2,15.3 11.0,10.5 13.0,12.5" fill="url(#xcp-sil)" stroke="#2f435e" stroke-width="0.65" stroke-linejoin="round"/>
+  <!-- Top glass highlight & brass pivot cap -->
+  <ellipse cx="11.6" cy="7.9" rx="5.0" ry="2.6" fill="url(#xcp-gl)"/>
+  <circle cx="12" cy="11.5" r="1.45" fill="#ffd938" stroke="#664003" stroke-width="0.65"/>
+</svg>

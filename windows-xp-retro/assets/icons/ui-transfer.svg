@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xtr-g" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#bdf794"/>
+      <stop offset="48%" stop-color="#3cbf2c"/>
+      <stop offset="100%" stop-color="#166e11"/>
+    </linearGradient>
+    <linearGradient id="xtr-b" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#a8dcff"/>
+      <stop offset="48%" stop-color="#2c7ef2"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.4" rx="8.4" ry="1.15" fill="#081a3d" fill-opacity="0.24"/>
+  <path d="M14.4 3.0L21.3 8.0L14.4 13.0V10.0H3.4V6.0H14.4Z" fill="url(#xtr-g)" stroke="#124f0e" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M4.6 7.0H15.2V4.8" fill="none" stroke="#ebffe0" stroke-opacity="0.8" stroke-width="0.85" stroke-linecap="round"/>
+  <path d="M9.6 11.2L2.7 16.2L9.6 21.2V18.2H20.6V14.2H9.6Z" fill="url(#xtr-b)" stroke="#0d327d" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M19.4 15.2H8.8V13.0" fill="none" stroke="#e0f4ff" stroke-opacity="0.8" stroke-width="0.85" stroke-linecap="round"/>
+</svg>

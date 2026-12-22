@@ -1,10 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <linearGradient id="alw" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#fff8ad"/><stop offset="45%" stop-color="#ffd02e"/><stop offset="100%" stop-color="#e08c06"/></linearGradient>
+  <defs>
+    <linearGradient id="xa-bevel" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#fffbd9"/>
+      <stop offset="38%" stop-color="#f7c426"/>
+      <stop offset="80%" stop-color="#b86a00"/>
+      <stop offset="100%" stop-color="#7a3f00"/>
+    </linearGradient>
+    <radialGradient id="xa-face" cx="42%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#fffbb8"/>
+      <stop offset="38%" stop-color="#ffd528"/>
+      <stop offset="78%" stop-color="#f0a208"/>
+      <stop offset="100%" stop-color="#d47b00"/>
+    </radialGradient>
+    <linearGradient id="xa-gloss" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="xa-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#33230a"/>
+      <stop offset="100%" stop-color="#120c02"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="12" cy="21" rx="9" ry="1.3" fill="#0a204a" fill-opacity="0.22"/>
-  <path d="M12 2.4L2.2 19.6a1 1 0 0 0 .9 1.5h17.8a1 1 0 0 0 .9-1.5Z" fill="url(#alw)" stroke="#945904" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M12 4.4L4.2 18.4" fill="none" stroke="#fffce0" stroke-width="0.95" stroke-linecap="round"/>
-  <path d="M12 8.2v6.2" stroke="#1f1708" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="12" cy="17.5" r="1.25" fill="#1f1708"/>
+  <ellipse cx="12" cy="21.6" rx="9.2" ry="1.35" fill="#081a3d" fill-opacity="0.28"/>
+  <path d="M10.4 3.05C11.1 1.75 12.9 1.75 13.6 3.05L21.5 17.55C22.2 18.85 21.3 20.45 19.8 20.45H4.2C2.7 20.45 1.8 18.85 2.5 17.55Z" fill="url(#xa-bevel)" stroke="#663400" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M11.05 4.8C11.45 4.05 12.55 4.05 12.95 4.8L19.65 17.15C20.05 17.85 19.55 18.75 18.75 18.75H5.25C4.45 18.75 3.95 17.85 4.35 17.15Z" fill="url(#xa-face)"/>
+  <path d="M11.05 4.8C11.45 4.05 12.55 4.05 12.95 4.8L16.3 11.0C13.6 12.3 9.2 12.2 6.8 12.7Z" fill="url(#xa-gloss)"/>
+  <path d="M4.1 17.2L10.8 4.8" fill="none" stroke="#fffce6" stroke-opacity="0.85" stroke-width="0.7" stroke-linecap="round"/>
+  <!-- Classic tapered XP exclamation mark with subtle emboss -->
+  <g transform="translate(0.4, 0.5)" fill="#fff7b0" fill-opacity="0.72">
+    <path d="M10.45 8.15C10.45 7.25 11.15 6.65 12 6.65C12.85 6.65 13.55 7.25 13.55 8.15L12.95 13.55C12.9 14.05 12.5 14.35 12 14.35C11.5 14.35 11.1 14.05 11.05 13.55Z"/>
+    <circle cx="12" cy="16.9" r="1.4"/>
+  </g>
+  <g fill="url(#xa-ink)">
+    <path d="M10.45 8.15C10.45 7.25 11.15 6.65 12 6.65C12.85 6.65 13.55 7.25 13.55 8.15L12.95 13.55C12.9 14.05 12.5 14.35 12 14.35C11.5 14.35 11.1 14.05 11.05 13.55Z"/>
+    <circle cx="12" cy="16.9" r="1.4"/>
+  </g>
 </svg>

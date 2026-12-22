@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <linearGradient id="gtbh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#70b2ff"/><stop offset="100%" stop-color="#1956cc"/></linearGradient>
+  <defs>
+    <linearGradient id="p2gt-hd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ac7ff"/>
+      <stop offset="50%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
+    <linearGradient id="p2gt-bd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8e6f7"/>
+    </linearGradient>
   </defs>
-  <rect x="2.8" y="3.8" width="18.4" height="16.4" rx="1.4" fill="#ffffff" stroke="#335b8c" stroke-width="0.95"/>
-  <rect x="2.8" y="3.8" width="18.4" height="4.4" rx="1" fill="url(#gtbh)"/>
-  <path d="M2.8 12.2h18.4M2.8 16.2h18.4M9 8.2v12M15.2 8.2v12" stroke="#7fa0c9" stroke-width="0.9"/>
+  <ellipse cx="12" cy="21.0" rx="9.0" ry="1.2" fill="#081a3d" fill-opacity="0.24"/>
+  <rect x="2.2" y="3.4" width="19.6" height="16.4" rx="1.6" fill="url(#p2gt-bd)" stroke="#1b4685" stroke-width="0.95"/>
+  <rect x="2.2" y="3.4" width="19.6" height="4.4" rx="1.2" fill="url(#p2gt-hd)" stroke="#0d327d" stroke-width="0.85"/>
+  <path d="M3.6 4.5H20.4" stroke="#dff3ff" stroke-opacity="0.82" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M2.6 11.8H21.4M2.6 15.8H21.4M8.8 7.8V19.6M15.2 7.8V19.6" stroke="#5375a3" stroke-width="0.95"/>
 </svg>

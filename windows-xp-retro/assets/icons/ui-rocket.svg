@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xrk-bd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#d4e1f0"/>
+      <stop offset="100%" stop-color="#7c94b3"/>
+    </linearGradient>
+    <linearGradient id="xrk-rd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffaa96"/>
+      <stop offset="50%" stop-color="#e33a20"/>
+      <stop offset="100%" stop-color="#8c1206"/>
+    </linearGradient>
+    <radialGradient id="xrk-win" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#c9f0ff"/>
+      <stop offset="52%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0b3180"/>
+    </radialGradient>
+    <linearGradient id="xrk-fl" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8401c"/>
+      <stop offset="52%" stop-color="#ffae19"/>
+      <stop offset="100%" stop-color="#ffffa8"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.6" rx="7.0" ry="1.1" fill="#081a3d" fill-opacity="0.22"/>
+  <path d="M5.2 15.8L2.6 21.4L8.2 18.8Z" fill="url(#xrk-fl)" stroke="#9e2408" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M7.6 10.6L3.6 12.2L6.6 15.4Z" fill="url(#xrk-rd)" stroke="#6e1005" stroke-width="0.85" stroke-linejoin="round"/>
+  <path d="M13.4 16.4L11.8 20.4L8.6 17.4Z" fill="url(#xrk-rd)" stroke="#6e1005" stroke-width="0.85" stroke-linejoin="round"/>
+  <path d="M20.8 3.2C15.2 3.2 10.6 6.2 7.2 12.2L11.8 16.8C17.8 13.4 20.8 8.8 20.8 3.2Z" fill="url(#xrk-bd)" stroke="#2f435e" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M20.8 3.2C18.4 3.2 16.4 4.0 14.8 5.2L18.8 9.2C20.0 7.6 20.8 5.6 20.8 3.2Z" fill="url(#xrk-rd)" stroke="#6e1005" stroke-width="0.8" stroke-linejoin="round"/>
+  <circle cx="13.8" cy="10.2" r="2.2" fill="url(#xrk-win)" stroke="#2f435e" stroke-width="0.85"/>
+  <circle cx="13.1" cy="9.5" r="0.7" fill="#ffffff" fill-opacity="0.85"/>
+</svg>

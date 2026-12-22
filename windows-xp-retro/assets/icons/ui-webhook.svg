@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xwh2-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8dcff"/>
+      <stop offset="48%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
+    <radialGradient id="xwh2-n" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#69b8ff"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </radialGradient>
+    <radialGradient id="xwh2-g" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#d4ffaa"/>
+      <stop offset="48%" stop-color="#3cbf2c"/>
+      <stop offset="100%" stop-color="#14630f"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="12" cy="21.6" rx="8.0" ry="1.1" fill="#081a3d" fill-opacity="0.24"/>
+  <!-- Outer triangular connector rings -->
+  <path d="M12.0 5.8L6.2 16.4H17.8Z" fill="none" stroke="#0d327d" stroke-width="3.9" stroke-linejoin="round"/>
+  <path d="M12.0 5.8L6.2 16.4H17.8Z" fill="none" stroke="url(#xwh2-b)" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M12.0 5.8L6.2 16.4H17.8Z" fill="none" stroke="#e0f4ff" stroke-opacity="0.45" stroke-width="0.65" stroke-linejoin="round"/>
+  <!-- Crisp 3 glossy anchor nodes -->
+  <circle cx="12.0" cy="5.8" r="3.4" fill="url(#xwh2-n)" stroke="#0d327d" stroke-width="0.95"/>
+  <circle cx="11.0" cy="4.7" r="1.0" fill="#ffffff" fill-opacity="0.88"/>
+  <circle cx="6.2" cy="16.4" r="3.4" fill="url(#xwh2-g)" stroke="#124f0e" stroke-width="0.95"/>
+  <circle cx="5.2" cy="15.3" r="1.0" fill="#ffffff" fill-opacity="0.88"/>
+  <circle cx="17.8" cy="16.4" r="3.4" fill="url(#xwh2-n)" stroke="#0d327d" stroke-width="0.95"/>
+  <circle cx="16.8" cy="15.3" r="1.0" fill="#ffffff" fill-opacity="0.88"/>
+</svg>

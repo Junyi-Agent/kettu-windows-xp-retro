@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xwf-b" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#9ad8ff"/>
+      <stop offset="48%" stop-color="#2879ed"/>
+      <stop offset="100%" stop-color="#0d3b99"/>
+    </linearGradient>
+    <radialGradient id="xwf-dot" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#c9ff9c"/>
+      <stop offset="50%" stop-color="#3cbf2c"/>
+      <stop offset="100%" stop-color="#14630f"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="12" cy="21.2" rx="5.2" ry="1.1" fill="#081a3d" fill-opacity="0.24"/>
+  <path d="M2.6 9.3A13.2 13.2 0 0 1 21.4 9.3" fill="none" stroke="#0d327d" stroke-width="4.0" stroke-linecap="round"/>
+  <path d="M2.6 9.3A13.2 13.2 0 0 1 21.4 9.3" fill="none" stroke="url(#xwf-b)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M3.2 8.7A12.8 12.8 0 0 1 20.8 8.7" fill="none" stroke="#d9f2ff" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M6.0 13.0A8.6 8.6 0 0 1 18.0 13.0" fill="none" stroke="#0d327d" stroke-width="4.0" stroke-linecap="round"/>
+  <path d="M6.0 13.0A8.6 8.6 0 0 1 18.0 13.0" fill="none" stroke="url(#xwf-b)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M6.6 12.4A8.1 8.1 0 0 1 17.4 12.4" fill="none" stroke="#d9f2ff" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round"/>
+  <circle cx="12" cy="17.8" r="2.7" fill="url(#xwf-dot)" stroke="#124f0e" stroke-width="0.9"/>
+  <circle cx="11.2" cy="16.9" r="0.8" fill="#ffffff" fill-opacity="0.82"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xfls-main" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffffc2"/>
+      <stop offset="32%" stop-color="#ffde38"/>
+      <stop offset="72%" stop-color="#f5a20f"/>
+      <stop offset="100%" stop-color="#c45c02"/>
+    </linearGradient>
+    <linearGradient id="xfls-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5a614"/>
+      <stop offset="100%" stop-color="#9e4200"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.5" rx="6.2" ry="1.15" fill="#081a3d" fill-opacity="0.26"/>
+  <path d="M13.6 2.6L4.8 13.4H11.2L9.8 21.8L19.4 10.2H12.8Z" transform="translate(0.6,0.6)" fill="url(#xfls-side)" stroke="#7a3500" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M13.4 2.2L4.6 13.0H11.0L9.6 21.4L19.2 9.8H12.6Z" fill="url(#xfls-main)" stroke="#803d00" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M12.5 4.2L6.6 11.7H11.8L10.8 17.8" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

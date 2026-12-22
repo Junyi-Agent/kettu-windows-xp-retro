@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xac-rim" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#ffe5dc"/>
+      <stop offset="50%" stop-color="#d68b7a"/>
+      <stop offset="100%" stop-color="#6e1005"/>
+    </linearGradient>
+    <radialGradient id="xac-body" cx="35%" cy="26%" r="74%">
+      <stop offset="0%" stop-color="#ffbfb0"/>
+      <stop offset="30%" stop-color="#f25735"/>
+      <stop offset="72%" stop-color="#cc2410"/>
+      <stop offset="100%" stop-color="#7d0f04"/>
+    </radialGradient>
+    <linearGradient id="xac-gloss" x1="0.2" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.5" rx="7.2" ry="1.3" fill="#081a3d" fill-opacity="0.26"/>
+  <circle cx="12" cy="11.5" r="9.3" fill="url(#xac-rim)" stroke="#660e04" stroke-width="0.95"/>
+  <circle cx="12" cy="11.5" r="7.9" fill="url(#xac-body)" stroke="#8a1407" stroke-width="0.55"/>
+  <ellipse cx="12" cy="7.5" rx="5.5" ry="3.1" fill="url(#xac-gloss)"/>
+  <path d="M12 6.8L12 12.6" stroke="#660e04" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="12" cy="16.2" r="1.6" fill="#660e04" fill-opacity="0.45"/>
+  <path d="M12 6.4L12 12.2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="12" cy="15.8" r="1.45" fill="#ffffff"/>
+</svg>

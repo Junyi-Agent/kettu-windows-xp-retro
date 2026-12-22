@@ -1,4 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<path d="M9.8 14.2l4.4-4.4M8.4 10.2L6.2 12.4a3.3 3.3 0 0 0 4.6 4.6l2.2-2.2M15.6 13.8l2.2-2.2a3.3 3.3 0 0 0-4.6-4.6l-2.2 2.2" fill="none" stroke="#184799" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M9.8 14.2l4.4-4.4M8.4 10.2L6.2 12.4a3.3 3.3 0 0 0 4.6 4.6l2.2-2.2M15.6 13.8l2.2-2.2a3.3 3.3 0 0 0-4.6-4.6l-2.2 2.2" fill="none" stroke="#69b8ff" stroke-width="1.2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="p2lk2-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9ebff"/>
+      <stop offset="44%" stop-color="#3682eb"/>
+      <stop offset="100%" stop-color="#0e3a99"/>
+    </linearGradient>
+    <linearGradient id="p2lk2-s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="46%" stop-color="#bfd4ed"/>
+      <stop offset="100%" stop-color="#4e6685"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.4" rx="7.6" ry="1.15" fill="#081a3d" fill-opacity="0.22"/>
+  <g transform="rotate(-45 12 12)">
+    <!-- Back/right silver-blue oval link -->
+    <rect x="10.2" y="8.2" width="11.0" height="7.6" rx="3.8" fill="none" stroke="#0d3178" stroke-width="4.2"/>
+    <rect x="10.2" y="8.2" width="11.0" height="7.6" rx="3.8" fill="none" stroke="url(#p2lk2-b)" stroke-width="2.4"/>
+    <path d="M13.6 8.8H17.8" stroke="#e0f4ff" stroke-opacity="0.82" stroke-width="0.7" stroke-linecap="round"/>
+    <!-- Front/left metallic oval link -->
+    <rect x="2.8" y="8.2" width="11.0" height="7.6" rx="3.8" fill="none" stroke="#2f435e" stroke-width="4.2"/>
+    <rect x="2.8" y="8.2" width="11.0" height="7.6" rx="3.8" fill="none" stroke="url(#p2lk2-s)" stroke-width="2.4"/>
+    <path d="M6.2 8.8H10.4" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.75" stroke-linecap="round"/>
+    <!-- Re-draw right link top edge overlapping left link front bar for true chain weave -->
+    <path d="M10.8 11.4A3.8 3.8 0 0 1 14.0 8.2H17.2" fill="none" stroke="#0d3178" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M10.8 11.4A3.8 3.8 0 0 1 14.0 8.2H17.2" fill="none" stroke="url(#p2lk2-b)" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
 </svg>

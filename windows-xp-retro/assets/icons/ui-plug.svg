@@ -1,10 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <linearGradient id="plgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8ac7ff"/><stop offset="52%" stop-color="#2668e6"/><stop offset="100%" stop-color="#103b96"/></linearGradient>
+  <defs>
+    <linearGradient id="p2plg-mt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#9cb3cf"/>
+      <stop offset="100%" stop-color="#3c526e"/>
+    </linearGradient>
+    <linearGradient id="p2plg-bd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4ff9e"/>
+      <stop offset="44%" stop-color="#3cbf2c"/>
+      <stop offset="86%" stop-color="#177012"/>
+      <stop offset="100%" stop-color="#0d4209"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="12" cy="21" rx="6.6" ry="1.2" fill="#0a204a" fill-opacity="0.2"/>
-  <path d="M9 3.6v4.6M15 3.6v4.6" stroke="#7d94b3" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M6.4 8h11.2v4.8a5.6 5.6 0 0 1-11.2 0Z" fill="url(#plgb)" stroke="#0f3480" stroke-width="0.95"/>
-  <path d="M7.6 9.3h8.8" stroke="#cce6ff" stroke-width="0.9" stroke-linecap="round"/>
-  <path d="M12 18.2V21" stroke="#365c96" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="12" cy="21.6" rx="5.8" ry="1.1" fill="#081a3d" fill-opacity="0.24"/>
+  <rect x="8.0" y="2.2" width="2.4" height="5.6" rx="0.8" fill="url(#p2plg-mt)" stroke="#2f435e" stroke-width="0.85"/>
+  <rect x="13.6" y="2.2" width="2.4" height="5.6" rx="0.8" fill="url(#p2plg-mt)" stroke="#2f435e" stroke-width="0.85"/>
+  <path d="M5.6 7.4H18.4V11.6A6.4 6.4 0 0 1 13.4 17.8V21.2H10.6V17.8A6.4 6.4 0 0 1 5.6 11.6Z" fill="url(#p2plg-bd)" stroke="#124f0e" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M7.0 8.6H17.0V11.2C13.6 12.2 10.4 12.0 7.0 10.8Z" fill="#ffffff" fill-opacity="0.48"/>
 </svg>

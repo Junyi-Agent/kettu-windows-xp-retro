@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xtm-rim" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#d2e0f0"/>
+      <stop offset="76%" stop-color="#7c96b8"/>
+      <stop offset="100%" stop-color="#3c526e"/>
+    </linearGradient>
+    <radialGradient id="xtm-face" cx="40%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#ebf2fc"/>
+      <stop offset="100%" stop-color="#c4d6ed"/>
+    </radialGradient>
+    <linearGradient id="xtm-sec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75bfff"/>
+      <stop offset="100%" stop-color="#1e68db"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.6" rx="7.0" ry="1.15" fill="#081a3d" fill-opacity="0.26"/>
+  <rect x="9.3" y="1.8" width="5.4" height="2.4" rx="0.8" fill="url(#xtm-rim)" stroke="#2f435e" stroke-width="0.85"/>
+  <path d="M17.2 4.8L19.6 7.0" stroke="#2f435e" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="12" cy="12.8" r="8.4" fill="url(#xtm-rim)" stroke="#2f435e" stroke-width="0.95"/>
+  <circle cx="12" cy="12.8" r="6.7" fill="url(#xtm-face)" stroke="#486080" stroke-width="0.6"/>
+  <path d="M12 12.8V7.2A5.6 5.6 0 0 1 17.6 12.8Z" fill="url(#xtm-sec)" fill-opacity="0.82"/>
+  <path d="M12 12.8L15.4 9.0" stroke="#d12617" stroke-width="1.75" stroke-linecap="round"/>
+  <circle cx="12" cy="12.8" r="1.25" fill="#2f435e"/>
+  <path d="M7.0 9.6A5.6 5.6 0 0 1 11.4 6.8" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.95" stroke-linecap="round"/>
+</svg>

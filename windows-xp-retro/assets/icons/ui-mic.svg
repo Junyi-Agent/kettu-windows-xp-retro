@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xmi-hd" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="32%" stop-color="#cad7e8"/>
+      <stop offset="72%" stop-color="#758ca8"/>
+      <stop offset="100%" stop-color="#3c506b"/>
+    </linearGradient>
+    <linearGradient id="xmi-st" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ad4ff"/>
+      <stop offset="50%" stop-color="#3d6ea8"/>
+      <stop offset="100%" stop-color="#213b5c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.6" rx="6.6" ry="1.15" fill="#081a3d" fill-opacity="0.25"/>
+  <rect x="8.2" y="2.2" width="7.6" height="11.4" rx="3.8" fill="url(#xmi-hd)" stroke="#2f435e" stroke-width="0.95"/>
+  <path d="M9.0 6.2H15.0M9.0 8.5H15.0M9.0 10.8H15.0" stroke="#486080" stroke-opacity="0.65" stroke-width="0.85"/>
+  <path d="M10.2 3.8V11.2" stroke="#ffffff" stroke-opacity="0.72" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M5.6 10.6V11.4A6.4 6.4 0 0 0 18.4 11.4V10.6" fill="none" stroke="#2a3f5c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M5.6 10.6V11.4A6.4 6.4 0 0 0 18.4 11.4V10.6" fill="none" stroke="url(#xmi-st)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 17.8V20.2M8.0 20.6H16.0" stroke="#2a3f5c" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M12 17.8V20.2M8.0 20.6H16.0" stroke="#c8d8ed" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

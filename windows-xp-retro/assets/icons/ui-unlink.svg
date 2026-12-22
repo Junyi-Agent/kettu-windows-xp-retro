@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="xul2-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9ebff"/>
+      <stop offset="46%" stop-color="#3682eb"/>
+      <stop offset="100%" stop-color="#0e3a99"/>
+    </linearGradient>
+    <linearGradient id="xul2-r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffaa96"/>
+      <stop offset="50%" stop-color="#e63a20"/>
+      <stop offset="100%" stop-color="#8c1206"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="21.4" rx="7.6" ry="1.1" fill="#081a3d" fill-opacity="0.22"/>
+  <g transform="rotate(-45 12 12)">
+    <!-- Left link pulled outward -->
+    <path d="M8.8 8.2H5.6A3.8 3.8 0 0 0 5.6 15.8H8.8" fill="none" stroke="#0d3178" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M8.8 8.2H5.6A3.8 3.8 0 0 0 5.6 15.8H8.8" fill="none" stroke="url(#xul2-b)" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Right link pulled outward -->
+    <path d="M15.2 8.2H18.4A3.8 3.8 0 0 1 18.4 15.8H15.2" fill="none" stroke="#0d3178" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M15.2 8.2H18.4A3.8 3.8 0 0 1 18.4 15.8H15.2" fill="none" stroke="url(#xul2-b)" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <path d="M3.6 3.6L20.4 20.4" stroke="#660e04" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M3.6 3.6L20.4 20.4" stroke="url(#xul2-r)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M4.2 3.2L19.8 18.8" stroke="#ffe0d9" stroke-opacity="0.72" stroke-width="0.65" stroke-linecap="round"/>
+</svg>

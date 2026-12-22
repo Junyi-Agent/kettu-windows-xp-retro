@@ -1,12 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<defs>
-    <linearGradient id="edp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff099"/><stop offset="50%" stop-color="#f7c028"/><stop offset="100%" stop-color="#cf8108"/></linearGradient>
-    <linearGradient id="eder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffadb8"/><stop offset="100%" stop-color="#d44a61"/></linearGradient>
+  <defs>
+    <linearGradient id="xe-paper" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#eef4fc"/>
+      <stop offset="100%" stop-color="#c9daf0"/>
+    </linearGradient>
+    <linearGradient id="xe-fold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#aec5e3"/>
+    </linearGradient>
+    <linearGradient id="xe-p1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="100%" stop-color="#ffde54"/>
+    </linearGradient>
+    <linearGradient id="xe-p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd038"/>
+      <stop offset="100%" stop-color="#e69309"/>
+    </linearGradient>
+    <linearGradient id="xe-p3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d48006"/>
+      <stop offset="100%" stop-color="#964d00"/>
+    </linearGradient>
+    <linearGradient id="xe-ferrule" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#bccce0"/>
+      <stop offset="100%" stop-color="#5d7594"/>
+    </linearGradient>
+    <linearGradient id="xe-eraser" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffc7d0"/>
+      <stop offset="52%" stop-color="#e35b73"/>
+      <stop offset="100%" stop-color="#9e243a"/>
+    </linearGradient>
+    <linearGradient id="xe-wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce5c2"/>
+      <stop offset="100%" stop-color="#d49a55"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="12" cy="21" rx="8" ry="1.2" fill="#0a204a" fill-opacity="0.2"/>
-  <path d="M4.2 19.8l1.2-5L15 5.2l3.8 3.8-9.6 9.6Z" fill="url(#edp)" stroke="#8c5404" stroke-width="0.9" stroke-linejoin="round"/>
-  <path d="M15 5.2l2.1-2.1a1.5 1.5 0 0 1 2.1 0l1.7 1.7a1.5 1.5 0 0 1 0 2.1L18.8 9Z" fill="url(#eder)" stroke="#9e2c40" stroke-width="0.85"/>
-  <path d="M13.6 6.6l3.8 3.8" stroke="#c8d6eb" stroke-width="1.8"/>
-  <path d="M5.4 14.8l3.8 3.8" stroke="#f0d5a8" stroke-width="0.9"/>
-  <path d="M4.2 19.8l2-.6-1.4-1.4Z" fill="#2b2620"/>
+  <ellipse cx="10.2" cy="21.7" rx="7.6" ry="1.2" fill="#081a3d" fill-opacity="0.25"/>
+  <!-- Classic XP dog-eared ruled document -->
+  <path d="M2.6 2.7H12.2L16.3 6.8V21.1H2.6Z" fill="url(#xe-paper)" stroke="#446591" stroke-width="0.95" stroke-linejoin="round"/>
+  <path d="M12.2 2.7V6.8H16.3Z" fill="url(#xe-fold)" stroke="#5375a3" stroke-width="0.75" stroke-linejoin="round"/>
+  <path d="M4.8 9.6H13.4M4.8 12.4H11.6M4.8 15.2H12.2M4.8 18.0H13.6" stroke="#8aa6cc" stroke-width="1" stroke-linecap="round"/>
+  <!-- Soft pencil cast shadow on paper -->
+  <path d="M9.6 16.4L16.2 12.1L16.2 10.2L9.2 15.9Z" fill="#183157" fill-opacity="0.18"/>
+  <!-- 3D Faceted XP Hexagonal Golden Pencil -->
+  <path d="M11.6 11.4L17.9 5.1L19.0 6.2L12.7 12.5Z" fill="url(#xe-p1)"/>
+  <path d="M12.7 12.5L19.0 6.2L20.3 7.5L14.0 13.8Z" fill="url(#xe-p2)"/>
+  <path d="M14.0 13.8L20.3 7.5L21.3 8.5L15.0 14.8Z" fill="url(#xe-p3)"/>
+  <!-- Ferrule -->
+  <path d="M16.9 6.1L18.4 4.6L21.8 8.0L20.3 9.5Z" fill="url(#xe-ferrule)" stroke="#4c6280" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M17.8 5.2L21.2 8.6" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.55"/>
+  <!-- Sculpted coral-pink eraser -->
+  <path d="M18.4 4.6L19.8 3.2C20.4 2.6 21.35 2.6 21.95 3.2L23.2 4.45C23.8 5.05 23.8 6.0 23.2 6.6L21.8 8.0Z" fill="url(#xe-eraser)" stroke="#7a192b" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M19.8 4.1C20.3 3.6 21.0 3.6 21.5 4.1" fill="none" stroke="#ffe5ea" stroke-width="0.75" stroke-linecap="round"/>
+  <!-- Shaved wood cone & sharp graphite point -->
+  <path d="M11.6 11.4L15.0 14.8L9.3 16.5Z" fill="url(#xe-wood)" stroke="#7d4a0d" stroke-width="0.75" stroke-linejoin="round"/>
+  <path d="M9.3 16.5L11.3 15.9L10.0 14.6Z" fill="#26201a"/>
+  <!-- Crisp outer barrel contour -->
+  <path d="M11.6 11.4L16.9 6.1L20.3 9.5L15.0 14.8Z" fill="none" stroke="#6e3e04" stroke-width="0.8" stroke-linejoin="round"/>
 </svg>
