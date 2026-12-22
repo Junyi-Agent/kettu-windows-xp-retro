@@ -1112,12 +1112,12 @@ html[data-theme='dark'] [data-slot='message-scroller-button'] {
   box-shadow: 2px 2px 0 rgb(0 0 0 / 30%) !important;
 }
 
+/* [data-kettu-slot='toast'] is the fixed zero-height portal wrapper (.kettu-toasts); never paint a frame on it. */
 [data-kettu-slot='toast'] {
-  border: 1.5px solid color-mix(in srgb, var(--primary-from) 75%, #ffffff) !important;
-  border-radius: 3px !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 30%),
-    3px 3px 0 rgb(0 0 0 / 28%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* --- 11. Authentic Windows XP SP2 Zero-Motion Override (retro-motion toggle) --- */
@@ -2271,88 +2271,432 @@ html[data-theme='dark'] :is(.ui-mdpc__thumb, .k-ef-classic__thumb) {
   border-radius: 2px !important;
 }
 
-/* --- 15. Authentic Windows XP SP2 Usage Quota Cards & Sharp Badges --- */
-html[data-theme='light'] .kettu-limit {
+/* --- 15. Authentic Windows XP SP2 Usage Quota Cards, Progress Bars & Tray Status Panes --- */
+html[data-theme] .kettu-limit {
   border-radius: 2px !important;
-  border: 1px solid #7f9db9 !important;
-  background: #ffffff !important;
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+  padding: 7px 9px 23px !important;
+  gap: 2px !important;
+}
+
+html[data-theme] .kettu-limit[data-compact] {
+  padding: 7px 9px 22px !important;
+}
+
+html[data-theme='light'] .kettu-limit {
+  border: 1px solid #aca899 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f5ec 100%) !important;
+  box-shadow: inset 1px 1px 0 #ffffff, 0 1px 0 rgb(0 0 0 / 6%) !important;
 }
 
 html[data-theme='dark'] .kettu-limit {
-  border-radius: 2px !important;
   border: 1px solid #4d6085 !important;
-  background: #141924 !important;
-  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 42%) !important;
+  background: linear-gradient(180deg, #1d2433 0%, #161c28 100%) !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 7%) !important;
 }
 
-.kettu-limit[data-tier='warn'] {
+html[data-theme] .kettu-limit[data-tier='warn'] {
   border-color: #c47d00 !important;
 }
 
-.kettu-limit[data-tier='crit'] {
+html[data-theme] .kettu-limit[data-tier='crit'] {
   border-color: #c42b1c !important;
 }
 
-.kettu-plan-group[data-current] .kettu-limit:is([data-tier='safe'], [data-tier='mid']) {
+html[data-theme='light'] .kettu-limit[data-tier='crit'][data-zero] {
+  background: linear-gradient(180deg, #fffafa 0%, #f8f0ee 100%) !important;
+}
+
+html[data-theme='dark'] .kettu-limit[data-tier='crit'][data-zero] {
+  background: linear-gradient(180deg, #241a1e 0%, #1b151a 100%) !important;
+}
+
+html[data-theme='light'] .kettu-plan-group[data-current] .kettu-limit:is([data-tier='safe'], [data-tier='mid']) {
   border-color: var(--primary-from) !important;
 }
 
-/* Flatten animated SVG liquid waves into crisp straight XP SP2 segmented bars */
+html[data-theme='dark'] .kettu-plan-group[data-current] .kettu-limit:is([data-tier='safe'], [data-tier='mid']) {
+  border-color: color-mix(in srgb, var(--primary-from) 72%, #8fb8ff) !important;
+}
+
+/* Reposition animated SVG liquid waves as a dedicated 12px sunken XP SP2 segmented progress bar */
+html[data-theme] .kettu-limit > .kettu-wave {
+  top: auto !important;
+  right: 8px !important;
+  bottom: 7px !important;
+  left: 8px !important;
+  width: auto !important;
+  height: 12px !important;
+  box-sizing: border-box !important;
+  border-radius: 2px !important;
+  overflow: hidden !important;
+}
+
+html[data-theme='light'] .kettu-limit > .kettu-wave {
+  border: 1px solid #686868 !important;
+  background: linear-gradient(180deg, #dedede 0%, #ffffff 36%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%) !important;
+}
+
+html[data-theme='dark'] .kettu-limit > .kettu-wave {
+  border: 1px solid #4d6085 !important;
+  background: linear-gradient(180deg, #0e121b 0%, #161c29 40%, #1a2130 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+}
+
 .kettu-wave__front,
 .kettu-wave__back,
 .kettu-wave__glint {
   display: none !important;
 }
 
-html[data-theme='light'] .kettu-wave__level::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -16px;
-  right: 0;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wave-color) 20%, transparent) 0px,
-      color-mix(in srgb, var(--wave-color) 20%, transparent) 8px,
-      transparent 8px,
-      transparent 10px
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--wave-color) 24%, #ffffff) 0%,
-      color-mix(in srgb, var(--wave-color) 18%, transparent) 48%,
-      color-mix(in srgb, var(--wave-color) 28%, transparent) 100%
-    );
-  border-right: 2px solid var(--wave-color);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
+html[data-theme] .kettu-limit > .kettu-wave[data-state='empty'] > .kettu-wave__level,
+html[data-theme] .kettu-limit[data-zero] > .kettu-wave > .kettu-wave__level {
+  opacity: 0 !important;
 }
 
-html[data-theme='dark'] .kettu-wave__level::before {
+html[data-theme] .kettu-limit > .kettu-wave > .kettu-wave__level::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -16px;
+  top: 1px;
+  bottom: 1px;
+  left: -24px;
   right: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-theme='light'] .kettu-limit > .kettu-wave > .kettu-wave__level::before {
   background:
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wave-color) 24%, transparent) 0px,
-      color-mix(in srgb, var(--wave-color) 24%, transparent) 8px,
-      transparent 8px,
-      transparent 10px
-    ),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%);
+}
+
+html[data-theme='light'] .kettu-limit[data-tier='warn'] > .kettu-wave > .kettu-wave__level::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%);
+}
+
+html[data-theme='light'] .kettu-limit[data-tier='crit'] > .kettu-wave > .kettu-wave__level::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%);
+}
+
+html[data-theme='dark'] .kettu-limit > .kettu-wave > .kettu-wave__level::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%);
+}
+
+html[data-theme='dark'] .kettu-limit[data-tier='warn'] > .kettu-wave > .kettu-wave__level::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%);
+}
+
+html[data-theme='dark'] .kettu-limit[data-tier='crit'] > .kettu-wave > .kettu-wave__level::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%);
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .kettu-limit > .kettu-wave > .kettu-wave__level::before {
+    background: Highlight !important;
+    forced-color-adjust: none;
+  }
+}
+
+/* Context breakdown progress trough & chunky 13px XP SP2 segmented 3D blocks */
+html[data-theme] .kettu-ctx__bar {
+  box-sizing: border-box !important;
+  height: 13px !important;
+  min-height: 13px !important;
+  border-radius: 2px !important;
+  padding: 1px 2px !important;
+  gap: 1.5px !important;
+}
+
+html[data-theme='light'] .kettu-ctx__bar {
+  border: 1px solid #686868 !important;
+  background: linear-gradient(180deg, #dedede 0%, #ffffff 36%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%) !important;
+}
+
+html[data-theme='dark'] .kettu-ctx__bar {
+  border: 1px solid #4d6085 !important;
+  background: linear-gradient(180deg, #0e121b 0%, #161c29 40%, #1a2130 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
+}
+
+html[data-theme] .kettu-ctx__seg {
+  border-radius: 0 !important;
+  height: 100% !important;
+  min-height: 9px !important;
+}
+
+html[data-theme='light'] .kettu-ctx__seg:not([data-kind='buffer']) {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--wave-color) 26%, #1a2234) 0%,
-      color-mix(in srgb, var(--wave-color) 16%, transparent) 48%,
-      color-mix(in srgb, var(--wave-color) 28%, transparent) 100%
-    );
-  border-right: 2px solid var(--wave-color);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
+      rgb(255 255 255 / 58%) 0%,
+      rgb(255 255 255 / 18%) 30%,
+      rgb(0 0 0 / 0%) 52%,
+      rgb(0 0 0 / 22%) 82%,
+      rgb(255 255 255 / 24%) 100%
+    ) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark'] .kettu-ctx__seg:not([data-kind='buffer']) {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 44%) 0%,
+      rgb(255 255 255 / 14%) 30%,
+      rgb(0 0 0 / 0%) 52%,
+      rgb(0 0 0 / 26%) 82%,
+      rgb(255 255 255 / 18%) 100%
+    ) !important;
+  box-shadow: none !important;
+}
+
+/* Single-bar fallback (no category breakdown) -> XP Luna glossy segmented green / amber / red */
+html[data-theme='light'] .kettu-ctx__main .kettu-ctx__seg[data-kind='used'] {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%) !important;
+}
+
+html[data-theme='light'] .kettu-ctx__main[data-level='high'] .kettu-ctx__seg[data-kind='used'] {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%) !important;
+}
+
+html[data-theme='light'] .kettu-ctx__main[data-level='full'] .kettu-ctx__seg[data-kind='used'] {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
+    linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%) !important;
+}
+
+html[data-theme='dark'] .kettu-ctx__main .kettu-ctx__seg[data-kind='used'] {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%) !important;
+}
+
+html[data-theme='dark'] .kettu-ctx__main[data-level='high'] .kettu-ctx__seg[data-kind='used'] {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%) !important;
+}
+
+html[data-theme='dark'] .kettu-ctx__main[data-level='full'] .kettu-ctx__seg[data-kind='used'] {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
+    linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%) !important;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .kettu-ctx__seg:not([data-kind='buffer']) {
+    background-image: none !important;
+  }
+}
+
+/* Composer status tray links & classic XP sunken status-bar pane */
+html[data-theme] .ui-as-tray-link {
+  box-sizing: border-box !important;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border-radius: 2px !important;
+  border: 1px solid transparent !important;
+}
+
+html[data-theme='light'] .ui-as-tray-link:not([data-static]):hover {
+  border-color: #7f9db9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f2e6 60%, #e4dfc9 100%) !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] .ui-as-tray-link:not([data-static]):hover {
+  border-color: #5d749f !important;
+  background: linear-gradient(180deg, #2d374c 0%, #232b3d 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='light'] .ui-as-tray-link:is([data-popup-open], [aria-expanded='true'], :active):not([data-static]) {
+  border-color: #316ac5 !important;
+  background: linear-gradient(180deg, #d7e5fb 0%, #e8f1fe 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 45 120 / 20%) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] .ui-as-tray-link:is([data-popup-open], [aria-expanded='true'], :active):not([data-static]) {
+  border-color: #6b96dc !important;
+  background: linear-gradient(180deg, #1b2842 0%, #243658 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme] .ui-as-tray-link[data-existing-worktree] {
+  border-radius: 2px !important;
+  border-color: color-mix(in srgb, var(--control-on) 55%, var(--border-default)) !important;
+}
+
+/* Miniature sunken XP progress bar inside the composer tray */
+html[data-theme] .kettu-tray-quota__bar {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 28px !important;
+  height: 9px !important;
+  padding: 1px !important;
+  border-radius: 1px !important;
+  overflow: hidden !important;
+}
+
+html[data-theme='light'] .kettu-tray-quota__bar {
+  border: 1px solid #686868 !important;
+  background: linear-gradient(180deg, #dedede 0%, #ffffff 42%, #ffffff 100%) !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 16%) !important;
+}
+
+html[data-theme='dark'] .kettu-tray-quota__bar {
+  border: 1px solid #4d6085 !important;
+  background: linear-gradient(180deg, #0e121b 0%, #161c29 45%, #1a2130 100%) !important;
+  box-shadow: inset 1px 1px 1px rgb(0 0 0 / 45%) !important;
+}
+
+html[data-theme] .kettu-tray-quota__fill {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #a9f7a3 0%, #4ee04b 35%, #2ec82e 65%, #21a621 100%) !important;
+}
+
+html[data-theme] .kettu-tray-quota[data-level='high'] .kettu-tray-quota__fill {
+  background: linear-gradient(180deg, #ffe29e 0%, #f5b133 40%, #d98200 100%) !important;
+}
+
+html[data-theme] .kettu-tray-quota[data-level='full'] .kettu-tray-quota__fill {
+  background: linear-gradient(180deg, #ffaba3 0%, #eb4d3d 40%, #c42b1c 100%) !important;
+}
+
+html[data-theme] .kettu-tray-quota__bar::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+}
+
+html[data-theme='light'] .kettu-tray-quota__bar::after {
+  background: repeating-linear-gradient(90deg, transparent 0px, transparent 4px, rgb(255 255 255 / 85%) 4px, rgb(255 255 255 / 85%) 5px) !important;
+}
+
+html[data-theme='dark'] .kettu-tray-quota__bar::after {
+  background: repeating-linear-gradient(90deg, transparent 0px, transparent 4px, rgb(22 28 41 / 85%) 4px, rgb(22 28 41 / 85%) 5px) !important;
+}
+
+html[data-theme] .kettu-tray-limit {
+  border-radius: 2px !important;
+  border: 1px solid color-mix(in srgb, var(--meter) 55%, var(--border-default)) !important;
+}
+
+/* Composer toolbar buttons (Plan A · classic XP flat TBSTYLE_FLAT toolbar: +, approval, model, voice) */
+html[data-theme] :is(.ui-ccc__icon-btn, .ui-ccc__approval, .ui-ccc__model) {
+  box-sizing: border-box !important;
+  border-radius: 2px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] :is(.ui-ccc__icon-btn, .ui-ccc__approval, .ui-ccc__model, .ui-ccc__button):active {
+  transform: none !important;
+}
+
+html[data-theme='light'] :is(.ui-ccc__icon-btn:not(:disabled), .ui-ccc__model:not(:disabled), .ui-ccc__approval:not([data-tone='alert']):not(:disabled)):hover {
+  border-color: #7f9db9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f2e6 60%, #e4dfc9 100%) !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] :is(.ui-ccc__icon-btn:not(:disabled), .ui-ccc__model:not(:disabled), .ui-ccc__approval:not([data-tone='alert']):not(:disabled)):hover {
+  border-color: #5d749f !important;
+  background: linear-gradient(180deg, #2d374c 0%, #232b3d 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='light'] .ui-ccc__approval[data-tone='alert']:not(:disabled):hover {
+  border-color: #c96d65 !important;
+  background: linear-gradient(180deg, #fffafa 0%, #fcebe9 62%, #f5d8d5 100%) !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+  color: #a82418 !important;
+}
+
+html[data-theme='dark'] .ui-ccc__approval[data-tone='alert']:not(:disabled):hover {
+  border-color: #a84d45 !important;
+  background: linear-gradient(180deg, #3c2224 0%, #2d181a 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%) !important;
+  color: #ff9c94 !important;
+}
+
+html[data-theme='light'] :is(.ui-ccc__icon-btn:not(:disabled), .ui-ccc__model:not(:disabled), .ui-ccc__approval:not([data-tone='alert']):not(:disabled)):is([aria-expanded='true'], :active) {
+  border-color: #316ac5 !important;
+  background: linear-gradient(180deg, #d7e5fb 0%, #e8f1fe 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 45 120 / 20%) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] :is(.ui-ccc__icon-btn:not(:disabled), .ui-ccc__model:not(:disabled), .ui-ccc__approval:not([data-tone='alert']):not(:disabled)):is([aria-expanded='true'], :active) {
+  border-color: #6b96dc !important;
+  background: linear-gradient(180deg, #1b2842 0%, #243658 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='light'] .ui-ccc__approval[data-tone='alert']:not(:disabled):is([aria-expanded='true'], :active) {
+  border-color: #b82518 !important;
+  background: linear-gradient(180deg, #f7d6d2 0%, #fce8e6 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(140 20 12 / 22%) !important;
+  color: #9c1f14 !important;
+}
+
+html[data-theme='dark'] .ui-ccc__approval[data-tone='alert']:not(:disabled):is([aria-expanded='true'], :active) {
+  border-color: #d9685d !important;
+  background: linear-gradient(180deg, #451e20 0%, #522427 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%) !important;
+  color: #ffb3ac !important;
+}
+
+html[data-theme] .ui-ccc__icon-btn:disabled:hover {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .ui-ccc__button {
+  box-sizing: border-box !important;
+  border-radius: 2px !important;
+}
+
+html[data-theme='light'] .ui-ccc__button {
+  border: 1px solid #7f9db9 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f0e4 62%, #dfd9c3 100%) !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme='dark'] .ui-ccc__button {
+  border: 1px solid #5d749f !important;
+  background: linear-gradient(180deg, #2d374c 0%, #1f2738 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%) !important;
+  color: var(--text-primary) !important;
 }
 
 /* Sharp XP SP2 badges replacing 999px capsules */
@@ -2373,7 +2717,7 @@ html[data-theme='dark'] .kettu-wave__level::before {
   border-radius: 1px !important;
 }
 
-html[data-theme='light'] :is(.kettu-ctx__tier, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
+html[data-theme='light'] :is(.kettu-ctx__tier, .kettu-ctx__model, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
   border-radius: 2px !important;
   border: 1px solid #7f9db9 !important;
   background: linear-gradient(180deg, #ffffff 0%, #eae6d5 100%) !important;
@@ -2381,7 +2725,7 @@ html[data-theme='light'] :is(.kettu-ctx__tier, .k-multi-pill, .kettu-model-tag, 
   box-shadow: inset 0 1px 0 #ffffff !important;
 }
 
-html[data-theme='dark'] :is(.kettu-ctx__tier, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
+html[data-theme='dark'] :is(.kettu-ctx__tier, .kettu-ctx__model, .k-multi-pill, .kettu-model-tag, .ui-mdpc__tag, [data-slot='combobox-chip']) {
   border-radius: 2px !important;
   border: 1px solid #4d6085 !important;
   background: #242c3e !important;
@@ -3444,12 +3788,12 @@ html[data-theme] .ks-thread:not(:has(> [data-theme-bg-region='thread'])) .ks-ans
 
 /* 1.7.7 · XP text actions. Leave native controls, hit areas and disabled states intact. */
 html[data-theme='light'] {
-  --xp-action-link: #000080;
-  --xp-action-hover: #0000cf;
+  --xp-action-link: var(--link);
+  --xp-action-hover: var(--link-hover);
 }
 html[data-theme='dark'] {
-  --xp-action-link: #91c4ff;
-  --xp-action-hover: #c1e1ff;
+  --xp-action-link: var(--link);
+  --xp-action-hover: var(--link-hover);
 }
 
 /* The middle provider action manages credentials. The request header also has a copy tool. */
@@ -3473,7 +3817,7 @@ html[data-theme] :is(
   text-decoration: underline solid currentColor 1px !important;
   text-underline-offset: 2px;
   text-decoration-skip-ink: none;
-  cursor: pointer;
+  cursor: pointer !important;
 
   &:is(:hover, :focus-visible) {
     color: var(--xp-action-hover) !important;
@@ -3546,7 +3890,7 @@ html[data-theme] :is(
     text-decoration: underline solid currentColor 1px !important;
     text-underline-offset: 2px;
     text-decoration-skip-ink: none;
-    cursor: pointer;
+    cursor: pointer !important;
 
     & > .ui-buttonc__label {
       padding-bottom: 1px;
@@ -4429,7 +4773,7 @@ html[data-theme] :is(
     text-decoration: underline solid currentColor 1px !important;
     text-underline-offset: 2px;
     text-decoration-skip-ink: none;
-    cursor: pointer;
+    cursor: pointer !important;
 
     & > span {
       text-decoration: underline solid currentColor 1px !important;
@@ -4775,58 +5119,218 @@ html[data-theme] :is(.kettu-ab-avatar, .kettu-ab-avatar-img, .kettu-account .ui-
   background-image: linear-gradient(rgb(255 255 255 / 35%), transparent 60%, rgb(0 0 0 / 25%));
 }
 
-/* System tray balloon. The swipe layer can draw the tip without unclipping the card. */
-.ui-ts .ui-ts__toast[data-type='success'] {
+/* Windows XP SP2 Cream Balloon Tooltips for ALL notification toasts (.ui-ts__toast). */
+html[data-theme='light'] .ui-ts .ui-ts__toast {
   --ui-ts-card: #ffffe1;
-  --ui-ts-ink: #1f1d13;
-  --ui-ts-text: #29271a;
-  --ui-ts-muted: #504c35;
+  --ui-ts-ink: #1a180e;
+  --ui-ts-text: #2a2719;
+  --ui-ts-muted: #4b4731;
+  --ui-ts-faint: #666044;
   --ui-ts-success: #187012;
-  --ui-ts-button: #f6f3dd;
-  --ui-ts-button-hover: #ffdf85;
+  --ui-ts-danger: #b82518;
+  --ui-ts-line: #706a49;
+  --ui-ts-hairline: #9a9269;
   --xp-balloon-edge: #706a49;
-  & .ui-ts__card {
-    border-radius: 7px;
-    box-shadow: 0 0 0 1px var(--xp-balloon-edge), 2px 3px 3px rgb(0 0 0 / 26%);
-  }
-  & .ui-ts__title { font-weight: 600; }
-  & .ui-ts__action, & .ui-ts__close {
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px var(--xp-balloon-edge);
-  }
-  & .ui-ts__timer { background: var(--ui-ts-success); bottom: 2px; }
 }
-html[data-theme='dark'] .ui-ts .ui-ts__toast[data-type='success'] {
-  --ui-ts-card: #40391f;
-  --ui-ts-ink: #fff7c4;
-  --ui-ts-text: #fff3b6;
-  --ui-ts-muted: #e8deb0;
-  --ui-ts-success: #a4e681;
-  --ui-ts-button: #504626;
-  --ui-ts-button-hover: #63572f;
-  --xp-balloon-edge: #ae9650;
+
+html[data-theme='light'] .ui-ts .ui-ts__toast[data-type='error'] {
+  --xp-balloon-edge: #b82518;
 }
-.ui-ts[data-y] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast {
+  --ui-ts-card: #332e1a;
+  --ui-ts-ink: #fff8cc;
+  --ui-ts-text: #f5ebc0;
+  --ui-ts-muted: #dfd3a3;
+  --ui-ts-faint: #c4b682;
+  --ui-ts-success: #8ef082;
+  --ui-ts-danger: #ff8c82;
+  --ui-ts-line: #b09a58;
+  --ui-ts-hairline: #7a6b3d;
+  --xp-balloon-edge: #b09a58;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast[data-type='error'] {
+  --xp-balloon-edge: #d9685d;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__card {
+  border-radius: 6px !important;
+  background: var(--ui-ts-card) !important;
+  border: 1px solid var(--xp-balloon-edge) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    2px 3px 4px rgb(0 0 0 / 28%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__card {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    2px 3px 4px rgb(0 0 0 / 42%) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__content {
+  padding: 10px 28px 11px 12px !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__title {
+  color: var(--ui-ts-ink) !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__desc {
+  color: var(--ui-ts-muted) !important;
+}
+
+html[data-theme='light'] .ui-ts .ui-ts__toast .ui-ts__icon[data-type='info'] {
+  color: #0c52a8 !important;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__icon[data-type='info'] {
+  color: #8cc0ff !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__icon[data-type='success'] {
+  color: var(--ui-ts-success) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__icon[data-type='error'] {
+  color: var(--ui-ts-danger) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__action {
+  height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 3px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+html[data-theme='light'] .ui-ts .ui-ts__toast .ui-ts__action {
+  border: 1px solid #003c74 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f0e4 62%, #dfd9c3 100%) !important;
+  color: #0b1a33 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 1px rgb(0 0 0 / 12%) !important;
+}
+
+html[data-theme='light'] .ui-ts .ui-ts__toast .ui-ts__action:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f5e8 60%, #e5dfc9 100%) !important;
+  box-shadow: inset 0 0 0 1px #f5a623, inset 0 1px 0 #ffffff !important;
+}
+
+html[data-theme='light'] .ui-ts .ui-ts__toast .ui-ts__action:active {
+  background: linear-gradient(180deg, #e0dbc8 0%, #ece8d8 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 20%) !important;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__action {
+  border: 1px solid #6b85b3 !important;
+  background: linear-gradient(180deg, #333e54 0%, #242c3e 100%) !important;
+  color: #eef4ff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%) !important;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__action:hover {
+  background: linear-gradient(180deg, #3d4a64 0%, #2b354a 100%) !important;
+  box-shadow: inset 0 0 0 1px #f5a623 !important;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__action:active {
+  background: linear-gradient(180deg, #1d2433 0%, #283146 100%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 40%) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__close {
+  top: 6px !important;
+  right: 6px !important;
+  left: auto !important;
+  width: 17px !important;
+  height: 17px !important;
+  border-radius: 2px !important;
+  transform: none !important;
+}
+
+html[data-theme='light'] .ui-ts .ui-ts__toast .ui-ts__close {
+  border: 1px solid #9c946b !important;
+  background: linear-gradient(180deg, #fffff2 0%, #f0ebc6 100%) !important;
+  color: #4a452d !important;
+  box-shadow: inset 1px 1px 0 #ffffff !important;
+}
+
+html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__close {
+  border: 1px solid #8a7846 !important;
+  background: linear-gradient(180deg, #4b4225 0%, #37301a 100%) !important;
+  color: #f5ebc0 !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 12%) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast:not([data-behind]) .ui-ts__close:is(:hover, :focus-visible) {
+  border-color: #8c2218 !important;
+  background: linear-gradient(180deg, #ff998a 0%, #d94132 55%, #b52417 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 45%) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__close:active {
+  transform: none !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__close .ui-ts__glyph {
+  width: 10px !important;
+  height: 10px !important;
+  opacity: 1 !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__timer {
+  bottom: 2px !important;
+  left: 8px !important;
+  right: 8px !important;
+  height: 2px !important;
+  background: var(--primary-from) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast[data-type='success'] .ui-ts__timer {
+  background: var(--ui-ts-success) !important;
+}
+
+html[data-theme] .ui-ts .ui-ts__toast[data-type='error'] .ui-ts__timer {
+  background: var(--ui-ts-danger) !important;
+}
+
+/* Balloon pointer tail for all toast types (bottom, top, left, right, center). */
+html[data-theme] .ui-ts[data-y] .ui-ts__toast:not([data-behind]) > .ui-ts__swipe::after {
   content: "";
   position: absolute;
   pointer-events: none;
+  z-index: 2;
   right: 26px;
+  left: auto;
   width: 11px;
   height: 11px;
   background: var(--ui-ts-card);
   border: solid var(--xp-balloon-edge);
   border-width: 0 1px 1px 0;
-  bottom: -6px;
+  bottom: -5px;
   transform: rotate(45deg);
 }
-.ui-ts[data-y='top'] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
-  top: -6px;
+
+html[data-theme] .ui-ts[data-y='top'] .ui-ts__toast:not([data-behind]) > .ui-ts__swipe::after {
+  top: -5px;
   bottom: auto;
   transform: rotate(225deg);
 }
-.ui-ts[data-x='left'] .ui-ts__toast[data-type='success']:not([data-behind]) > .ui-ts__swipe::after {
+
+html[data-theme] .ui-ts[data-x='left'] .ui-ts__toast:not([data-behind]) > .ui-ts__swipe::after {
   left: 26px;
   right: auto;
+}
+
+html[data-theme] .ui-ts[data-x='center'] .ui-ts__toast:not([data-behind]) > .ui-ts__swipe::after {
+  left: 50%;
+  right: auto;
+  margin-left: -6px;
 }
 
 /* 1.7.12 · Text selection toolbar. Only the popup owns the frame. */
@@ -5454,7 +5958,7 @@ html[data-theme] :is(
     text-decoration: underline solid currentColor 1px !important;
     text-underline-offset: 2px;
     text-decoration-skip-ink: none;
-    cursor: pointer;
+    cursor: pointer !important;
 
     & > span {
       text-decoration: underline solid currentColor 1px !important;
@@ -5559,4 +6063,1965 @@ html[data-theme] .ui-as-menu__subpanel > .ui-as-menu__list > .ui-as-menu__sep + 
   html[data-theme] .ui-as-menu__subpanel > .ui-as-menu__list > .ui-as-menu__sep + .ui-as-menu__heading:last-child::after {
     background-color: CanvasText;
   }
+}
+
+/* Context popover "详情" toggle → XP blue underlined hyperlink (no chevron, no hover fill). */
+html[data-theme] .kettu-ctx__details-toggle,
+html[data-theme] .kettu-ctx__details-toggle:hover {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-right: 0 !important;
+  padding: 0 2px !important;
+  font-weight: 400 !important;
+  color: var(--link) !important;
+  text-decoration: underline solid currentColor 1px !important;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
+}
+
+html[data-theme] .kettu-ctx__details-toggle > span {
+  text-decoration: underline solid currentColor 1px;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
+}
+
+html[data-theme] .kettu-ctx__details-toggle:is(:hover, :focus-visible) {
+  color: var(--link-hover) !important;
+}
+
+html[data-theme] .kettu-ctx__details-toggle:focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: -1px;
+}
+
+html[data-theme] .kettu-ctx__details-chevron {
+  display: none !important;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .kettu-ctx__details-toggle { color: LinkText !important; }
+}
+
+/* Output speed popover, laid out like XP Task Manager's Performance tab: LED readout,
+ * green history graph, GroupBox, segmented progress bar and a status bar. */
+html[data-theme] .kettu-speed {
+  --xp-speed-panel: #ffffff;
+  --xp-speed-gap: #ffffff;
+  --xp-speed-edge: #686868;
+  --xp-speed-shade: #808080;
+  --xp-speed-light: #ffffff;
+  --xp-speed-group: #d0d0bf;
+  --xp-speed-legend: #0046d5;
+  --xp-speed-bar-bg: #ece9d8;
+  --xp-speed-bar-ink: #33332b;
+}
+
+html[data-theme='dark'] .kettu-speed {
+  --xp-speed-panel: #1d2333;
+  --xp-speed-gap: #161c29;
+  --xp-speed-edge: #4d6085;
+  --xp-speed-shade: #0b0e15;
+  --xp-speed-light: #4d6085;
+  --xp-speed-group: #4d6085;
+  --xp-speed-legend: #98caff;
+  --xp-speed-bar-bg: #222736;
+  --xp-speed-bar-ink: #c7cfdf;
+}
+
+html[data-theme] .kettu-speed__head > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-theme] .kettu-speed__head > b::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("assets/icons/ui-speed.svg") center / contain no-repeat;
+}
+
+html[data-theme] .kettu-speed__info {
+  box-sizing: border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme] .kettu-speed__info:is(:hover, :focus-visible, [data-popup-open]) {
+  border-color: var(--xp-speed-edge) !important;
+}
+
+html[data-theme] .kettu-speed__info[data-popup-open] {
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 30%) !important;
+}
+
+html[data-theme] .kettu-speed__info:focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: -3px;
+}
+
+/* Black sunken wells: digital readout and history graph. */
+html[data-theme] :is(.kettu-speed__big, .kettu-speed__plot) {
+  box-sizing: border-box !important;
+  border: 2px solid !important;
+  border-color: var(--xp-speed-shade) var(--xp-speed-light) var(--xp-speed-light) var(--xp-speed-shade) !important;
+  background-color: #000000 !important;
+}
+
+html[data-theme] .kettu-speed__big {
+  align-self: flex-start;
+  min-width: 128px;
+  justify-content: flex-end;
+  padding: 7px 10px 6px;
+  color: #33d633 !important;
+}
+
+html[data-theme] .kettu-speed__big > strong {
+  color: #39ff39 !important;
+  font-family: "Lucida Console", Monaco, monospace !important;
+}
+
+html[data-theme] .kettu-speed__big em {
+  color: #33d633 !important;
+}
+
+html[data-theme] .kettu-speed__plot {
+  height: 58px !important;
+  padding: 0 4px !important;
+  background-image:
+    repeating-linear-gradient(0deg, #00521f 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, #00521f 0 1px, transparent 1px 12px) !important;
+}
+
+html[data-theme] .kettu-speed__bars {
+  --speed-tint: #009a12;
+  --speed-bar: #39ff39;
+}
+
+html[data-theme] .kettu-speed__bars i {
+  border-radius: 0 !important;
+}
+
+html[data-theme] .kettu-speed__bars i:not([data-empty], [data-approx]) {
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, #000000 3px 4px) !important;
+}
+
+html[data-theme] .kettu-speed__bars i[data-empty] {
+  background: #00521f !important;
+}
+
+html[data-theme] .kettu-speed__avg {
+  inset-inline: 0 !important;
+  border-top: 1px dashed #ffe14d !important;
+}
+
+html[data-theme] .kettu-speed__legend::before {
+  box-sizing: border-box;
+  width: 16px !important;
+  height: 7px;
+  border: 0 !important;
+  background:
+    repeating-linear-gradient(90deg, #ffe14d 0 3px, transparent 3px 5px) center / 14px 1px no-repeat,
+    #000000;
+}
+
+/* "Latest request" GroupBox with its caption sitting on the frame. */
+html[data-theme] .kettu-speed__section {
+  position: relative;
+  margin-top: 18px !important;
+  padding: 11px 8px 8px !important;
+  border: 1px solid var(--xp-speed-group) !important;
+  border-radius: 4px;
+}
+
+html[data-theme] .kettu-speed__section-head {
+  justify-content: flex-end !important;
+}
+
+html[data-theme] .kettu-speed__section-head > span:first-child {
+  position: absolute;
+  top: -11px;
+  left: 7px;
+  padding: 0 4px;
+  line-height: 20px;
+  background: var(--xp-speed-panel);
+  color: var(--xp-speed-legend) !important;
+}
+
+html[data-theme] .kettu-speed__split {
+  box-sizing: border-box !important;
+  height: 13px !important;
+  padding: 1px 2px !important;
+  gap: 2px !important;
+  border: 1px solid var(--xp-speed-edge) !important;
+  border-radius: 2px !important;
+  background: var(--xp-speed-gap) !important;
+}
+
+html[data-theme] .kettu-speed__split i {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 7px, var(--xp-speed-gap) 7px 9px),
+    linear-gradient(180deg, rgb(255 255 255 / 58%) 0%, rgb(255 255 255 / 18%) 30%, rgb(0 0 0 / 0%) 52%, rgb(0 0 0 / 22%) 82%, rgb(255 255 255 / 24%) 100%) !important;
+}
+
+html[data-theme] .kettu-speed__swatch {
+  box-sizing: border-box !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgb(0 0 0 / 45%);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 0%) 60%) !important;
+}
+
+/* Status bar with two sunken panes. */
+html[data-theme] .kettu-speed__foot {
+  gap: 2px !important;
+  margin: 12px -16px -12px !important;
+  padding: 2px !important;
+  border-top: 1px solid var(--xp-speed-group) !important;
+  background: var(--xp-speed-bar-bg);
+}
+
+html[data-theme] .kettu-speed__foot > :is(dt, dd) {
+  padding: 1px 8px;
+  border: 1px solid;
+  border-color: var(--xp-speed-shade) var(--xp-speed-light) var(--xp-speed-light) var(--xp-speed-shade);
+  color: var(--xp-speed-bar-ink) !important;
+}
+
+html[data-theme] .kettu-speed__foot > dt {
+  flex: 1;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] :is(.kettu-speed__big, .kettu-speed__plot) {
+    background-color: Canvas !important;
+    background-image: none !important;
+  }
+
+  html[data-theme] .kettu-speed__big,
+  html[data-theme] .kettu-speed__big :is(strong, em) {
+    color: CanvasText !important;
+  }
+
+  html[data-theme] :is(.kettu-speed__split i, .kettu-speed__swatch, .kettu-speed__bars i) {
+    forced-color-adjust: none;
+    background-image: none !important;
+    background-color: CanvasText !important;
+  }
+
+  html[data-theme] .kettu-speed__split i[data-part='wait'],
+  html[data-theme] .kettu-speed__swatch[data-part='wait'] {
+    background-color: GrayText !important;
+  }
+}
+
+/* Prompt cache popover: XP progress bar (from the half-ring), details ListView, info tip and status bar. */
+html[data-theme] .kettu-cache {
+  position: relative;
+  gap: 6px !important;
+  padding: 12px 16px !important;
+  --xp-cache-gap: #ffffff;
+  --xp-cache-edge: #686868;
+  --xp-cache-gloss: linear-gradient(180deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 50%, rgb(255 255 255 / 0%) 75%, rgb(255 255 255 / 35%) 100%);
+  --xp-cache-list: #ffffff;
+  --xp-cache-zebra: #eef3fc;
+  --xp-cache-list-edge: #7f9db9;
+  --xp-cache-tip: #ffffe1;
+  --xp-cache-tip-ink: #1a1a1a;
+  --xp-cache-tip-edge: #000000;
+  --xp-cache-bar: #ece9d8;
+  --xp-cache-bar-ink: #33332b;
+  --xp-cache-shade: #aca899;
+  --xp-cache-light: #ffffff;
+}
+
+html[data-theme='dark'] .kettu-cache {
+  --xp-cache-gap: #161c29;
+  --xp-cache-edge: #4d6085;
+  --xp-cache-gloss: linear-gradient(180deg, rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 30%) 100%);
+  --xp-cache-list: #141926;
+  --xp-cache-zebra: #1d2536;
+  --xp-cache-list-edge: #4d6085;
+  --xp-cache-tip: #2b2a1f;
+  --xp-cache-tip-ink: #f4f1d4;
+  --xp-cache-tip-edge: #8f8b66;
+  --xp-cache-bar: #222736;
+  --xp-cache-bar-ink: #c7cfdf;
+  --xp-cache-shade: #0b0e15;
+  --xp-cache-light: #3b4866;
+}
+
+/* Title first, bar second. Fixed height keeps the segment overlay aligned with the bar. */
+html[data-theme] .kettu-cache > b {
+  order: -2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+html[data-theme] .kettu-cache > b::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("assets/icons/ui-timer.svg") center / contain no-repeat;
+}
+
+/* The ring's two paths are redrawn as straight strokes; pathLength keeps the remaining-time share. */
+html[data-theme] .kettu-cache__arc {
+  order: -1;
+  flex: none;
+  align-self: center;
+  box-sizing: border-box !important;
+  width: 244px !important;
+  height: 13px !important;
+  margin: 0 !important;
+  padding: 1px 2px;
+  border: 1px solid var(--xp-cache-edge);
+  border-radius: 2px;
+  background: var(--xp-cache-gap);
+}
+
+html[data-theme] .kettu-cache__arc > path {
+  d: path("M -444 18 H 508");
+  stroke-width: 36px !important;
+  stroke-linecap: butt !important;
+}
+
+html[data-theme] .kettu-cache__arc > .kettu-cache__track {
+  stroke: transparent !important;
+}
+
+html[data-theme] .kettu-cache__arc > .kettu-cache__fill {
+  stroke: #2ec82e !important;
+}
+
+html[data-theme] .kettu-cache::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: calc(50% - 122px);
+  box-sizing: border-box;
+  width: 244px;
+  height: 13px;
+  padding: 1px 2px;
+  border: 1px solid transparent;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, var(--xp-cache-gap) 7px 9px) content-box,
+    var(--xp-cache-gloss) content-box;
+}
+
+html[data-theme] .kettu-cache__rows {
+  gap: 0 !important;
+  margin: 2px 0 0 !important;
+  padding: 2px !important;
+  border: 1px solid var(--xp-cache-list-edge) !important;
+  background: var(--xp-cache-list);
+}
+
+html[data-theme] .kettu-cache__rows > :is(dt, dd) {
+  padding: 1px 6px;
+}
+
+html[data-theme] .kettu-cache__rows > :is(dt, dd):nth-of-type(even) {
+  background: var(--xp-cache-zebra);
+}
+
+html[data-theme] .kettu-cache__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--xp-cache-tip-edge);
+  border-radius: 3px;
+  background: var(--xp-cache-tip);
+  color: var(--xp-cache-tip-ink) !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 18%);
+}
+
+html[data-theme] .kettu-cache__note::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  background: url("assets/icons/ui-info.svg") center / contain no-repeat;
+}
+
+html[data-theme] .kettu-cache__foot {
+  gap: 2px !important;
+  margin: 4px -16px -12px !important;
+  padding: 2px !important;
+  border-top: 1px solid var(--xp-cache-shade) !important;
+  background: var(--xp-cache-bar);
+  color: var(--xp-cache-bar-ink) !important;
+}
+
+html[data-theme] .kettu-cache__foot > span {
+  padding: 1px 8px;
+  border: 1px solid;
+  border-color: var(--xp-cache-shade) var(--xp-cache-light) var(--xp-cache-light) var(--xp-cache-shade);
+}
+
+html[data-theme] .kettu-cache__foot > span:first-child {
+  flex: 1;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .kettu-cache__arc > .kettu-cache__fill { stroke: Highlight !important; }
+  html[data-theme] .kettu-cache::after { display: none; }
+}
+
+/* Context popover: token usage GroupBoxes, XP hyperlink row, Explorer task-pane header and list group headings. */
+html[data-theme] .kettu-ctx {
+  --xp-ctx-panel: #ffffff;
+  --xp-ctx-group: #d0d0bf;
+  --xp-ctx-legend: #0046d5;
+  --xp-ctx-etch: #aca899;
+  --xp-ctx-etch-light: #ffffff;
+  --xp-ctx-pane-from: #ffffff;
+  --xp-ctx-pane-to: #c6d3f7;
+  --xp-ctx-pane-ink: #174ea6;
+  --xp-ctx-line: #7ba2e7;
+}
+
+html[data-theme='dark'] .kettu-ctx {
+  --xp-ctx-panel: #1d2333;
+  --xp-ctx-group: #4d6085;
+  --xp-ctx-legend: #98caff;
+  --xp-ctx-etch: #0b0e15;
+  --xp-ctx-etch-light: #3b4866;
+  --xp-ctx-pane-from: #232b40;
+  --xp-ctx-pane-to: #374770;
+  --xp-ctx-pane-ink: #d3e2ff;
+  --xp-ctx-line: #6485bd;
+}
+
+html[data-theme] .kettu-ctx__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-theme] .kettu-ctx__title::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("assets/icons/ui-chart-bar.svg") center / contain no-repeat;
+}
+
+html[data-theme] .kettu-ctx :is(.kettu-ctx__usage, .kettu-ctx__link, .kettu-ctx__plan) {
+  border-top: 1px solid var(--xp-ctx-etch) !important;
+  box-shadow: inset 0 1px 0 var(--xp-ctx-etch-light);
+}
+
+html[data-theme] .kettu-ctx .kettu-ctx__usage {
+  row-gap: 4px !important;
+  padding: 4px 12px 10px !important;
+}
+
+html[data-theme] .kettu-ctx__block {
+  margin-top: 9px;
+  padding: 0 8px 5px;
+  border: 1px solid var(--xp-ctx-group);
+  border-radius: 4px;
+}
+
+html[data-theme] .kettu-ctx__block-head {
+  margin-top: -10px;
+  line-height: 20px !important;
+}
+
+html[data-theme] .kettu-ctx__block-head > span {
+  padding: 0 4px;
+  background: var(--xp-ctx-panel);
+}
+
+html[data-theme] .kettu-ctx__block-head > span:first-child {
+  margin-left: -3px;
+  color: var(--xp-ctx-legend) !important;
+}
+
+html[data-theme] .kettu-ctx__block-head > span:last-child {
+  margin-right: -3px;
+}
+
+html[data-theme] .kettu-ctx .kettu-ctx__link,
+html[data-theme] .kettu-ctx .kettu-ctx__link:hover {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+html[data-theme] .kettu-ctx__link > :not(.kettu-ctx__link-name) {
+  display: none !important;
+}
+
+html[data-theme] .kettu-ctx__link-name {
+  color: var(--link) !important;
+  text-decoration: underline solid currentColor 1px;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
+}
+
+html[data-theme] .kettu-ctx__link:is(:hover, :focus-visible) > .kettu-ctx__link-name {
+  color: var(--link-hover) !important;
+}
+
+html[data-theme] .kettu-ctx .kettu-ctx__link:focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: -3px;
+}
+
+html[data-theme] .kettu-ctx__plan {
+  padding-top: 8px !important;
+}
+
+html[data-theme] .kettu-ctx__plan-head {
+  box-sizing: border-box;
+  min-height: 27px !important;
+  margin-inline: -6px;
+  padding: 2px 6px;
+  border-bottom: 1px solid var(--xp-ctx-line);
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, var(--xp-ctx-pane-from) 0%, var(--xp-ctx-pane-from) 40%, var(--xp-ctx-pane-to) 100%);
+}
+
+html[data-theme] .kettu-ctx__plan-title {
+  color: var(--xp-ctx-pane-ink) !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme] .kettu-ctx .kettu-plan-group__name {
+  color: var(--xp-ctx-legend) !important;
+  font-weight: 700 !important;
+}
+
+/* Explorer "show in groups" rule running from the group name to the badge. */
+html[data-theme] .kettu-ctx .kettu-plan-group__head::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--xp-ctx-line), transparent);
+}
+
+html[data-theme] .kettu-ctx .kettu-plan-group__head > :not(.kettu-plan-group__name) {
+  order: 2;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .kettu-ctx__link-name { color: LinkText !important; }
+}
+
+/* The context popover's hyperlink buttons get the hand cursor like every other XP link. */
+html[data-theme] :is(.kettu-ctx__link, .kettu-ctx__details-toggle):not(:disabled, [aria-disabled='true']),
+html[data-theme] :is(.kettu-ctx__link, .kettu-ctx__details-toggle):not(:disabled, [aria-disabled='true']) * {
+  cursor: pointer !important;
+}
+
+/* 1.8.1 · Chat cards as XP windows. Shared pieces: the caption bar follows the
+   scheme's primary colors, buttons use the raised XP face. */
+html[data-theme] {
+  --xp-bar: linear-gradient(180deg,
+    color-mix(in srgb, var(--primary-from) 58%, white) 0,
+    var(--primary-from) 14%, var(--primary-from) 42%,
+    var(--primary-to) 84%, var(--primary-ring) 100%);
+  --xp-btn-face: linear-gradient(180deg, #ffffff, #f4f2e8 62%, #d9d4c2);
+  --xp-btn-down: linear-gradient(180deg, #cdc9b8, #e6e3d6 45%, #f2f0e6);
+  --xp-btn-lip: inset 0 -1px 1px #c9c3ae;
+  --xp-dot-face: radial-gradient(circle at 40% 35%, #ffffff, #dcd9ca);
+  --xp-dot-edge: #1d5180;
+}
+html[data-theme='dark'] {
+  --xp-btn-face: linear-gradient(180deg, #46516f, #333c56 62%, #272e44);
+  --xp-btn-down: linear-gradient(180deg, #222839, #2c3449 45%, #38415b);
+  --xp-btn-lip: inset 0 -1px 1px #1b2031;
+  --xp-dot-face: radial-gradient(circle at 40% 35%, #3b445e, #1d2333);
+  --xp-dot-edge: #8ea6d6;
+}
+
+/* --- Tool calls: Explorer tree row when folded, Command Prompt window when open. --- */
+
+/* The [+] / [-] box replaces the chevron. */
+html[data-theme] .ks-thread :is(.ui-tcc__head:not([data-bodyless]), .ui-tcc-group__head)::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #7b9ebd;
+  border-radius: 1px;
+  background:
+    linear-gradient(#000, #000) center / 5px 1px no-repeat,
+    linear-gradient(#000, #000) center / 1px 5px no-repeat,
+    linear-gradient(135deg, #ffffff 40%, #c6c3b5);
+}
+html[data-theme] .ks-thread :is(
+  .ui-tcc[data-open] > .ui-tcc__top > .ui-tcc__head:not([data-bodyless]),
+  .ui-tcc-group[data-open] > .ui-tcc-group__top > .ui-tcc-group__head
+)::before {
+  background:
+    linear-gradient(#000, #000) center / 5px 1px no-repeat,
+    linear-gradient(135deg, #ffffff 40%, #c6c3b5);
+}
+html[data-theme] .ks-thread .ui-tcc[data-status='error'] > .ui-tcc__top > .ui-tcc__head::before {
+  border-color: var(--danger);
+  outline: 1px solid var(--danger);
+}
+html[data-theme] .ks-thread .ui-tcc[data-status='running'] > .ui-tcc__top > .ui-tcc__head::before {
+  border-color: var(--success);
+  outline: 1px solid var(--success);
+}
+html[data-theme] .ks-thread :is(.ui-tcc__head, .ui-tcc__head-end, .ui-tcc-group__head) .ui-tcc__chevron {
+  display: none !important;
+}
+html[data-theme] .ks-thread .ui-tcc__head:not([data-bodyless]),
+html[data-theme] .ks-thread .ui-tcc__head-end:not([data-bodyless]),
+html[data-theme] .ks-thread .ui-tcc-group__head {
+  cursor: pointer !important;
+}
+
+/* Tree lines: a dotted rail with a stub to each row. */
+html[data-theme] .ks-thread .ui-tcc-group__list > :is(.ui-tcc, .ks-fold-note, .ks-fold-row):not(:last-child)::before {
+  width: 1px !important;
+  border-radius: 0 !important;
+  background: repeating-linear-gradient(180deg, var(--text-tertiary) 0 1px, transparent 1px 3px) !important;
+}
+html[data-theme] .ks-thread .ui-tcc-group__list > .ui-tcc > .ui-tcc__top::after {
+  top: 14px !important;
+  left: calc(var(--ks-rail-x) - var(--ks-card-x)) !important;
+  width: 13px !important;
+  height: 1px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: repeating-linear-gradient(90deg, var(--text-tertiary) 0 1px, transparent 1px 3px) !important;
+  animation: none !important;
+}
+html[data-theme] .ks-thread .ui-tcc-group__list > .ui-tcc > .ui-tcc__top::before {
+  display: none !important;
+}
+
+/* Folded rows and their hover stay square. */
+html[data-theme] .ks-thread :is(.ui-tcc__top, .ui-tcc__head, .ui-tcc__head-end, .ui-tcc-group__head, .ui-tcc__foot-btn) {
+  border-radius: 0 !important;
+}
+
+/* Open card: the frame is the app's ::after plate, the top row is its caption. */
+html[data-theme] .ks-thread .ui-tcc[data-open]::after {
+  box-sizing: border-box;
+  border: 3px solid var(--primary-from) !important;
+  border-top: 0 !important;
+  border-radius: 7px 7px 0 0 !important;
+  background: var(--bg-surface) !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 20%) !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top {
+  min-height: 30px;
+  border-radius: 7px 7px 0 0 !important;
+  background: var(--xp-bar) !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top[data-stuck] {
+  border-radius: 0 !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top > :is(.ui-tcc__head, .ui-tcc__head-end, .ui-tcc__actions, .ui-tcc__trail),
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top :is(.ui-tcc__name, .ui-tcc__summary, .ui-tcc__status, .ui-tcc__main, .ui-tcc__actions > *, .ui-tcc__trail > *) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top > .ui-tcc__head {
+  background: transparent !important;
+  text-shadow: 1px 1px 1px #00143a99;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__name {
+  font-weight: 700 !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__icon {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top :is(.ui-tcc__glint, .ui-tcc__shine) {
+  display: none !important;
+}
+html[data-theme] .ks-thread .ui-tcc__head:focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: -3px;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__body .ui-tcc__sections {
+  margin: 0 3px 9px calc(var(--ks-card-x) + 3px) !important;
+  border-top: 0 !important;
+}
+html[data-theme] .ks-thread .ui-tcc__foot {
+  margin-inline: 3px;
+}
+
+/* Arguments and results of other tools: a sunken Notepad well. */
+html[data-theme] .ks-thread .ui-tcc__code {
+  border: 1px solid var(--border-default);
+  border-radius: 0 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 14%) !important;
+}
+html[data-theme] .ks-thread .ui-tcc__code::after {
+  border-radius: 0 !important;
+}
+
+/* Shell commands: the black Command Prompt client area. */
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__body .ui-tcc__sections:has(> .ks-shell) {
+  padding: 2px 2px 0 !important;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell {
+  gap: 4px;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell .ui-tcc__section {
+  gap: 2px;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell .ui-tcc__section-head {
+  min-height: 22px;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell .ui-tcc__copy {
+  width: 22px;
+  height: 22px;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell {
+  --ui-tcc-ink: #ffffff;
+  --ui-tcc-strong: #ffffff;
+  --ui-tcc-text: #c8c8c8;
+  --ui-tcc-muted: #a6a6a6;
+  --ui-tcc-faint: #8f8f8f;
+  --ui-tcc-icon: #c8c8c8;
+  --ui-tcc-line: #3a3a3a;
+  --ui-tcc-card: #000000;
+  --ui-tcc-code: #000000;
+  --ui-tcc-red: #ff7b70;
+  --ui-tcc-wash: #ffffff1f;
+  --ui-tcc-wash-big: #ffffff1f;
+  --text-primary: #ffffff;
+  --text-secondary: #d8d8d8;
+  --text-tertiary: #a6a6a6;
+  --ansi-black: #808080;
+  --ansi-red: #ff6b60;
+  --ansi-green: #3ddc3d;
+  --ansi-yellow: #d6d64a;
+  --ansi-blue: #7aa2ff;
+  --ansi-magenta: #e078e0;
+  --ansi-cyan: #4fd6d6;
+  --ansi-white: #c0c0c0;
+  --ansi-bright-black: #9a9a9a;
+  --ansi-bright-red: #ff958c;
+  --ansi-bright-green: #7dff7d;
+  --ansi-bright-yellow: #ffff85;
+  --ansi-bright-blue: #a6c0ff;
+  --ansi-bright-magenta: #ffa6ff;
+  --ansi-bright-cyan: #8cffff;
+  --ansi-bright-white: #ffffff;
+  padding: 4px 9px 9px;
+  border: 1px solid #7f9db9;
+  background: #000000;
+  color: #c8c8c8;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell pre {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #c8c8c8;
+  font-family: "Lucida Console", Monaco, var(--font-mono);
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell .ks-shell-command {
+  color: #ffffff;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell :is(.ui-tcc__label, .ks-shell-none, .ks-shell-earlier) {
+  color: #a6a6a6 !important;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell :is(.ui-tcc__copy, .ui-tcc__more) {
+  color: #d8d8d8 !important;
+}
+html[data-theme] .ks-thread .ui-tcc .ks-shell .ui-tcc__copy {
+  border: 1px solid #6a6a6a;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  background: #1c1c1c !important;
+}
+
+/* --- Permission request: the XP "Security Alert" dialog. --- */
+html[data-theme] .ui-apc[data-actions='card'] {
+  overflow: visible !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) {
+  overflow: clip !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 3px solid var(--primary-from) !important;
+  border-top: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: var(--bg-app) !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 22%) !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) > .ui-apc__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) > .ui-apc__head > .ui-apc__titles {
+  display: contents;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) :is(.ui-apc__icon, .ui-apc__title, .ui-apc__risk) {
+  grid-row: 1;
+  align-self: stretch;
+  box-sizing: border-box;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: var(--xp-bar) !important;
+  color: #ffffff !important;
+  text-shadow: 1px 1px 1px #00143a99;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__icon {
+  grid-column: 1;
+  width: 30px !important;
+  height: auto !important;
+  min-height: 30px;
+  background:
+    url("assets/icons/xp-shield-warning.svg") right center / 18px 18px no-repeat,
+    var(--xp-bar) !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__icon > * {
+  display: none !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__title {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 8px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 18px !important;
+}
+html[data-theme] .ui-apc .ui-apc__head:not(:has(.ui-apc__risk)) .ui-apc__title {
+  grid-column: 2 / -1;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__risk {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+  gap: 5px;
+  height: auto !important;
+  padding: 0 9px !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__risk * {
+  color: inherit !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__desc {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  padding: 9px 11px 0 !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) > .ui-apc__preview {
+  margin: 9px 9px 0 !important;
+  padding: 7px 9px !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+  background: var(--bg-surface) !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) > .ui-apc__preview * {
+  border-radius: 0 !important;
+}
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) > .ui-apc__foot {
+  margin: 0 !important;
+  padding: 10px 9px 9px !important;
+  border: 0 !important;
+}
+html[data-theme] .ui-apc .ui-apc__card .ui-apc__box input {
+  border-radius: 0 !important;
+}
+
+/* XP push buttons for the permission and question cards. */
+html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action) {
+  box-sizing: border-box;
+  min-width: 76px;
+  height: 25px !important;
+  min-height: 25px !important;
+  padding: 0 12px !important;
+  justify-content: center;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 3px !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: var(--xp-btn-lip) !important;
+  color: var(--text-primary) !important;
+  font-weight: 400 !important;
+  text-align: center;
+  opacity: 1;
+}
+html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):not(:disabled):hover {
+  box-shadow: inset 0 0 0 2px #f5a623 !important;
+}
+/* The default button carries the blue inner ring. */
+html[data-theme] :is(.ui-apc.ui-apc .ui-apc__btn--primary, .ui-xcc.ks-question .ui-xcc__action):not(:hover) {
+  box-shadow: inset 0 0 0 2px #8fb0e8 !important;
+}
+html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):not(:disabled):is(:active, [data-pressed]) {
+  background: var(--xp-btn-down) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 30%) !important;
+}
+html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):focus-visible {
+  outline: 1px dotted var(--text-primary) !important;
+  outline-offset: -4px;
+}
+html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):disabled {
+  color: var(--text-disabled) !important;
+  cursor: default;
+}
+
+/* --- Questions: an XP wizard page with radio buttons and a gray button row. --- */
+html[data-theme] .ui-xcc.ks-question > .ui-xcc__card {
+  overflow: clip !important;
+  padding: 0 !important;
+  border: 3px solid var(--primary-from) !important;
+  border-top: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: var(--bg-surface) !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 22%) !important;
+}
+html[data-theme] .ui-xcc.ks-question > .ui-xcc__card > .ui-xcc__head {
+  padding: 7px 10px !important;
+  background: var(--xp-bar) !important;
+  text-shadow: 1px 1px 1px #00143a99;
+}
+html[data-theme] .ui-xcc.ks-question > .ui-xcc__card > .ui-xcc__head > :not(.ui-xcc__toggle),
+html[data-theme] .ui-xcc.ks-question > .ui-xcc__card > .ui-xcc__head > :not(.ui-xcc__toggle) * {
+  color: #ffffff !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__head :is(.ui-xcc__tag, .ui-xcc__lead) {
+  border-radius: 0 !important;
+  background: rgb(0 20 60 / 28%) !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__name {
+  font-weight: 700 !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__toggle {
+  border-radius: 0 !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__body {
+  padding-top: 2px !important;
+}
+/* Metric switch as XP property tabs. */
+html[data-theme] .ui-xcc.ks-question .ui-xcc__switch {
+  gap: 2px;
+  margin: 0 !important;
+  padding: 6px 0 0 !important;
+  border-bottom: 1px solid var(--border-default);
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__thumb {
+  display: none !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__metric {
+  border: 1px solid var(--border-default) !important;
+  border-bottom: 0 !important;
+  border-radius: 3px 3px 0 0 !important;
+  box-shadow: none !important;
+  background: var(--xp-btn-face) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__metric[aria-checked='true'] {
+  background: var(--bg-surface) !important;
+  box-shadow: inset 0 3px 0 #f5a623 !important;
+  font-weight: 700;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__rows {
+  gap: 2px !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__rows > :is(.ui-xcc__row, .ui-xcc__other) {
+  min-height: 28px !important;
+  padding: 5px 6px !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__rows > :is(.ui-xcc__row[data-hot], .ui-xcc__row:hover, .ui-xcc__other:hover) {
+  background: var(--bg-hover) !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__rows > .ui-xcc__row:focus-visible {
+  outline: 1px dotted var(--text-primary) !important;
+  outline-offset: -1px;
+}
+/* Radio (one answer) and check box (several) instead of number badges. */
+html[data-theme] .ui-xcc.ks-question .ui-xcc__badge {
+  box-sizing: border-box;
+  width: 13px !important;
+  min-width: 13px !important;
+  max-width: 13px !important;
+  height: 13px !important;
+  margin-top: 3.5px;
+  padding: 0 !important;
+  border: 1px solid var(--xp-dot-edge) !important;
+  border-radius: 50% !important;
+  background: var(--xp-dot-face) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%) !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__badge > * {
+  display: none !important;
+}
+html[data-theme] .ui-xcc.ks-question:not([data-multiple]) :is(.ui-xcc__row[aria-checked='true'], .ui-xcc__other[data-picked]) .ui-xcc__badge {
+  background:
+    radial-gradient(circle, #5be35b 0 1.5px, #1f9a1f 2.5px, transparent 3.2px),
+    var(--xp-dot-face) !important;
+}
+html[data-theme] .ui-xcc.ks-question[data-multiple] .ui-xcc__badge {
+  border-radius: 0 !important;
+}
+html[data-theme] .ui-xcc.ks-question[data-multiple] :is(.ui-xcc__row[aria-checked='true'], .ui-xcc__other[data-picked]) .ui-xcc__badge {
+  background:
+    url("assets/icons/xp-checkbox-checked.svg") center / 10px 10px no-repeat,
+    var(--xp-dot-face) !important;
+}
+html[data-theme='dark'] .ui-xcc.ks-question[data-multiple] :is(.ui-xcc__row[aria-checked='true'], .ui-xcc__other[data-picked]) .ui-xcc__badge {
+  background:
+    url("assets/icons/xp-checkbox-checked-dark.svg") center / 10px 10px no-repeat,
+    var(--xp-dot-face) !important;
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__foot {
+  justify-content: flex-end;
+  gap: 6px !important;
+  height: auto !important;
+  padding: 8px 9px !important;
+  border-top: 1px solid var(--border-default) !important;
+  background: var(--bg-app) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%);
+}
+html[data-theme] .ui-xcc.ks-question .ui-xcc__kbd {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top,
+  html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) :is(.ui-apc__icon, .ui-apc__title, .ui-apc__risk),
+  html[data-theme] .ui-xcc.ks-question > .ui-xcc__card > .ui-xcc__head {
+    background: Canvas !important;
+    text-shadow: none;
+  }
+  html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top *,
+  html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) :is(.ui-apc__title, .ui-apc__risk),
+  html[data-theme] .ui-xcc.ks-question > .ui-xcc__card > .ui-xcc__head * {
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText;
+  }
+  html[data-theme] .ui-xcc.ks-question .ui-xcc__badge,
+  html[data-theme] .ks-thread :is(.ui-tcc__head, .ui-tcc-group__head)::before {
+    forced-color-adjust: none;
+  }
+}
+
+/* 1.8.1 · The XP highlight: the scheme's selection color made solid (#316ac5 in Luna Blue). */
+html[data-theme] {
+  --xp-highlight: rgb(from var(--selection) r g b / 1);
+}
+html[data-theme='dark'] {
+  --xp-highlight: color-mix(in srgb, rgb(from var(--selection) r g b / 1) 80%, #000000);
+}
+/* Canvas, PDF and editor selection layers keep their translucent tint. */
+html[data-theme] :not(.textLayer, .textLayer *, .xterm, .xterm *, .cm-editor, .cm-editor *, .monaco-editor, .monaco-editor *, .ProseMirror-hideselection, .ProseMirror-hideselection *)::selection {
+  background-color: var(--xp-highlight) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* --- Search palette: an XP window with the sunken box in its caption. --- */
+html[data-theme] .kettu-search .ui-cmc__card {
+  padding: 0 !important;
+  border: 3px solid var(--primary-from) !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: var(--bg-surface) !important;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 25%) !important;
+}
+html[data-theme] .kettu-search .ui-cmc__card > label.ui-cmc__search {
+  height: auto !important;
+  margin: 0 !important;
+  padding: 5px 6px 7px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--xp-bar) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .kettu-search .ui-cmc__search input {
+  box-sizing: border-box;
+  height: 26px !important;
+  padding: 0 7px !important;
+  border: 1px solid var(--xp-edit-border) !important;
+  border-radius: 0 !important;
+  background: var(--xp-edit-bg) !important;
+  box-shadow: var(--xp-edit-shadow) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme] .kettu-search .ui-cmc__scopes-bar {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-app) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .kettu-search .ui-cmc__scope {
+  border: 1px solid transparent;
+  border-radius: 3px !important;
+}
+html[data-theme] .kettu-search .ui-cmc__scope[aria-selected='true'] {
+  border-color: var(--border-default);
+  background: var(--bg-surface) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 14%);
+}
+html[data-theme] .kettu-search .ui-cmc__label {
+  margin: 0 4px 2px;
+  padding: 7px 3px 2px !important;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--link), transparent) 1;
+  color: var(--link) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+/* XP highlights the row itself; no floating pill. */
+html[data-theme] .kettu-search .ui-cmc__pill {
+  display: none !important;
+}
+html[data-theme] .kettu-search .ui-cmc__item {
+  border-radius: 0 !important;
+}
+html[data-theme] .kettu-search .ui-cmc__item[aria-selected='true'] {
+  background: var(--xp-highlight) !important;
+}
+html[data-theme] .kettu-search .ui-cmc__item[aria-selected='true'],
+html[data-theme] .kettu-search .ui-cmc__item[aria-selected='true'] :not(img, .ui-cmc__logo, .ui-cmc__logo *) {
+  color: #ffffff !important;
+}
+html[data-theme] .kettu-search .ui-cmc__item[aria-selected='true'] mark {
+  background: rgb(255 255 255 / 26%) !important;
+}
+html[data-theme] .kettu-search .ui-cmc__foot {
+  border-top: 1px solid var(--border-default) !important;
+  background: var(--bg-app) !important;
+}
+html[data-theme] .kettu-search .ui-cmc kbd {
+  border: 1px solid var(--border-default) !important;
+  border-radius: 3px !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: var(--xp-btn-lip) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- Working indicators: the XP marquee progress bar replaces text shimmer. --- */
+html[data-theme] .shimmer {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none !important;
+}
+html[data-theme] :is(.ks-status__glint, .ks-thread .ui-tcc[data-status='running'] .ui-tcc__glint) {
+  display: none !important;
+}
+html[data-theme] :is(
+  .shimmer,
+  .ks-status:has(.ks-status__label--shimmer),
+  .ks-thread .ui-tcc[data-status='running'] > .ui-tcc__top > .ui-tcc__head
+)::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 84px;
+  height: 11px;
+  border: 1px solid #686868;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8px, #ffffff 8px 10px) -30px 1px / 30px 7px no-repeat,
+    linear-gradient(180deg, #b6f0b6, #35d335 40%, #1fbb22 70%, #8be38c) -30px 1px / 28px 7px no-repeat,
+    #ffffff;
+  box-shadow: inset 0 0 2px #00000040;
+  animation: xp-marquee 1.8s steps(36, end) infinite;
+}
+html[data-theme] .shimmer::after {
+  margin-left: 8px;
+}
+@keyframes xp-marquee {
+  from { background-position: -30px 1px, -30px 1px, 0 0; }
+  to { background-position: 84px 1px, 84px 1px, 0 0; }
+}
+/* The "zero motion" option keeps progress moving, as XP did; reduced motion freezes it. */
+:root[data-reduce-motion='always'][data-theme] :is(
+  .shimmer,
+  .ks-status:has(.ks-status__label--shimmer),
+  .ks-thread .ui-tcc[data-status='running'] > .ui-tcc__top > .ui-tcc__head
+)::after {
+  animation: none;
+  background-position: 1px 1px, 1px 1px, 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme]:not([data-reduce-motion='never']) :is(
+    .shimmer,
+    .ks-status:has(.ks-status__label--shimmer),
+    .ks-thread .ui-tcc[data-status='running'] > .ui-tcc__top > .ui-tcc__head
+  )::after {
+    animation: none;
+    background-position: 1px 1px, 1px 1px, 0 0;
+  }
+}
+@media (forced-colors: active) {
+  html[data-theme] .kettu-search .ui-cmc__card > label.ui-cmc__search { background: Canvas !important; }
+  html[data-theme] .kettu-search .ui-cmc__item[aria-selected='true'] { background: Highlight !important; forced-color-adjust: none; }
+  html[data-theme] .kettu-search .ui-cmc__item[aria-selected='true'] * { color: HighlightText !important; }
+}
+
+/* 1.8.1 · Controls that live on a blue caption keep their own readable colors. */
+html[data-theme] [data-kettu-region='topbar'] .ks-chip__dim {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  opacity: 1 !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions :is(button, [data-kettu-slot='button']) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  opacity: 1 !important;
+  text-shadow: 1px 1px 1px #00143a99;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions :is(button, [data-kettu-slot='button']) * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor;
+}
+/* Original / translation: one segmented control. The chosen half is the white one. */
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions [data-thought-toggle] {
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 3px !important;
+  background: rgb(0 20 80 / 22%) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-thought-view] {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-thought-view][aria-pressed='false']:hover {
+  background: rgb(255 255 255 / 20%) !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-thought-view][aria-pressed='true'] {
+  background: linear-gradient(180deg, #ffffff, #ece9d8) !important;
+  color: #0a246a !important;
+  -webkit-text-fill-color: #0a246a;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* --- Answered questions and forms: a quiet XP group box.
+   Permission cards render in the app's protected layer, which themes cannot reach. --- */
+html[data-theme] .ks-answered {
+  border: 1px solid #d0d0bf !important;
+  border-radius: 4px !important;
+  background: var(--bg-surface) !important;
+  box-shadow: none !important;
+}
+html[data-theme='dark'] .ks-answered {
+  border-color: #414a66 !important;
+}
+html[data-theme] .ks-answered__title {
+  font-weight: 700 !important;
+}
+html[data-theme] .ks-answered__head > svg:first-child {
+  box-sizing: border-box;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 0 0 18px;
+  background: url("assets/icons/ui-info.svg") center / 18px 18px no-repeat;
+}
+html[data-theme] .ks-answered[data-kind='done'] .ks-answered__head > svg:first-child {
+  background-image: url("assets/icons/ui-checkmark-circle.svg");
+}
+html[data-theme] .ks-answered__toggle {
+  border: 1px solid #003c74 !important;
+  border-radius: 3px !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: var(--xp-btn-lip) !important;
+}
+
+/* 1.8.1 · Shared XP surfaces for the decision, subagent, usage and list views. */
+html[data-theme] {
+  --xp-well: #ffffff;
+  --xp-box-line: #d0d0bf;
+  --xp-field-line: #7f9db9;
+  --xp-task-bg: #d6dff7;
+  --xp-task-line: #7ba2e7;
+  --xp-task-head: linear-gradient(90deg, #ffffff 0, #ffffff 40%, #c6d3f7);
+  --xp-task-ink: #215dc6;
+}
+html[data-theme='dark'] {
+  --xp-well: var(--bg-surface);
+  --xp-box-line: #414a66;
+  --xp-field-line: #56617f;
+  --xp-task-bg: #232a40;
+  --xp-task-line: #48587f;
+  --xp-task-head: linear-gradient(90deg, #3b4668 0, #3b4668 40%, #2a3352);
+  --xp-task-ink: #c3d5ff;
+}
+
+/* --- Decision cards: an XP wizard page. --- */
+html[data-theme] .ks-thread .ks-dec-thread {
+  gap: 0 !important;
+  overflow: hidden;
+  padding: 0 !important;
+  border: 3px solid var(--primary-from) !important;
+  border-top: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: var(--xp-well) !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 18%) !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__head {
+  align-items: center;
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  background: var(--xp-bar) !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__head :is(.ks-dec-thread__title, span:not(.ks-dec__verdict-dot), button) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: 1px 1px 1px #00143a99;
+}
+html[data-theme] .ks-thread .ks-dec-thread__head .ks-dec__verdict-dot {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 0 !important;
+  background: url("assets/icons/ui-help.svg") center / 16px 16px no-repeat !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumbs {
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 10px !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-card {
+  padding: 3px !important;
+  border: 1px solid var(--xp-field-line) !important;
+  border-radius: 0 !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-card:hover {
+  box-shadow: inset 0 0 0 2px #f8b636 !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-card[data-picked='true'] {
+  border-color: var(--xp-highlight) !important;
+  box-shadow: 0 0 0 1px var(--xp-highlight) !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-img,
+html[data-theme] .ks-thread .ks-dec-thread__thumb-img img {
+  border-radius: 0 !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-label {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px 1px !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-label::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--xp-dot-edge);
+  border-radius: 50%;
+  background: var(--xp-dot-face);
+}
+html[data-theme] .ks-thread .ks-dec-thread__thumb-card[data-picked='true'] .ks-dec-thread__thumb-label::before {
+  background: radial-gradient(circle, #4fdc4f 0 2px, #1f9a1f 3px, transparent 3.8px), var(--xp-dot-face);
+}
+html[data-theme] .ks-thread .ks-dec-thread__then {
+  margin: 0 !important;
+  padding: 0 10px 8px !important;
+}
+html[data-theme] .ks-thread .ks-dec-thread__foot {
+  margin: 0 !important;
+  padding: 9px 10px !important;
+  border-top: 1px solid var(--xp-box-line) !important;
+  background: var(--bg-app) !important;
+}
+html[data-theme] .ks-thread .ks-dec__btn {
+  box-sizing: border-box;
+  height: 25px !important;
+  padding: 0 12px !important;
+  border: 1px solid #003c74 !important;
+  border-radius: 3px !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: var(--xp-btn-lip) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme] .ks-thread .ks-dec__btn:not(:disabled):hover {
+  box-shadow: inset 0 0 0 2px #f8b636 !important;
+}
+html[data-theme] .ks-thread .ks-dec__btn:not(:disabled):active {
+  background: var(--xp-btn-down) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ks-thread .ks-dec__btn--primary:not(:disabled, :hover) {
+  box-shadow: inset 0 0 0 2px #8fb0e8 !important;
+}
+html[data-theme] .ks-thread .ks-dec__btn:disabled {
+  border-color: var(--xp-box-line) !important;
+  color: var(--text-tertiary) !important;
+  opacity: 1 !important;
+}
+
+/* --- Step trail: an Explorer task pane. --- */
+html[data-theme] .ui-atrc {
+  overflow: hidden;
+  padding: 0 0 6px !important;
+  border: 1px solid var(--xp-task-line) !important;
+  border-radius: 5px 5px 0 0 !important;
+  background: var(--xp-task-bg) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__head {
+  min-height: 28px !important;
+  margin: 0 0 6px !important;
+  padding: 5px 10px !important;
+  background: var(--xp-task-head) !important;
+}
+html[data-theme] .ui-atrc :is(.ui-atrc__task, .ui-atrc__count) {
+  color: var(--xp-task-ink) !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__task {
+  font-weight: 700 !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__agent {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__list {
+  margin: 0 7px !important;
+  padding: 4px 6px !important;
+  background: var(--xp-well) !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__mark:is([data-kind='done'], [data-kind='running'], [data-kind='pending'], [data-kind='gate']) {
+  width: 13px !important;
+  height: 13px !important;
+  border: 1px solid var(--xp-field-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  mask: none !important;
+  clip-path: none !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__mark:is([data-kind='done'], [data-kind='running'], [data-kind='pending'], [data-kind='gate']) > *,
+html[data-theme] .ui-atrc .ui-atrc__mark::before,
+html[data-theme] .ui-atrc .ui-atrc__mark::after,
+html[data-theme] .ui-atrc .ui-atrc__step::before,
+html[data-theme] .ui-atrc .ui-atrc__step::after {
+  display: none !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__mark[data-kind='pending'] {
+  background: #ffffff !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__mark[data-kind='done'] {
+  background: url("assets/icons/xp-checkbox-checked.svg") center / 10px 10px no-repeat #ffffff !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__mark[data-kind='running'] {
+  background: linear-gradient(#4fdc4f, #1f9a1f) center / 7px 7px no-repeat #ffffff !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__mark[data-kind='gate'] {
+  border-color: #c47d00 !important;
+  background: url("assets/icons/xp-shield-warning.svg") center / 11px 11px no-repeat #ffffff !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__step[data-state='running'] > .ui-atrc__row {
+  border-radius: 0 !important;
+  background: var(--xp-highlight) !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__step[data-state='running'] > .ui-atrc__row :is(.ui-atrc__title, .ui-atrc__status, .ui-atrc__clock, .ui-atrc__time) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+html[data-theme] .ui-atrc .ui-atrc__status-glint {
+  display: none !important;
+}
+html[data-theme] .ui-atrc .ui-atrc__badge {
+  border: 1px solid #003c74 !important;
+  border-radius: 3px !important;
+  background: var(--xp-btn-face) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- Subagent lanes: the Task Manager window. --- */
+html[data-theme] .ui-alc__card {
+  overflow: hidden;
+  padding: 0 0 6px !important;
+  border: 3px solid var(--primary-from) !important;
+  border-top: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: var(--bg-app) !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 18%) !important;
+}
+html[data-theme] .ui-alc__card > .ui-alc__bar {
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  border: 0 !important;
+  background: var(--xp-bar) !important;
+}
+html[data-theme] .ui-alc__card > .ui-alc__bar :is(.ui-alc__title, .ui-alc__summary, .ui-alc__summary span, .ui-alc__window) {
+  background: transparent !important;
+  color: #ffffff !important;
+  text-shadow: 1px 1px 1px #00143a99;
+}
+html[data-theme] .ui-alc__bar .ui-alc__spark {
+  width: 16px;
+  height: 16px;
+  background: url("assets/icons/ui-activity.svg") center / 16px 16px no-repeat !important;
+}
+html[data-theme] .ui-alc__bar .ui-alc__spark > * {
+  display: none !important;
+}
+html[data-theme] .ui-alc__card > .ui-alc__scroll {
+  margin: 6px 6px 0 !important;
+  border: 1px solid var(--xp-field-line) !important;
+  background: var(--xp-well) !important;
+}
+html[data-theme] .ui-alc__axis {
+  border-bottom: 1px solid var(--xp-box-line) !important;
+}
+html[data-theme] .ui-alc__now,
+html[data-theme] .ui-alc__now span {
+  background: transparent !important;
+  color: var(--status-dot-error, #c42b1c) !important;
+}
+html[data-theme] .ui-alc :is(.ui-alc__avatar, .ui-alc__block, .ui-alc__slot, .ui-alc__flag) {
+  border-radius: 0 !important;
+}
+html[data-theme] .ui-alc .ui-alc__block {
+  border: 1px solid #686868 !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ui-alc .ui-alc__block[data-status='running'] {
+  background: repeating-linear-gradient(90deg, #8fe08f 0 7px, #ffffff 7px 9px) !important;
+}
+html[data-theme] .ui-alc .ui-alc__block[data-status='done'] {
+  background: #d9d6c5 !important;
+}
+html[data-theme] .ui-alc .ui-alc__block:is([data-status='running'], [data-status='done']) * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000;
+  text-shadow: none !important;
+}
+html[data-theme] .ui-alc .ui-alc__block[data-status='waiting'] {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+html[data-theme] .ui-alc .ui-alc__block[data-status='waiting'] > * {
+  visibility: hidden;
+}
+html[data-theme] .ui-alc .ui-alc__label {
+  background: transparent !important;
+}
+html[data-theme] .ui-alc .ui-alc__flag {
+  border: 1px solid #000000 !important;
+  background: #ffffe1 !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000;
+  opacity: 1 !important;
+}
+
+/* --- Crew chat: a chat window with property-sheet tabs. --- */
+html[data-theme] .ui-crsc {
+  overflow: hidden;
+  padding: 0 0 6px !important;
+  border: 3px solid var(--primary-from) !important;
+  border-top: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: var(--bg-app) !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 18%) !important;
+}
+html[data-theme] .ui-crsc > .ui-crsc__top {
+  margin: 0 !important;
+  padding: 5px 6px 0 !important;
+  background: var(--xp-bar) !important;
+}
+html[data-theme] .ui-crsc .ui-crsc__tabs {
+  gap: 2px !important;
+}
+html[data-theme] .ui-crsc .ui-crsc__tab {
+  border: 1px solid var(--xp-field-line) !important;
+  border-bottom: 0 !important;
+  border-radius: 3px 3px 0 0 !important;
+  background: var(--xp-btn-face) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme] .ui-crsc .ui-crsc__tab[aria-pressed='true'] {
+  background: var(--bg-app) !important;
+  box-shadow: inset 0 3px 0 #f5a623 !important;
+  font-weight: 700;
+}
+html[data-theme] .ui-crsc .ui-crsc__live {
+  color: #ffffff !important;
+}
+html[data-theme] .ui-crsc > .ui-crsc__panel {
+  margin: 0 6px !important;
+  border: 1px solid var(--xp-field-line) !important;
+  border-radius: 0 !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ui-crsc .ui-crsc__msg > .ui-crsc__body {
+  border: 1px solid var(--xp-box-line) !important;
+  border-radius: 4px !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .ui-crsc .ui-crsc__msg[data-you] > .ui-crsc__body {
+  border-color: var(--xp-task-line) !important;
+  background: color-mix(in srgb, var(--xp-task-bg) 45%, var(--xp-well)) !important;
+}
+html[data-theme] .ui-crsc .ui-crsc__from {
+  color: var(--xp-task-ink) !important;
+}
+
+/* --- Message actions: a flat XP toolbar, no button frames until used. --- */
+html[data-theme] .ui-mac__bar {
+  width: fit-content;
+  gap: 0 !important;
+}
+html[data-theme] .ui-mac__bar::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 16px;
+  margin: 0 5px 0 1px;
+  background: repeating-linear-gradient(var(--xp-field-line) 0 2px, transparent 2px 4px);
+}
+html[data-theme] .ui-mac__bar :is(.ui-mac__btn, .ui-mac__step) {
+  border-radius: 3px !important;
+}
+html[data-theme] .ui-mac__bar .ui-mac__regen {
+  margin-inline: 3px;
+  padding-inline: 3px;
+  border-inline: 1px solid var(--xp-box-line);
+}
+html[data-theme] .ui-mac__bar .ui-mac__btn[aria-pressed='true'] {
+  background: var(--xp-well) !important;
+  box-shadow: inset 0 0 0 1px var(--xp-highlight) !important;
+}
+
+/* --- Loading: the first placeholder of a group becomes an XP progress bar. --- */
+html[data-theme] [data-kettu-slot='skeleton'] {
+  overflow: hidden;
+  border: 1px solid #686868 !important;
+  border-radius: 3px !important;
+  /* The position stays unimportant, otherwise the marquee could not move it. */
+  background-color: #ffffff !important;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 8px, #ffffff 8px 10px),
+    linear-gradient(180deg, #b6f0b6, #35d335 40%, #1fbb22 70%, #8be38c) !important;
+  background-size: 30px min(9px, 100% - 2px), 28px min(9px, 100% - 2px) !important;
+  background-repeat: no-repeat !important;
+  background-position: -30px 50%, -30px 50%;
+  animation: xp-skeleton 1.8s steps(48, end) infinite !important;
+}
+html[data-theme] [data-kettu-slot='skeleton']::before,
+html[data-theme] [data-kettu-slot='skeleton']::after {
+  display: none !important;
+}
+html[data-theme] [data-kettu-slot='skeleton'] ~ [data-kettu-slot='skeleton'] {
+  visibility: hidden;
+}
+/* Zero motion keeps the progress bar moving, as the other XP bars do. */
+:root[data-motion-none][data-theme] [data-kettu-slot='skeleton'] {
+  animation: xp-skeleton 1.8s steps(48, end) infinite !important;
+}
+@keyframes xp-skeleton {
+  from { background-position: -30px 50%, -30px 50%; }
+  to { background-position: 420px 50%, 420px 50%; }
+}
+:root[data-reduce-motion='always'][data-theme] [data-kettu-slot='skeleton'] {
+  animation: none !important;
+  background-position: 1px 50%, 1px 50% !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme]:not([data-reduce-motion='never']) [data-kettu-slot='skeleton'] {
+    animation: none !important;
+    background-position: 1px 50%, 1px 50% !important;
+  }
+}
+
+/* --- Usage: Task Manager group boxes, LED readouts and a black performance graph. --- */
+html[data-theme] .k-u :is(.k-u-card, .k-u-tiles > .k-u-tile) {
+  border: 1px solid var(--xp-box-line) !important;
+  border-radius: 4px !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .k-u :is(.k-u-card__head h3, .k-u-tile__head, .k-u-fig__name) {
+  color: var(--xp-task-ink) !important;
+}
+html[data-theme] .k-u .k-u-tile__num > span:not(.k-u-tile__word),
+html[data-theme] .k-u .k-u-fig__mid > strong:not([data-none]) {
+  justify-self: start;
+  width: max-content;
+  padding: 1px 8px;
+  border: 1px solid #686868;
+  background: #000000;
+  color: #39ff39 !important;
+  -webkit-text-fill-color: #39ff39;
+  font-family: "Lucida Console", Monaco, Menlo, monospace !important;
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+html[data-theme] .k-u .k-u-tile__num > span:not(.k-u-tile__word) *,
+html[data-theme] .k-u .k-u-fig__mid > strong:not([data-none]) * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit;
+}
+html[data-theme] .k-u .k-u-tile__num > em {
+  margin-left: 8px;
+}
+html[data-theme] .k-u :is(.k-u-spark, .k-u-mix),
+html[data-theme] .k-u :is(.k-u-spark i, .k-u-heat i) {
+  border-radius: 0 !important;
+}
+html[data-theme] .k-u .k-u-trend {
+  --series-1: #22b822;
+  --series-2: #e69b00;
+  --series-3: #2f8fe8;
+  --series-4: #e0479e;
+  --series-5: #9b63f5;
+}
+html[data-theme] .k-u .k-u-trend .k-u-plot {
+  margin: 10px 20px 8px;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, #00572b 23px 24px),
+    #000000;
+  box-shadow: 0 0 0 6px #000000, 0 0 0 7px #686868;
+}
+html[data-theme] .k-u .k-u-plot :is(.k-u-plot__grid, .k-u-plot__base) {
+  stroke: #00823f !important;
+}
+html[data-theme] .k-u .k-u-plot :is(.k-u-plot__label, .k-u-plot__now text) {
+  fill: #9fdf9f !important;
+}
+html[data-theme] .k-u .k-u-plot .k-u-plot__peak {
+  fill: #ffffff !important;
+}
+html[data-theme] .k-u .k-u-plot .k-u-plot__avg {
+  stroke: #ffffff !important;
+}
+html[data-theme] .k-u .k-u-plot .k-u-plot__empty {
+  color: #9fdf9f !important;
+}
+html[data-theme] .k-u .k-u-plot rect {
+  rx: 0;
+}
+html[data-theme] .k-u .k-u-tod__bar > i {
+  border-radius: 0 !important;
+}
+
+/* --- Scheduled tasks: each card is a small XP window; nothing is hidden. --- */
+html[data-theme] .k-rk-grid > .k-rk-group .k-rk.ui-sg-card,
+html[data-theme] .k-rk-grid .k-rk.ui-sg-card {
+  border: 1px solid var(--xp-task-line) !important;
+  border-radius: 5px 5px 0 0 !important;
+  background: var(--xp-well) !important;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 10%) !important;
+}
+html[data-theme] .k-rk .k-rk__top {
+  box-sizing: border-box;
+  height: 30px;
+  margin: -13px -14px 0;
+  padding: 0 10px 0 12px;
+  border-radius: 4px 4px 0 0;
+  background: var(--xp-task-head);
+}
+html[data-theme] .k-rk .k-rk__who {
+  color: var(--xp-task-ink) !important;
+}
+html[data-theme] .k-rk .k-rk__mark {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+html[data-theme] .k-rk .k-rk__cd {
+  border: 1px solid #000000;
+  border-radius: 0 !important;
+  background: #ffffe1 !important;
+  color: #000000 !important;
+}
+html[data-theme] .k-rk .k-rk__last {
+  box-shadow: inset 0 1px 0 var(--xp-box-line);
+}
+html[data-theme] .k-rk .k-rstrip__bars :is(i, .k-rstrip__slot) {
+  border-radius: 0 !important;
+}
+
+/* --- Import sessions: a wizard with a ListView and group headings. --- */
+html[data-theme] .kettu-imp-dialog :is(.kettu-imp__head, .kettu-imp__head-row) {
+  background: var(--xp-well) !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__head {
+  border-bottom: 1px solid var(--xp-box-line) !important;
+}
+html[data-theme] .kettu-imp-dialog :is(.kettu-imp__toolbar, .kettu-imp__foot, .kettu-imp__split, .kettu-imp__preview-col) {
+  background: var(--bg-app) !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__list-col {
+  margin: 6px !important;
+  border: 1px solid var(--xp-field-line) !important;
+  background: var(--xp-well) !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__group-head {
+  border-bottom: 1px solid var(--xp-task-line);
+  background: var(--xp-well) !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__group-head :is(.kettu-imp__group-name, .kettu-imp__group-count) {
+  color: var(--xp-task-ink) !important;
+  font-weight: 700 !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__row {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__row[data-pickable] > .kettu-imp__row-top::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--xp-dot-edge);
+  background: #ffffff;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__row[data-picked] > .kettu-imp__row-top::before {
+  background: url("assets/icons/xp-checkbox-checked.svg") center / 10px 10px no-repeat #ffffff;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__row[data-pickable] .kettu-imp__row-tick {
+  display: none !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__row:is([data-focused], [data-picked]) {
+  background: var(--xp-highlight) !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__row:is([data-focused], [data-picked]) :is(.kettu-imp__row-title, .kettu-imp__row-meta, .kettu-imp__meta-text, .kettu-imp__meta-cwd, .kettu-imp__row-trail, .kettu-imp__row-trail span) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+html[data-theme] .kettu-imp-dialog :is(.kettu-imp__facts, .kettu-imp__bubble) {
+  border: 1px solid var(--xp-field-line) !important;
+  border-radius: 0 !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__chip {
+  border: 1px solid var(--xp-field-line) !important;
+  border-radius: 3px 3px 0 0 !important;
+  background: var(--xp-btn-face) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme] .kettu-imp-dialog .kettu-imp__chip[aria-pressed='true'] {
+  background: var(--xp-well) !important;
+  box-shadow: inset 0 3px 0 #f5a623 !important;
+  font-weight: 700;
+}
+
+/* --- Migration wizard: XP progress bar and group boxes. --- */
+html[data-theme] .k-mig-wizard .k-mig-progress-track {
+  box-sizing: border-box;
+  height: 15px !important;
+  padding: 1px;
+  border: 1px solid #686868 !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+}
+html[data-theme] .k-mig-wizard .k-mig-progress-fill {
+  height: 11px !important;
+  border-radius: 0 !important;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8px, #ffffff 8px 10px),
+    linear-gradient(180deg, #b6f0b6, #35d335 40%, #1fbb22 70%, #8be38c) !important;
+}
+html[data-theme] .k-mig-wizard :is(.k-mig-steps, .k-mig-wizard__card) {
+  border: 1px solid var(--xp-box-line) !important;
+  border-radius: 4px !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .k-mig-wizard .k-mig-wizard__subhead-title {
+  color: var(--xp-task-ink) !important;
+}
+
+/* --- Board and Bot pages: Explorer task-pane headings and list rows. --- */
+html[data-theme] .kb-pane .kb-sec > .kb-sec-top {
+  margin-inline: 8px;
+  padding-inline: 8px 4px;
+  border-radius: 5px 5px 0 0;
+  background: var(--xp-task-head);
+}
+html[data-theme] .kb-pane .kb-sec > .kb-sec-top :is(.kb-sec-title, .kb-sec-caret, .kb-rollup-text, .kb-sec-grip) {
+  color: var(--xp-task-ink) !important;
+}
+html[data-theme] .kb-pane .kb-sec > .kb-sec-top .kb-sec-title {
+  font-weight: 700 !important;
+}
+html[data-theme] .kb-pane .kb-rail-slot .kb-sec::before {
+  display: none !important;
+}
+html[data-theme] .kb-pane .kb-sec[data-open='true'] .kb-sec-body {
+  margin-inline: 8px;
+  border: 1px solid var(--xp-box-line);
+  border-top: 0;
+  background: var(--xp-well);
+}
+html[data-theme] .kb-pane .kb-project-card {
+  border-bottom: 1px solid var(--xp-box-line) !important;
+  background: var(--xp-well) !important;
+}
+html[data-theme] .kb-pane .kb-item {
+  border-radius: 0 !important;
+}
+html[data-theme] .kb-pane .kb-item:hover,
+html[data-theme] .kbp-row:hover {
+  background: color-mix(in srgb, var(--xp-highlight) 13%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xp-highlight) 55%, transparent) !important;
+}
+html[data-theme] .kbp-row {
+  border-radius: 0 !important;
+}
+html[data-theme] .kbw-chat {
+  border: 1px solid var(--xp-box-line);
+  border-radius: 3px !important;
+}
+
+/* The approval dialog now shows on workflow cards (permission cards sit in the app's
+   protected layer): keep the key hints readable, and ask suggestions as a question. */
+html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) button kbd {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  -webkit-text-fill-color: var(--text-secondary);
+}
+html[data-theme] .ui-apc.ks-suggest .ui-apc__card:not(.ui-apc__resolved) .ui-apc__icon {
+  background:
+    url("assets/icons/ui-help.svg") right center / 18px 18px no-repeat,
+    var(--xp-bar) !important;
 }
