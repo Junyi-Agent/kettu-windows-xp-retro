@@ -2,7 +2,7 @@
   "kettuTheme": 2,
   "name": "Windows XP Retro",
   "author": "Kettu Community",
-  "version": "1.8.1",
+  "version": "1.8.3",
   "license": "MIT",
   "description": "Windows XP Retro · Luna 蓝与 Royale Noir 双模式。经典标题栏、属性页、立体滚动条、分段进度条、复古图标与提示音。提供可选经典 XP 字体、纯色阅读区与可选 Bliss 背景，保留五种配色和三种密度。",
   "preview": "assets/preview.png",
@@ -1203,6 +1203,24 @@
           "motion-none": "off",
           "motion-scale": 1,
           "motion-easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+        }
+      }
+    },
+    {
+      "id": "quiet-mode",
+      "type": "toggle",
+      "label": {
+        "zh-CN": "静默模式",
+        "en": "Quiet Mode"
+      },
+      "description": {
+        "zh-CN": "执行中只显示进度条，完成后只显示结论；授权、提问和错误照常显示。需开启“回合完成后自动折叠中间步骤”。",
+        "en": "Shows only a progress bar while working, then the answer. Approvals, questions and errors stay. Needs auto-collapse of finished turns."
+      },
+      "default": false,
+      "whenTrue": {
+        "tokens": {
+          "link-icon-radius": 2.99
         }
       }
     }
