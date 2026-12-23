@@ -417,11 +417,14 @@ html[data-theme] .kettu-host-menu__item:is(:hover, :focus-visible, [data-highlig
   box-shadow: none;
 }
 
-/* Start: flush with the left end of the bar, full height, rounded on the right only. */
+/* Start: flush with the left end of the bar, full height, rounded on the right only.
+ * As wide as its label; the auto margin keeps the notification area at the right end
+ * (.kettu-plan-ring is display: contents, so a margin on it does nothing). */
 [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user {
+  flex: 0 1 auto;
   height: 34px !important;
-  margin-right: 6px !important;
-  padding: 0 12px 0 7px !important;
+  margin-right: auto !important;
+  padding: 0 14px 0 8px !important;
   background: linear-gradient(180deg, #7cc67a 0, #4aa648 7%, #3c993c 16%, #378e37 78%, #2a6f2a 100%) !important;
   color: #ffffff !important;
   border: 0 !important;
@@ -433,14 +436,45 @@ html[data-theme] .kettu-host-menu__item:is(:hover, :focus-visible, [data-highlig
   text-shadow: 1px 1px 2px rgb(0 30 0 / 75%);
 }
 
-[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user * {
-  color: #ffffff !important;
+/* The flag and "start" stand in for the picture and name, which head the menu it opens. */
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user > * {
+  display: none !important;
 }
-[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user .ui-as-user__name {
-  padding-right: 2px;
-  font-size: 14px;
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::before {
+  content: '';
+  flex: none;
+  width: 21px;
+  height: 21px;
+  background: url("assets/icons/start-flag.svg") center / contain no-repeat;
+  filter: drop-shadow(1px 1px 1px rgb(0 30 0 / 55%));
+}
+[data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::after {
+  content: 'start';
+  flex: none;
+  font-size: 16px;
   font-style: italic;
   font-weight: 700;
+  white-space: nowrap;
+}
+/* English Windows XP: lowercase, in Franklin Gothic italic. */
+html:not(:lang(zh), :lang(ja)) [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::after {
+  font-family: "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  translate: 0 -1px;
+}
+html:lang(zh) [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::after {
+  content: '开始';
+}
+html:is(:lang(zh-TW), :lang(zh-HK), :lang(zh-Hant)) [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::after {
+  content: '開始';
+}
+html:lang(ja) [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::after {
+  content: 'スタート';
+}
+[data-kettu-region='sidebar'][data-rail] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user::after {
+  display: none;
 }
 
 [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-as-user-menu > .ui-as-user:hover {
@@ -9713,8 +9747,8 @@ html[data-theme] .kettu-account:has(.ui-pmc__note) .kettu-account__plan { backgr
 html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__item > .ui-pmc__note) {
   --xp-row: calc(11px * var(--ui-scale, 1));
   /* The help labels are the long ones, so the right column gets more room. */
-  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr) !important;
-  background: linear-gradient(90deg, transparent calc(43% - 1px), var(--xp-start-line) calc(43% - 1px) 43%, var(--xp-start-side) 43%);
+  grid-template-columns: minmax(0, var(--xp-start-split)) minmax(0, 1fr) !important;
+  background: linear-gradient(90deg, transparent calc(var(--xp-start-split) - 1px), var(--xp-start-line) calc(var(--xp-start-split) - 1px) var(--xp-start-split), var(--xp-start-side) var(--xp-start-split));
   grid-auto-flow: row dense;
   grid-auto-rows: var(--xp-row);
   position: relative;
@@ -9741,9 +9775,13 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__it
     background: var(--xp-start-hot, var(--sidebar-item-active-bg)) !important;
     & .ui-pmc__label, & .ui-pmc__note, & .ui-pmc__kbd, & .kettu-account__value, & :is(.kettu-account__value *) { color: #ffffff !important; }
   }
-  /* Log Off: a square orange key button on the bottom bar. */
+  /* Log Off: a square orange key button at the right end of the bottom bar. The bar is drawn
+     behind it, so only the button itself takes the pointer, not the version beside it. */
+  &:has(> .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item))::before {
+    content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: calc(var(--xp-row) * 4 - 4px); background: var(--xp-start-foot); pointer-events: none;
+  }
   & > .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item) {
-    grid-column: 1 / -1; grid-row: span 4; height: auto !important; margin: 4px 0 0; padding: 0 12px !important; background: var(--xp-start-foot) !important;
+    grid-column: 1 / -1; grid-row: span 4; justify-self: end; width: auto !important; height: auto !important; margin: 4px 0 0; padding: 0 12px !important; background: none !important;
     & > .ui-pmc__label { color: #ffffff; }
     & > .ui-pmc__icon {
       width: 24px; height: 24px; box-sizing: border-box; border: 1px solid #ffffff; border-radius: 3px;
@@ -9784,7 +9822,9 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__it
     content: ""; grid-column: 1 / -1; grid-row: span 4; align-self: stretch; order: 9; margin-top: 4px; background: var(--xp-start-foot);
   }
 }
-html[data-theme] .kettu-account { --xp-start-link: #0a246a; --xp-start-dim: #55688f; }
+html[data-theme] .kettu-account { --xp-start-link: #0a246a; --xp-start-dim: #55688f; --xp-start-split: 43%; }
+/* "Private storage" in bold needs a little more than its Chinese name does. */
+html:not(:lang(zh), :lang(ja)) .kettu-account { --xp-start-split: 45.5%; }
 html[data-theme='dark'] .kettu-account { --xp-start-link: #dce7ff; --xp-start-dim: #a9b8d8; }
 
 /* --- Usage in 0.1.97 (it has a quota tile): Task Manager's Performance page. --- */

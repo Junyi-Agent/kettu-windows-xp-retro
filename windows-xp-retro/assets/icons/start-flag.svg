@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="r" x2="1" y2="1"><stop stop-color="#ff9a62"/><stop offset="1" stop-color="#e2391b"/></linearGradient>
+    <linearGradient id="g" x2="1" y2="1"><stop stop-color="#b9ec6a"/><stop offset="1" stop-color="#54a81c"/></linearGradient>
+    <linearGradient id="b" x2="1" y2="1"><stop stop-color="#9cc8ff"/><stop offset="1" stop-color="#2f6fe0"/></linearGradient>
+    <linearGradient id="y" x2="1" y2="1"><stop stop-color="#ffe98a"/><stop offset="1" stop-color="#f7b500"/></linearGradient>
+  </defs>
+  <g stroke="#fff" stroke-opacity=".55" stroke-width=".4" stroke-linejoin="round">
+    <path fill="url(#r)" d="M4.6 4.1C7 2.8 9.4 2.8 11.9 4.3L10 11.3C7.500 9.900 5.100 9.900 2.700 11.100Z"/>
+    <path fill="url(#g)" d="M13 4.900C15.500 6.300 18.100 6.300 20.900 4.900L19 11.900C16.200 13.200 13.600 13.200 11.100 11.900Z"/>
+    <path fill="url(#b)" d="M2.400 12.300C4.800 11.100 7.200 11.100 9.700 12.500L7.800 19.500C5.300 18.100 2.900 18.100.500 19.300Z"/>
+    <path fill="url(#y)" d="M10.800 13.100C13.300 14.400 15.900 14.400 18.700 13.100L16.800 20.100C14 21.500 11.400 21.500 8.900 20.100Z"/>
+  </g>
+</svg>

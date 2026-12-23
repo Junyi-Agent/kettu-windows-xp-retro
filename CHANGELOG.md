@@ -2,6 +2,16 @@
 
 All notable changes to **Windows XP Retro for Kettu** are documented here.
 
+## [Unreleased]
+
+### 变更
+- 左下角的绿色按钮改为 Windows 旗标加“开始”，宽度随文字，不再占满任务栏；右侧托盘靠右。英文界面显示 XP 原版的斜体小写 start，开始菜单左栏加宽，放得下 Private storage。
+
+### 修复
+- 开始菜单的“退出登录”只在右侧图标和文字上响应，鼠标移到左侧版本号不再触发。
+
+---
+
 ## [v1.8.5]
 
 适配 Kettu 0.1.97，0.1.93 仍可使用。
