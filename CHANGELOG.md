@@ -14,6 +14,7 @@ All notable changes to **Windows XP Retro for Kettu** are documented here.
 - 侧栏顶部蓝条和 Bot 页右栏标题条跟随新版的标题栏高度，底边重新对齐。
 - 通知的关闭按钮回到右上角；平时只显示一个叉，悬停或键盘选中时才出现按钮。
 - 用量页“额度”里的卡片由大圆角改为方框。
+- 开始菜单里的“设备”和“积分”补上 XP 彩色图标。
 
 ---
 

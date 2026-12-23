@@ -9454,8 +9454,9 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__item {
 html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider {
   display: none !important;
 }
-/* Sign out (or sign in) is the last row, behind a divider: that row is the bottom bar. */
-html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider + .ui-pmc__item:last-child {
+/* Sign out (or sign in) is the last row, behind a divider: that row is the bottom bar.
+   The app appends a hidden highlight after the rows, so count the rows alone. */
+html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item) {
   grid-column: 1 / -1;
   justify-content: flex-end;
   height: 36px !important;
@@ -9465,15 +9466,15 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divide
   color: #ffffff !important;
   text-shadow: 1px 1px 1px rgb(0 16 70 / 60%);
 }
-html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider + .ui-pmc__item:last-child :is(.ui-pmc__label, .ui-pmc__icon, .ui-pmc__kbd) {
+html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item) :is(.ui-pmc__label, .ui-pmc__icon, .ui-pmc__kbd) {
   flex: none;
   color: #ffffff !important;
 }
-html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider + .ui-pmc__item:last-child:is(:hover, :focus-visible, [data-glide-active]) {
+html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items > .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item):is(:hover, :focus-visible, [data-glide-active]) {
   background: linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 12%)), var(--xp-start-foot) !important;
 }
 /* A menu without that last row still ends in the blue bar. */
-html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:not(:has(> .ui-pmc__divider + .ui-pmc__item:last-child))::after {
+html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:not(:has(> .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item)))::after {
   content: "";
   grid-column: 1 / -1;
   height: 10px;
@@ -9640,6 +9641,9 @@ html[data-theme] .kettu-account:has(.ui-pmc__note) .ui-pmc__name { font-size: ca
 html[data-theme] .kettu-account:has(.ui-pmc__note) .kettu-account__plan { background: none; padding: 0; font-weight: 400; align-self: center; }
 html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__item > .ui-pmc__note) {
   --xp-row: calc(11px * var(--ui-scale, 1));
+  /* The help labels are the long ones, so the right column gets more room. */
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr) !important;
+  background: linear-gradient(90deg, transparent calc(43% - 1px), var(--xp-start-line) calc(43% - 1px) 43%, var(--xp-start-side) 43%);
   grid-auto-flow: row dense;
   grid-auto-rows: var(--xp-row);
   position: relative;
@@ -9667,7 +9671,7 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__it
     & :is(.ui-pmc__label, .ui-pmc__note, .ui-pmc__kbd, .kettu-account__value, .kettu-account__value *) { color: #ffffff !important; }
   }
   /* Log Off: a square orange key button on the bottom bar. */
-  & > .ui-pmc__divider + .ui-pmc__item:last-child {
+  & > .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item) {
     grid-column: 1 / -1; grid-row: span 4; height: auto !important; margin: 4px 0 0; padding: 0 12px !important; background: var(--xp-start-foot) !important;
     & > .ui-pmc__label { color: #ffffff; }
     & > .ui-pmc__icon {
@@ -9679,11 +9683,11 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__it
     &:is(:hover, :focus-visible, [data-glide-active]) > .ui-pmc__icon { filter: brightness(1.14); }
   }
   /* The web app adds a Lock button before Log Off: the two share the bar. */
-  & > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item:not(.ui-pmc__divider + :last-child) {
+  & > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item:not(.ui-pmc__divider + :nth-last-child(1 of .ui-pmc__item)) {
     grid-row: span 4; margin: 4px 0 0; padding: 0 12px !important; background: var(--xp-start-foot) !important;
     & > .ui-pmc__label { flex: none; color: #ffffff; }
-    &:not(:last-child) { grid-column: 1; }
-    &:last-child { grid-column: 2; justify-content: flex-end; }
+    &:not(:nth-last-child(1 of .ui-pmc__item)) { grid-column: 1; }
+    &:nth-last-child(1 of .ui-pmc__item) { grid-column: 2; justify-content: flex-end; }
     &:is(:hover, :focus-visible, [data-glide-active]) { background: linear-gradient(rgb(255 255 255 / 18%) 0 0), var(--xp-start-foot) !important; }
   }
   /* A self-hosted server has the help links alone: spread them over both columns. */
@@ -9705,7 +9709,7 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__it
     width: 112px; height: 13px !important; background: #ffffff !important; opacity: .72; pointer-events: none;
     mask: url("assets/icons/theme-version.svg") left center / contain no-repeat;
   }
-  &:not(:has(> .ui-pmc__divider + .ui-pmc__item:last-child, > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item))::before {
+  &:not(:has(> .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item), > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item))::before {
     content: ""; grid-column: 1 / -1; grid-row: span 4; align-self: stretch; order: 9; margin-top: 4px; background: var(--xp-start-foot);
   }
 }
