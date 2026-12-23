@@ -1,4 +1,4 @@
-/* Windows XP Retro v1.8.4 for Kettu · Luna Blue & Royale Noir */
+/* Windows XP Retro v1.8.5 for Kettu · Luna Blue & Royale Noir */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main {
@@ -97,22 +97,26 @@ html[data-theme='dark'] [data-kettu-slot='dialog'] {
     0 1px 2px rgb(0 0 0 / 24%) !important;
 }
 
-/* --- 3. Aligned 54px Top Cap + True XP Explorer Task Pane + Luna Taskbar Footer --- */
+/* --- 3. Aligned Top Cap + True XP Explorer Task Pane + Luna Taskbar Footer --- */
+/* The cap ends with the title bar beside it: 0.1.97 has --title-row, 0.1.93 keeps 54px. */
+html[data-theme] [data-kettu-region='sidebar'] {
+  --xp-strip: calc(var(--title-row, 51px) + 3px);
+}
 html[data-theme='light'] [data-kettu-region='sidebar'] {
   background:
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--xp-cap-from) 36%, #ffffff) 0%,
-      color-mix(in srgb, var(--xp-cap-from) 76%, #ffffff) 6px,
-      var(--xp-cap-from) 16px,
-      var(--xp-cap-to) 32px,
-      var(--xp-cap-from) 46px,
-      color-mix(in srgb, var(--xp-cap-to) 70%, #000000) 54px,
-      transparent 54px
+      color-mix(in srgb, var(--xp-cap-from) 76%, #ffffff) calc(var(--xp-strip) * .11),
+      var(--xp-cap-from) calc(var(--xp-strip) * .3),
+      var(--xp-cap-to) calc(var(--xp-strip) * .59),
+      var(--xp-cap-from) calc(var(--xp-strip) * .85),
+      color-mix(in srgb, var(--xp-cap-to) 70%, #000000) var(--xp-strip),
+      transparent var(--xp-strip)
     ),
     linear-gradient(
       180deg,
-      var(--xp-side-top) 54px,
+      var(--xp-side-top) var(--xp-strip),
       var(--xp-side-bottom) 100%
     ) !important;
   border-right: 2px solid var(--xp-cap-ring) !important;
@@ -124,26 +128,26 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] {
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--primary-from) 42%, #ffffff) 0%,
-      color-mix(in srgb, var(--primary-from) 78%, #ffffff) 6px,
-      var(--primary-from) 16px,
-      var(--primary-to) 32px,
-      var(--primary-from) 46px,
-      color-mix(in srgb, var(--primary-to) 68%, #000000) 54px,
-      transparent 54px
+      color-mix(in srgb, var(--primary-from) 78%, #ffffff) calc(var(--xp-strip) * .11),
+      var(--primary-from) calc(var(--xp-strip) * .3),
+      var(--primary-to) calc(var(--xp-strip) * .59),
+      var(--primary-from) calc(var(--xp-strip) * .85),
+      color-mix(in srgb, var(--primary-to) 68%, #000000) var(--xp-strip),
+      transparent var(--xp-strip)
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--bg-sidebar) 84%, var(--primary-from)) 54px,
+      color-mix(in srgb, var(--bg-sidebar) 84%, var(--primary-from)) var(--xp-strip),
       var(--bg-sidebar) 65%,
       color-mix(in srgb, var(--bg-sidebar) 82%, #000000) 100%
     ) !important;
   border-right: 2px solid color-mix(in srgb, var(--primary-from) 78%, var(--border-strong)) !important;
 }
 
-/* Keep macOS corner controls snugly centered inside the 54px Luna top strip */
+/* Keep macOS corner controls snugly centered inside the Luna top strip */
 [data-kettu-region='sidebar'] > .ui-as-side__head[data-chrome='mac'] {
-  height: 46px !important;
-  padding-top: 8px !important;
+  height: var(--title-row, 46px) !important;
+  padding-top: calc((44px - var(--title-row, 43px)) * 2 + 6px) !important;
   align-items: center;
 }
 
@@ -5224,20 +5228,25 @@ html[data-theme] .ui-ts .ui-ts__toast .ui-ts__close {
   transform: none !important;
 }
 
-html[data-theme='light'] .ui-ts .ui-ts__toast .ui-ts__close {
-  border: 1px solid #9c946b !important;
-  background: linear-gradient(180deg, #fffff2 0%, #f0ebc6 100%) !important;
+/* XP's balloon close is a bare X; its frame and fill only appear on hover or focus. */
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__close {
+  border: 1px solid transparent !important;
+  background: none !important;
+  box-shadow: none !important;
   color: #4a452d !important;
-  box-shadow: inset 1px 1px 0 #ffffff !important;
 }
-
 html[data-theme='dark'] .ui-ts .ui-ts__toast .ui-ts__close {
-  border: 1px solid #8a7846 !important;
-  background: linear-gradient(180deg, #4b4225 0%, #37301a 100%) !important;
   color: #f5ebc0 !important;
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 12%) !important;
 }
-
+/* In 0.1.97 the close button is the last item of the content row. */
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__content:has(> .ui-ts__close) {
+  padding: 10px 7px 11px 12px !important;
+}
+html[data-theme] .ui-ts .ui-ts__toast .ui-ts__content > .ui-ts__close {
+  inset: auto !important;
+  align-self: flex-start;
+  margin: -3px 0 0 4px !important;
+}
 html[data-theme] .ui-ts .ui-ts__toast:not([data-behind]) .ui-ts__close:is(:hover, :focus-visible) {
   border-color: #8c2218 !important;
   background: linear-gradient(180deg, #ff998a 0%, #d94132 55%, #b52417 100%) !important;
@@ -8863,18 +8872,18 @@ html[data-theme='dark'] [data-kettu-region='bot'] {
     3px 4px 6px rgb(0 0 0 / 44%) !important;
 }
 html[data-theme] [data-kettu-region='bot'] .kbp-side:not(.kbp-side--float) {
-  padding-top: var(--top-bar, 42px) !important;
+  padding-top: var(--title-row, var(--top-bar, 42px)) !important;
 }
 html[data-theme] [data-kettu-region='bot'] .kbp-side:not(.kbp-side--float)::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: var(--top-bar, 42px);
+  height: var(--title-row, var(--top-bar, 42px));
   border-bottom: 2px solid color-mix(in srgb, var(--xp-cap-to) 72%, #000000);
   background: var(--xp-cap-face);
 }
 html[data-theme] [data-kettu-region='bot'] .kbp-side:not(.kbp-side--float) > .kbp-tools {
-  top: calc((var(--top-bar, 42px) - 28px) / 2) !important;
+  top: calc((var(--title-row, var(--top-bar, 42px)) - 28px) / 2) !important;
 }
 html[data-theme] [data-kettu-region='bot'] .kbp-side:not(.kbp-side--float) > .kbp-tools button {
   color: var(--xp-cap-ink) !important;
@@ -9620,6 +9629,177 @@ html[data-theme] :is(
   border-radius: min(var(--radius), 2px) !important;
 }
 
+/* --- Start menu in 0.1.97 (its rows carry .ui-pmc__note): XP's two columns again.
+   Account = pinned programs on white, help = system links on blue, Sign out = Log Off. --- */
+html[data-theme] .ui-as-user-pop:has(.kettu-account .ui-pmc__note) {
+  width: min(380px * var(--ui-scale, 1), var(--as-popover-max-w, calc(100vw - 16px))) !important;
+}
+html[data-theme] .kettu-account:has(.ui-pmc__note) .ui-pmc__user { min-height: 64px; padding: 7px 10px 9px !important; }
+html[data-theme] .kettu-account:has(.ui-pmc__note) .ui-pmc__avatar { width: 48px; height: 48px; box-sizing: border-box; }
+html[data-theme] .kettu-account:has(.ui-pmc__note) .ui-pmc__name { font-size: calc(18px * var(--ui-scale, 1)); line-height: 1.25; font-weight: 700; }
+html[data-theme] .kettu-account:has(.ui-pmc__note) .kettu-account__plan { background: none; padding: 0; font-weight: 400; align-self: center; }
+html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__item > .ui-pmc__note) {
+  --xp-row: calc(11px * var(--ui-scale, 1));
+  grid-auto-flow: row dense;
+  grid-auto-rows: var(--xp-row);
+  position: relative;
+  padding-top: 6px;
+  & > .ui-pmc__item { align-self: stretch; height: auto !important; margin: 0 4px; border-radius: 0 !important; }
+  /* Left: large icon, bold name, grey detail underneath. */
+  & > .ui-pmc__item:not(.ui-pmc__divider ~ *) {
+    grid-column: 1; grid-row: span 4;
+    display: grid; grid-template-columns: 32px minmax(0, 1fr); align-content: center; column-gap: 9px; row-gap: 0;
+    padding: 0 6px !important;
+    & > .ui-pmc__icon { grid-row: 1 / 3; width: 32px; height: 32px; & > * { width: 30px !important; height: 30px !important; } }
+    & > .ui-pmc__label { grid-column: 2; font-weight: 700; line-height: 1.3; }
+    & > .kettu-account__value { grid-column: 2; justify-self: start; font-size: calc(11.5px * var(--ui-scale, 1)); line-height: 1.3; color: var(--text-secondary); }
+    & > .kettu-account__value > span { color: inherit; }
+  }
+  /* Right: medium icons and navy names. */
+  & > .ui-pmc__divider ~ .ui-pmc__item {
+    grid-column: 2; grid-row: span 3; gap: 8px; padding: 0 7px !important;
+    & > .ui-pmc__icon { width: 24px; height: 24px; & > * { width: 22px !important; height: 22px !important; } }
+    & > .ui-pmc__label { color: var(--xp-start-link); }
+    & > :is(.ui-pmc__note, .ui-pmc__kbd) { font-size: calc(11px * var(--ui-scale, 1)); color: var(--xp-start-dim); }
+  }
+  & > .ui-pmc__item:is(:hover, :focus-visible, [data-glide-active]):not(:disabled) {
+    background: var(--xp-start-hot, var(--sidebar-item-active-bg)) !important;
+    & :is(.ui-pmc__label, .ui-pmc__note, .ui-pmc__kbd, .kettu-account__value, .kettu-account__value *) { color: #ffffff !important; }
+  }
+  /* Log Off: a square orange key button on the bottom bar. */
+  & > .ui-pmc__divider + .ui-pmc__item:last-child {
+    grid-column: 1 / -1; grid-row: span 4; height: auto !important; margin: 4px 0 0; padding: 0 12px !important; background: var(--xp-start-foot) !important;
+    & > .ui-pmc__label { color: #ffffff; }
+    & > .ui-pmc__icon {
+      width: 24px; height: 24px; box-sizing: border-box; border: 1px solid #ffffff; border-radius: 3px;
+      background: url("assets/icons/logoff-key.svg") center / 22px no-repeat,
+        radial-gradient(circle at 32% 24%, #ffe08a, #f3a51d 46%, #c86a05);
+      & > * { visibility: hidden; }
+    }
+    &:is(:hover, :focus-visible, [data-glide-active]) > .ui-pmc__icon { filter: brightness(1.14); }
+  }
+  /* The web app adds a Lock button before Log Off: the two share the bar. */
+  & > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item:not(.ui-pmc__divider + :last-child) {
+    grid-row: span 4; margin: 4px 0 0; padding: 0 12px !important; background: var(--xp-start-foot) !important;
+    & > .ui-pmc__label { flex: none; color: #ffffff; }
+    &:not(:last-child) { grid-column: 1; }
+    &:last-child { grid-column: 2; justify-content: flex-end; }
+    &:is(:hover, :focus-visible, [data-glide-active]) { background: linear-gradient(rgb(255 255 255 / 18%) 0 0), var(--xp-start-foot) !important; }
+  }
+  /* A self-hosted server has the help links alone: spread them over both columns. */
+  &:not(:has(> .ui-pmc__divider)) > .ui-pmc__item { grid-column: auto; }
+  /* Signed out: the reason and a normal XP push button take the white column. */
+  & > .ui-pmc__heading { grid-column: 1; grid-row: span 6; padding: 6px 12px 0 !important; line-height: 1.5; }
+  & > .ui-pmc__item[data-button] {
+    display: flex; grid-row: span 3; justify-self: start; align-self: center; width: auto !important; min-width: 92px; height: 25px !important;
+    margin: 0 12px; padding: 0 20px !important;
+    border: 1px solid #003c74 !important; border-radius: 3px !important;
+    background: var(--xp-btn-face) !important; box-shadow: var(--xp-btn-ring), var(--xp-btn-lip) !important;
+    & > .ui-pmc__label { font-weight: 400; color: var(--button-outline-fg) !important; }
+    &:is(:hover, :focus-visible) { background: var(--xp-btn-face) !important; box-shadow: var(--xp-btn-hot), var(--xp-btn-lip) !important; }
+  }
+  /* Theme name and version, small, on the bottom bar. */
+  &:has(> .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item + .ui-pmc__item)::after { display: none; }
+  &::after {
+    content: "" !important; position: absolute; left: 12px; bottom: 14px; grid-column: auto !important;
+    width: 112px; height: 13px !important; background: #ffffff !important; opacity: .72; pointer-events: none;
+    mask: url("assets/icons/theme-version.svg") left center / contain no-repeat;
+  }
+  &:not(:has(> .ui-pmc__divider + .ui-pmc__item:last-child, > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item))::before {
+    content: ""; grid-column: 1 / -1; grid-row: span 4; align-self: stretch; order: 9; margin-top: 4px; background: var(--xp-start-foot);
+  }
+}
+html[data-theme] .kettu-account { --xp-start-link: #0a246a; --xp-start-dim: #55688f; }
+html[data-theme='dark'] .kettu-account { --xp-start-link: #dce7ff; --xp-start-dim: #a9b8d8; }
+
+/* --- Usage in 0.1.97 (it has a quota tile): Task Manager's Performance page. --- */
+html[data-theme] .k-u:has(.k-u-tile--quota) {
+  --xp-tm-grid: repeating-linear-gradient(90deg, transparent 0 11px, #00572b 11px 12px), repeating-linear-gradient(0deg, transparent 0 11px, #00572b 11px 12px);
+  --xp-tm-lit: #f4f2e8; --xp-tm-dim: #404040;
+  --xp-tab-line: #919b9c; --xp-tab-page: #fcfcfe; --xp-legend: #0046d5;
+  background: var(--xp-tab-page);
+  & .k-u-bar { background: var(--xp-tab-page); }
+  & .k-u-qcard { border: 1px solid var(--xp-box-line); border-radius: 4px !important; background: var(--xp-well) !important; box-shadow: none !important; }
+  & .k-u-qcard:focus-visible { outline: 1px dotted var(--text-primary); outline-offset: -4px; }
+  & .k-u-qcard .k-u-qtier { border-radius: 0; }
+  & .k-u-legend__item > i { border-radius: 0; }
+
+  /* The two tiles switch pages, so they are the property-sheet tabs. */
+  & .k-u-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding-top: 12px; border-bottom: 1px solid var(--xp-tab-line); background: var(--bg-app); align-items: end; }
+  & .k-u-tiles > .k-u-tile {
+    height: calc(110px * var(--ui-scale, 1)); margin-bottom: -1px; padding: 10px 14px;
+    border: 1px solid var(--xp-tab-line) !important; border-radius: 4px 4px 0 0 !important; box-shadow: none !important;
+    background: linear-gradient(var(--xp-tab-page), var(--bg-app)) !important;
+    &:hover { background: linear-gradient(#ffc73c 0 2px, transparent 2px), linear-gradient(var(--xp-tab-page), var(--bg-app)) !important; }
+    &:focus-visible { outline: 1px dotted var(--text-primary); outline-offset: -5px; }
+    &[aria-selected='true'] {
+      height: calc(114px * var(--ui-scale, 1)); border-top-color: #e68b2c !important; border-bottom-color: var(--xp-tab-page) !important;
+      background: linear-gradient(#ffc73c 0 2px, transparent 2px), var(--xp-tab-page) !important;
+    }
+  }
+  & .k-u-tile__head b { color: var(--text-primary) !important; }
+
+  /* Small charts: a sunken black screen with LED bars. */
+  & .k-u-spark {
+    box-sizing: border-box; padding: 5px 5px 4px; background: var(--xp-tm-grid), #000000;
+    box-shadow: inset 1px 1px 0 var(--xp-tm-dim), inset -1px -1px 0 var(--xp-tm-lit);
+    & > i { min-height: 2px; border-radius: 0; opacity: 1; background: repeating-linear-gradient(0deg, #00b000 0 2px, #000000 2px 3px) !important; }
+    & > i:is([data-last], [data-on]) { background: repeating-linear-gradient(0deg, #7dff5a 0 2px, #000000 2px 3px) !important; }
+    & > i[data-none] { background: #00572b !important; }
+  }
+  & .k-u-tile .k-u-spark { height: 66px; }
+
+  /* Quota rings become CPU meters, one LED column for each limit. A circle this large is
+     a straight line here, so its dash still shows the percentage. */
+  & .k-u-tile--quota { --ring: 38px !important; --ring-slot: 46px !important; }
+  & .k-u-ring { gap: 1px; padding: 0; }
+  & .k-u-ring > b { font-weight: 400; color: var(--text-primary); }
+  & .k-u-ring__dial:has(> svg:first-child:not(:last-child)) {
+    width: 38px; height: auto; border-radius: 0; row-gap: 4px;
+    background: linear-gradient(#000000, #000000) 50% 1px / 36px 44px no-repeat, linear-gradient(135deg, var(--xp-tm-dim) 50%, var(--xp-tm-lit) 50%) 50% 0 / 38px 46px no-repeat;
+    & > :last-child { grid-area: 2 / 1; }
+    & > svg:first-child {
+      --limit-ok: #39ff39; --limit-warn: #ffd23a; --limit-bad: #ff5040;
+      grid-area: 1 / 1; box-sizing: border-box; width: 38px; height: 46px; padding: 4px; rotate: 180deg;
+      mask: repeating-linear-gradient(0deg, #000000 0 2px, transparent 2px 3px);
+      /* 30 x 38px of screen shows 44 x 55.73 units of the 44-unit box. */
+      & > g { --x: 22px; --w: 44px; --len: 128.18; transform: translateY(-5.87px) scaleY(calc(55.73 / var(--len))); }
+      & > g > circle { r: 20000px; cx: calc(var(--x) - 20000px); cy: 0; stroke-width: var(--w); stroke-linecap: butt; }
+      & > g > circle:first-child { stroke: #00481f; }
+      &:has(> g:nth-child(2):last-child) > g { --w: 20px; &:first-child { --x: 34px; --len: 96.76; } &:last-child { --x: 10px; } }
+      &:has(> g:nth-child(3):last-child) > g { --w: 12.7px; &:first-child { --x: 37.7px; --len: 65.35; } &:nth-child(2) { --len: 96.76; } &:last-child { --x: 6.3px; } }
+    }
+  }
+
+  /* Each figure is a group box: caption on the frame, a screen inside, plain text below. */
+  & .k-u-figs { gap: 18px 12px; padding-top: 12px; }
+  & .k-u-fig {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; height: auto;
+    padding: 15px 10px 8px; border: 1px solid var(--xp-box-line); border-radius: 4px; background: none !important; box-shadow: none; overflow: visible;
+    & > .k-u-fig__top { display: contents; }
+    & .k-u-fig__name { position: absolute; top: -10px; left: 8px; padding: 0 4px; background: var(--xp-tab-page); color: var(--xp-legend) !important; line-height: 18px; }
+    & > .k-u-fig__value {
+      grid-area: 1 / 1 / 2 / -1; margin: 0; padding: 5px 8px 3px; background: #000000;
+      box-shadow: inset 1px 1px 0 var(--xp-tm-dim), inset -1px 0 0 var(--xp-tm-lit);
+      color: #39ff39 !important; -webkit-text-fill-color: #39ff39;
+      font: 400 calc(20px * var(--ui-scale, 1)) / 1.2 "Lucida Console", Monaco, Menlo, monospace !important; letter-spacing: 0;
+    }
+    & > .k-u-fig__chart { grid-area: 2 / 1 / 3 / -1; height: 48px; margin: 0; & > .k-u-spark { width: 100%; height: 100%; box-shadow: inset 1px 0 0 var(--xp-tm-dim), inset -1px -1px 0 var(--xp-tm-lit); } }
+    & > .k-u-fig__line { grid-area: 3 / 1; margin-top: 6px; }
+    & .k-u-fig__cap { grid-area: 3 / 2; margin: 6px 0 0 auto; font-size: var(--text-small); color: var(--text-secondary); }
+  }
+}
+html[data-theme='dark'] .k-u:has(.k-u-tile--quota) { --xp-tm-lit: #4b587a; --xp-tm-dim: #05070c; --xp-tab-line: #56648a; --xp-tab-page: var(--bg-surface); --xp-legend: #a9c6ff; }
+/* Narrow: tabs keep their row with small screens; under 860px they are two plain boxes. */
+@container k-usage (width < 966px) {
+  html[data-theme] .k-u:has(.k-u-tile--quota) .k-u-tile .k-u-spark { width: 136px; }
+  html[data-theme] .k-u:has(.k-u-tile--quota) .k-u-tile--quota { --ring-slot: 41px !important; }
+}
+@container k-usage (width < 860px) {
+  html[data-theme] .k-u:has(.k-u-tile--quota) .k-u-tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 10px; }
+  html[data-theme] .k-u:has(.k-u-tile--quota) .k-u-tiles > .k-u-tile:is([aria-selected]) { height: calc(110px * var(--ui-scale, 1)) !important; margin: 0; border-radius: 4px !important; border-bottom-color: var(--xp-tab-line) !important; }
+}
+
 /* --- Colour schemes: the values Windows XP used for its own three. --- */
 @container style(--primary-from: #0055e5) {
   html[data-theme='light'] body {
@@ -9637,6 +9817,7 @@ html[data-theme] :is(
     --xp-start-foot: linear-gradient(180deg, #4282d6 0, #0b57c4 12%, #0e60cb 100%);
     --xp-start-side: #d3e5fa;
     --xp-start-line: #95bdee;
+    --xp-start-hot: #2f71cd;
   }
 }
 @container style(--primary-from: #5d7536) {
