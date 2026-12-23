@@ -7997,31 +7997,259 @@ html[data-theme] .k-u .k-u-tod__bar > i {
   border-radius: 0 !important;
 }
 
+/* --- Scheduled tasks page: a tab control over a tab page, with a status bar. --- */
+html[data-theme] .k-rpage {
+  --xp-sheet: #fbfaf6;
+  --xp-sheet-line: #919b9c;
+  --xp-etch: #ffffff;
+}
+html[data-theme='dark'] .k-rpage {
+  --xp-sheet: var(--bg-surface);
+  --xp-sheet-line: #56617f;
+  --xp-etch: rgb(255 255 255 / 8%);
+}
+html[data-theme] .k-rpage .k-rpage__head {
+  align-items: center;
+}
+html[data-theme] .k-rpage .k-rpage__head > span:first-child {
+  min-height: 32px;
+  padding-left: 42px;
+  background: url("assets/icons/ui-schedule.svg") left center / 32px 32px no-repeat;
+  align-content: center;
+}
+html[data-theme] .k-rpage .k-rpage__head .ui-as-page-sub {
+  margin: 0;
+}
+/* Tabs. The selected one is taller and opens into the page below. */
+html[data-theme] .k-rpage .k-rpage__filter {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  padding-left: 3px;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__scroller {
+  padding: 0;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__track {
+  align-items: flex-end;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__pill {
+  display: none !important;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__opt {
+  height: calc(25px * var(--ui-scale, 1));
+  margin: 0 0 0 -1px;
+  padding: 0 12px;
+  border: 1px solid var(--xp-sheet-line);
+  border-radius: 3px 3px 0 0 !important;
+  background: var(--xp-btn-face);
+  color: var(--text-primary);
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__opt:hover:not([data-active]) {
+  box-shadow: inset 0 2px 0 #f8b330;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__opt[data-active] {
+  z-index: 2;
+  height: calc(28px * var(--ui-scale, 1));
+  border-bottom-color: var(--xp-sheet);
+  background: var(--xp-sheet);
+  box-shadow: inset 0 3px 0 #f59b23;
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__count {
+  display: inline-flex;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-secondary);
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__count::before {
+  content: "(";
+}
+html[data-theme] .k-rpage .k-rpage__filter .ui-segc__count::after {
+  content: ")";
+}
+html[data-theme] .k-rpage .k-rpage__filter + div:not(._._) {
+  min-height: 220px;
+  margin: 0;
+  padding: 14px 14px 2px;
+  border: 1px solid var(--xp-sheet-line) !important;
+  border-radius: 0 !important;
+  background: var(--xp-sheet) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .k-rpage .k-rpage__filter + .k-rpage__filter-empty:not(._._) {
+  justify-content: center;
+}
+/* Status bar under the page. */
+html[data-theme] .k-rpage .k-rpage__filter ~ .k-rpage__foot {
+  max-width: none;
+  margin: 0;
+  padding: 4px 8px 4px 28px;
+  border: 1px solid var(--xp-sheet-line);
+  border-top: 0;
+  background: url("assets/icons/ui-info.svg") 7px 5px / 16px 16px no-repeat var(--bg-app);
+  box-shadow: inset 0 1px 0 var(--xp-etch);
+  color: var(--text-secondary);
+}
+/* Explorer "Show in Groups" headings. */
+html[data-theme] .k-rpage .k-rk-group > .ui-as-section-head {
+  display: block;
+  margin: 0 0 10px;
+}
+html[data-theme] .k-rpage .k-rk-group + .k-rk-group > .ui-as-section-head {
+  margin-top: 8px;
+}
+html[data-theme] .k-rpage .k-rk-group .ui-as-section-head__title {
+  padding-bottom: 4px;
+  background: linear-gradient(90deg, var(--xp-task-line), transparent 75%) left bottom / 100% 1px no-repeat;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+html[data-theme] .k-rpage .k-rk-group .ui-as-section-head__count {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
 /* --- Scheduled tasks: each card is a small XP window; nothing is hidden. --- */
 html[data-theme] .k-rk-grid > .k-rk-group .k-rk.ui-sg-card,
 html[data-theme] .k-rk-grid .k-rk.ui-sg-card {
-  border: 1px solid var(--xp-task-line) !important;
-  border-radius: 5px 5px 0 0 !important;
-  background: var(--xp-well) !important;
-  box-shadow: 2px 2px 0 rgb(0 0 0 / 10%) !important;
+  border: 1px solid var(--xp-cap-ring) !important;
+  border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0 !important;
+  background: var(--bg-app) !important;
+  box-shadow: inset 0 0 0 2px var(--xp-cap-from), 2px 2px 3px rgb(0 0 0 / 22%) !important;
 }
 html[data-theme] .k-rk .k-rk__top {
   box-sizing: border-box;
   height: 30px;
   margin: -13px -14px 0;
-  padding: 0 10px 0 12px;
-  border-radius: 4px 4px 0 0;
-  background: var(--xp-task-head);
+  padding: 0 7px 0 8px;
+  border-radius: calc(var(--radius) * 1.67) calc(var(--radius) * 1.67) 0 0;
+  background: var(--xp-bar);
 }
-html[data-theme] .k-rk .k-rk__who {
-  color: var(--xp-task-ink) !important;
+/* A task that is off is an inactive window. */
+html[data-theme] .k-rk-grid .k-rk.ui-sg-card[data-off] {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--xp-cap-from) 45%, #7a8296), 2px 2px 3px rgb(0 0 0 / 14%) !important;
+}
+html[data-theme] .k-rk[data-off] .k-rk__top {
+  background: linear-gradient(rgb(122 130 150 / 55%), rgb(122 130 150 / 55%)), var(--xp-bar);
+}
+html[data-theme] .k-rk[data-off] .k-rk__who {
+  opacity: 1;
+}
+html[data-theme] .k-rk .k-rk__who, html[data-theme] .k-rk .k-rk__who > b,
+html[data-theme] .k-rk .k-rk__where, html[data-theme] .k-rk .k-rk__sep {
+  color: var(--xp-cap-ink) !important;
+  text-shadow: 1px 1px 1px var(--xp-cap-shade);
+}
+html[data-theme] .k-rk .k-rk__who > b {
+  font-weight: 700;
 }
 html[data-theme] .k-rk .k-rk__mark {
   border-radius: 0 !important;
   background: transparent !important;
 }
+html[data-theme] .k-rk .k-rk__more .ui-as-icon-btn {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--xp-cap-edge) !important;
+  border-radius: var(--radius) !important;
+  background: linear-gradient(rgb(255 255 255 / 42%), rgb(255 255 255 / 8%)) !important;
+  color: var(--xp-cap-ink) !important;
+}
+html[data-theme] .k-rk .k-rk__more .ui-as-icon-btn:hover {
+  filter: brightness(1.15);
+}
+html[data-theme] .k-rk .k-rk__more .ui-as-icon-btn:is(:active, [aria-expanded='true']) {
+  filter: brightness(0.85);
+}
+html[data-theme] .k-rk .k-rk__name {
+  font-weight: 700;
+}
+/* The next time sits in a sunken field, as in Date and Time Properties. */
+html[data-theme] .k-rk .k-rk__when {
+  align-items: center;
+}
+html[data-theme] .k-rk .k-rk__when > b {
+  padding: 0 7px;
+  border: 1px solid var(--xp-field-line);
+  background: var(--xp-well);
+  letter-spacing: 0;
+}
+/* An etched line, dark over light. */
 html[data-theme] .k-rk .k-rk__last {
-  box-shadow: inset 0 1px 0 var(--xp-box-line);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--xp-box-line) 80%, #000000), inset 0 2px 0 var(--xp-etch);
+}
+html[data-theme] .k-rk .k-rk__pill {
+  padding: 0;
+  background: transparent !important;
+  color: var(--link);
+  font-weight: 700;
+}
+html[data-theme] .k-rk .k-rk__pill[data-tone='bad'] {
+  color: var(--danger);
+}
+/* Run history: Task Manager's black graph, then a green block progress bar to the next run. */
+html[data-theme] .k-rk .k-rstrip__bars {
+  --xp-slot: 46px;
+  gap: 2px;
+  padding: 4px 0 6px 5px;
+  background:
+    linear-gradient(#686868, #686868) left top / calc(100% - var(--xp-slot) - 6px) 1px no-repeat,
+    linear-gradient(#686868, #686868) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 7px, #00572b 7px 8px) left top / calc(100% - var(--xp-slot) - 6px) 100% no-repeat,
+    linear-gradient(#000000, #000000) left top / calc(100% - var(--xp-slot) - 6px) 100% no-repeat;
+}
+html[data-theme] .k-rk .k-rstrip__bars:not(:has(> .k-rstrip__slot)) {
+  --xp-slot: -6px;
+  padding-right: 5px;
+}
+html[data-theme] .k-rk .k-rstrip__bars > i { --k-rstrip-c: #22d822; }
+html[data-theme] .k-rk .k-rstrip__bars > i[data-k='bad'] { --k-rstrip-c: #ff4a3a; }
+html[data-theme] .k-rk .k-rstrip__bars > i[data-k='wait'] { --k-rstrip-c: #ffb020; }
+html[data-theme] .k-rk .k-rstrip__bars > i[data-k='run'] { --k-rstrip-c: #4fb4ff; }
+html[data-theme] .k-rk .k-rstrip__bars > i:is([data-k='skip'], [data-k='quiet']) { --k-rstrip-c: #a8a8a8; }
+html[data-theme] .k-rk .k-rstrip__bars > i[data-k='none'] { --k-rstrip-c: #00823f; }
+html[data-theme] .k-rk .k-rstrip__bars > i[data-new]::after {
+  bottom: -5px;
+  border-radius: 0;
+  background: #ffff66;
+}
+html[data-theme] .k-rk .k-rstrip__bars > i.k-rstrip__slot {
+  box-sizing: border-box;
+  flex: 0 0 var(--xp-slot);
+  align-self: center;
+  height: 16px;
+  margin: 0 0 -2px 9px;
+}
+html[data-theme] .k-rk .k-rstrip__bars > i.k-rstrip__slot::before {
+  border: 1px solid #686868;
+  background: var(--xp-well);
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 25%);
+}
+html[data-theme] .k-rk .k-rstrip__bars > i.k-rstrip__slot[data-slot='next']::after {
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: max(5px, round(down, calc(var(--k-rstrip-p, 0) * (100% - 6px)), 7px));
+  max-width: calc(100% - 6px);
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, var(--xp-well) 5px 7px),
+    linear-gradient(180deg, #b5f0b5, #2fc52f 45%, #2fc52f 65%, #8fe58f);
+}
+html[data-theme] .k-rk .k-rstrip__bars > i.k-rstrip__slot[data-slot='paused']::before {
+  background: repeating-linear-gradient(90deg, #f0b429 0 5px, transparent 5px 7px) 2px center / calc(100% - 4px) 8px no-repeat var(--xp-well);
+}
+html[data-theme] .k-rk .k-rstrip__bars > i.k-rstrip__slot[data-slot='queued']::before {
+  background: repeating-linear-gradient(90deg, #9fb8e8 0 5px, transparent 5px 7px) 2px center / calc(100% - 4px) 8px no-repeat var(--xp-well);
 }
 html[data-theme] .k-rk .k-rstrip__bars :where(i):not(._), html[data-theme] .k-rk .k-rstrip__bars .k-rstrip__slot,
 html[data-theme] .k-rk .k-rstrip__bars > i::before {
@@ -8036,10 +8264,6 @@ html[data-theme] .k-rk .k-rk__more {
   visibility: visible !important;
   opacity: 1 !important;
 }
-/* The project or Bot name is not clickable, so it must not look like a link. */
-html[data-theme] .k-rk .k-rk__where, html[data-theme] .k-rk .k-rk__sep {
-  color: var(--text-secondary) !important;
-}
 html[data-theme] .k-rk .k-rk__end {
   display: contents !important;
 }
@@ -8051,7 +8275,9 @@ html[data-theme] .k-rk .k-rk__when {
 html[data-theme] .k-rk .k-rk__end > .k-rk__go, html[data-theme] .k-rk .k-rk__end > .k-rk__keep {
   grid-column: 2;
   grid-row: 1;
+  align-self: start;
   justify-self: end;
+  margin-top: 2px;
   opacity: 1 !important;
   pointer-events: auto !important;
 }
@@ -8097,7 +8323,7 @@ html[data-theme] .k-rk .k-rstrip__bars[data-active] > i::before {
   transform: none !important;
 }
 html[data-theme] .k-rk .k-rstrip__bars[data-active] > i[data-hover]::before {
-  box-shadow: 0 0 0 1px var(--text-primary) !important;
+  box-shadow: 0 0 0 1px #ffffff !important;
   opacity: 1;
 }
 html[data-theme] .k-rk .k-rstrip__bars[data-active] > i.k-rstrip__slot {
