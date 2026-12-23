@@ -33,9 +33,9 @@ A classic **Windows XP SP2** theme for **Kettu**, featuring **Luna Blue (Light)*
 Search for **`Windows XP Retro`** (`@junyi/windows-xp-retro`) in the Kettu Marketplace and click install.
 
 ### 2. GitHub Releases
-从本仓库 [Releases](../../releases) 页面下载 `windows-xp-retro-v1.8.5.zip`，在 Kettu 主题设置中导入该压缩包。
+从本仓库 [Releases](../../releases) 页面下载 `windows-xp-retro-v1.8.6.zip`，在 Kettu 主题设置中导入该压缩包。
 
-Download `windows-xp-retro-v1.8.5.zip` from [Releases](../../releases) and import it in Kettu theme settings.
+Download `windows-xp-retro-v1.8.6.zip` from [Releases](../../releases) and import it in Kettu theme settings.
 
 ### 3. 手动安装（macOS）/ Manual Install (macOS)
 将本仓库中的 `windows-xp-retro/` 目录复制到 Kettu 主题目录：

@@ -2501,16 +2501,16 @@ html[data-theme='dark'] .kettu-tray-quota__bar {
   box-shadow: inset 1px 1px 1px rgb(0 0 0 / 45%) !important;
 }
 
-html[data-theme] .kettu-tray-quota__fill {
+html[data-theme] .kettu-tray-quota__bar > i {
   border-radius: 0 !important;
   background: linear-gradient(180deg, #a9f7a3 0%, #4ee04b 35%, #2ec82e 65%, #21a621 100%) !important;
 }
 
-html[data-theme] .kettu-tray-quota[data-level='high'] .kettu-tray-quota__fill {
+html[data-theme] .kettu-tray-quota[data-level='high'] .kettu-tray-quota__bar > i {
   background: linear-gradient(180deg, #ffe29e 0%, #f5b133 40%, #d98200 100%) !important;
 }
 
-html[data-theme] .kettu-tray-quota[data-level='full'] .kettu-tray-quota__fill {
+html[data-theme] .kettu-tray-quota[data-level='full'] .kettu-tray-quota__bar > i {
   background: linear-gradient(180deg, #ffaba3 0%, #eb4d3d 40%, #c42b1c 100%) !important;
 }
 
@@ -2913,7 +2913,7 @@ html[data-theme='dark'] .k-host-menu {
 /* Chunky 13px Sunken XP SP2 Progress Bars with Glossy Segmented Blocks */
 :is(.kettu-settings, .kettu-sd) .k-meter__bar,
 .k-meter__bar,
-[data-slot='progress-track'],
+.kmp-bridge--progress > [data-slot='bar'],
 .k-u-import__bar {
   box-sizing: border-box !important;
   height: 13px !important;
@@ -2935,21 +2935,21 @@ html[data-theme='dark'] .k-host-menu {
   width: 48px !important;
 }
 
-html[data-theme='light'] [data-slot='progress-track'], html[data-theme='light'] .k-meter__bar, html[data-theme='light'] .k-u-import__bar {
+html[data-theme='light'] .kmp-bridge--progress > [data-slot='bar'], html[data-theme='light'] .k-meter__bar, html[data-theme='light'] .k-u-import__bar {
   border: 1px solid #686868 !important;
   background: linear-gradient(180deg, #dedede 0%, #ffffff 36%, #ffffff 100%) !important;
   box-shadow: inset 1px 1px 2px rgb(0 0 0 / 18%) !important;
 }
 
-html[data-theme='dark'] [data-slot='progress-track'], html[data-theme='dark'] .k-meter__bar, html[data-theme='dark'] .k-u-import__bar {
+html[data-theme='dark'] .kmp-bridge--progress > [data-slot='bar'], html[data-theme='dark'] .k-meter__bar, html[data-theme='dark'] .k-u-import__bar {
   border: 1px solid #4d6085 !important;
   background: linear-gradient(180deg, #0e121b 0%, #161c29 40%, #1a2130 100%) !important;
   box-shadow: inset 1px 1px 2px rgb(0 0 0 / 48%) !important;
 }
 
-:is(.kettu-settings, .kettu-sd) .k-meter__bar > span,
-.k-meter__bar > span,
-[data-slot='progress-indicator'],
+:is(.kettu-settings, .kettu-sd) .k-meter__bar > i,
+.k-meter__bar > i,
+.kmp-bridge--progress > [data-slot='bar'] > i,
 .k-u-import__bar > i {
   display: block !important;
   height: 100% !important;
@@ -2957,39 +2957,39 @@ html[data-theme='dark'] [data-slot='progress-track'], html[data-theme='dark'] .k
   border-radius: 0 !important;
 }
 
-html[data-theme='light'] [data-slot='progress-indicator']:not(_), html[data-theme='light'] .k-meter__bar > span,
+html[data-theme='light'] .kmp-bridge--progress > [data-slot='bar'] > i, html[data-theme='light'] .k-meter__bar > i,
 html[data-theme='light'] .k-u-import__bar > i {
   background:
     repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
     linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%) !important;
 }
 
-html[data-theme='light'] .k-meter__bar > .bg-limit-warn {
+html[data-theme='light'] .k-meter__bar[style*='--limit-warn'] > i {
   background:
     repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
     linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%) !important;
 }
 
-html[data-theme='light'] .k-meter__bar > .bg-limit-bad {
+html[data-theme='light'] .k-meter__bar[style*='--limit-bad'] > i {
   background:
     repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #ffffff 7px, #ffffff 9px),
     linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%) !important;
 }
 
-html[data-theme='dark'] [data-slot='progress-indicator']:not(_), html[data-theme='dark'] .k-meter__bar > span,
+html[data-theme='dark'] .kmp-bridge--progress > [data-slot='bar'] > i, html[data-theme='dark'] .k-meter__bar > i,
 html[data-theme='dark'] .k-u-import__bar > i {
   background:
     repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
     linear-gradient(180deg, #a9f7a3 0%, #4ee04b 30%, #2ec82e 55%, #21a621 82%, #6be668 100%) !important;
 }
 
-html[data-theme='dark'] .k-meter__bar > .bg-limit-warn {
+html[data-theme='dark'] .k-meter__bar[style*='--limit-warn'] > i {
   background:
     repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
     linear-gradient(180deg, #ffe29e 0%, #f5b133 35%, #d98200 72%, #f0a830 100%) !important;
 }
 
-html[data-theme='dark'] .k-meter__bar > .bg-limit-bad {
+html[data-theme='dark'] .k-meter__bar[style*='--limit-bad'] > i {
   background:
     repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #161c29 7px, #161c29 9px),
     linear-gradient(180deg, #ffaba3 0%, #eb4d3d 35%, #c42b1c 72%, #e6594c 100%) !important;
@@ -5007,9 +5007,10 @@ html[data-theme] button.avs-mode {
   height: 13px;
   padding: 1px;
   border: 1px solid var(--xp-select-edge);
+  border-radius: 2px;
   background: var(--xp-select-paper);
   box-shadow: inset 1px 1px 1px rgb(0 0 0 / 22%);
-  & > .k-ov-mini-bar__fill {
+  & > i {
     border-radius: 0;
     background: repeating-linear-gradient(90deg, transparent 0 6px, var(--xp-select-paper) 6px 8px),
                 linear-gradient(#a1e780, #299f19 65%, #69c94b);
@@ -6214,7 +6215,7 @@ html[data-theme] .kettu-speed__swatch {
 }
 
 /* Status bar with two sunken panes. */
-html[data-theme] .kettu-speed__foot {
+html[data-theme] .kettu-speed__rows[data-foot] {
   gap: 2px !important;
   margin: 12px -16px -12px !important;
   padding: 2px !important;
@@ -6222,14 +6223,14 @@ html[data-theme] .kettu-speed__foot {
   background: var(--xp-speed-bar-bg);
 }
 
-html[data-theme] .kettu-speed__foot > dt, html[data-theme] .kettu-speed__foot > dd {
+html[data-theme] .kettu-speed__rows[data-foot] > dt, html[data-theme] .kettu-speed__rows[data-foot] > dd {
   padding: 1px 8px;
   border: 1px solid;
   border-color: var(--xp-speed-shade) var(--xp-speed-light) var(--xp-speed-light) var(--xp-speed-shade);
   color: var(--xp-speed-bar-ink) !important;
 }
 
-html[data-theme] .kettu-speed__foot > dt {
+html[data-theme] .kettu-speed__rows[data-foot] > dt {
   flex: 1;
 }
 
@@ -6310,7 +6311,8 @@ html[data-theme] .kettu-cache > b::before {
   background: url("assets/icons/ui-timer.svg") center / contain no-repeat;
 }
 
-/* The ring's two paths are redrawn as straight strokes; pathLength keeps the remaining-time share. */
+/* The ring's circles are redrawn as a straight bar: a circle this large is flat over the 82 units
+   the app dashes (half of 2 * pi * 26), and scaleX stretches those over the bar's 820 units. */
 html[data-theme] .kettu-cache__arc {
   order: -1;
   flex: none;
@@ -6325,17 +6327,17 @@ html[data-theme] .kettu-cache__arc {
   background: var(--xp-cache-gap);
 }
 
-html[data-theme] .kettu-cache__arc > path {
-  d: path("M -444 18 H 508");
-  stroke-width: 36px !important;
+html[data-theme] .kettu-cache__arc > circle {
+  cx: 0;
+  cy: 0;
+  r: 4000px;
+  transform: translate(-381.5px, 4015.5px) scale(10.04, 1) rotate(-90deg);
+  stroke: transparent !important;
+  stroke-width: 44px !important;
   stroke-linecap: butt !important;
 }
 
-html[data-theme] .kettu-cache__arc > .kettu-cache__track {
-  stroke: transparent !important;
-}
-
-html[data-theme] .kettu-cache__arc > .kettu-cache__fill {
+html[data-theme] .kettu-cache__arc > circle + circle {
   stroke: #2ec82e !important;
 }
 
@@ -6412,7 +6414,7 @@ html[data-theme] .kettu-cache__foot > span:first-child {
 }
 
 @media (forced-colors: active) {
-  html[data-theme] .kettu-cache__arc > .kettu-cache__fill { stroke: Highlight !important; }
+  html[data-theme] .kettu-cache__arc > circle + circle { stroke: Highlight !important; }
   html[data-theme] .kettu-cache::after { display: none; }
 }
 
@@ -6948,8 +6950,121 @@ html[data-theme] .ui-apc .ui-apc__card .ui-apc__box input {
   border-radius: 0 !important;
 }
 
+/* --- Approvals (Kettu 0.1.98 lets themes draw them): the same "Security Alert" window. --- */
+html[data-theme] .ui-prc .ui-prc__card.ui-prc__card {
+  overflow: clip !important;
+  border: 3px solid var(--xp-cap-from) !important;
+  border-top: 0 !important;
+  border-radius: calc(var(--radius) * 2.67) calc(var(--radius) * 2.67) 0 0 !important;
+  background: var(--bg-app) !important;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 22%) !important;
+}
+html[data-theme] .ui-prc .ui-prc__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+html[data-theme] .ui-prc .ui-prc__heading {
+  display: contents;
+}
+html[data-theme] .ui-prc .ui-prc__avatar.ui-prc__avatar, html[data-theme] .ui-prc .ui-prc__title, html[data-theme] .ui-prc .ui-prc__risk.ui-prc__risk {
+  grid-row: 1;
+  align-self: stretch;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 30px;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: var(--xp-bar) !important;
+  box-shadow: none !important;
+  color: var(--xp-cap-ink) !important;
+  text-shadow: 1px 1px 1px var(--xp-cap-shade);
+}
+html[data-theme] .ui-prc .ui-prc__avatar.ui-prc__avatar {
+  grid-column: 1;
+  width: 31px !important;
+  margin-right: -1px !important; /* The pieces of the caption overlap, or a seam shows between them. */
+  background:
+    url("assets/icons/xp-shield-warning.svg") 12px center / 18px 18px no-repeat,
+    var(--xp-bar) !important;
+  font-size: 0 !important;
+}
+html[data-theme] .ui-prc .ui-prc__avatar > * {
+  display: none !important;
+}
+html[data-theme] .ui-prc .ui-prc__title {
+  grid-column: 2;
+  padding: 6px 8px !important;
+  font-size: calc(13px * var(--ui-scale)) !important;
+  font-weight: 700 !important;
+  line-height: calc(18px * var(--ui-scale)) !important;
+}
+html[data-theme] .ui-prc .ui-prc__heading:last-child > .ui-prc__title {
+  grid-column: 2 / -1;
+}
+html[data-theme] .ui-prc .ui-prc__title b {
+  color: inherit !important;
+  font-weight: inherit !important;
+}
+html[data-theme] .ui-prc .ui-prc__risk.ui-prc__risk {
+  grid-column: 3;
+  margin-left: -1px !important;
+  padding: 0 9px !important;
+}
+html[data-theme] .ui-prc .ui-prc__sub, html[data-theme] .ui-prc .ui-prc__detail {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  padding: 9px 11px 0 !important;
+}
+html[data-theme] .ui-prc .ui-prc__detail {
+  padding-top: 2px !important;
+}
+html[data-theme] .ui-prc .ui-prc__why {
+  margin: 8px 11px 0 !important;
+}
+html[data-theme] .ui-prc .ui-prc__more-body {
+  padding: 9px 9px 0 !important;
+}
+html[data-theme] .ui-prc .ui-prc__preview {
+  margin: 9px 9px 0 !important;
+  padding: 7px 9px !important;
+  border: 1px solid var(--border-default) !important;
+  background: var(--bg-surface) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%);
+}
+html[data-theme] .ui-prc .ui-prc__preview * {
+  border-radius: 0 !important;
+}
+html[data-theme] .ui-prc .ks-permission__command {
+  border: 1px solid var(--xp-field-line);
+  border-radius: 0 !important;
+  background: var(--xp-well) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 12%) !important;
+}
+html[data-theme] .ui-prc .ui-prc__answer {
+  padding: 10px 9px 9px !important;
+  border: 0 !important;
+}
+html[data-theme] .ui-prc .ui-prc__kbd.ui-prc__kbd {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+/* Overview puts a frame of its own around the card. */
+html[data-theme] .k-ov-card-host .ui-prc {
+  border: 0;
+  background: transparent;
+}
+/* An answered one is a record, not a window: a plain group box. */
+html[data-theme] .ui-prc .ui-prc__card.ui-prc__card:has(> .ui-prc__result) {
+  border: 1px solid var(--xp-box-line) !important;
+  border-radius: 3px !important;
+  background: var(--xp-well) !important;
+  box-shadow: none !important;
+}
+
 /* XP push buttons for the permission and question cards. */
-html[data-theme] .ui-apc .ui-apc__btn:not(._), html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary,
+html[data-theme] .ui-apc .ui-apc__btn:not(._), html[data-theme] .ui-prc .ui-prc__btn:not(._._._), html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary,
 html[data-theme] .ui-xcc.ks-question .ui-xcc__action {
   box-sizing: border-box;
   min-width: 76px;
@@ -6966,28 +7081,32 @@ html[data-theme] .ui-xcc.ks-question .ui-xcc__action {
   text-align: center;
   opacity: 1;
 }
-html[data-theme] .ui-apc .ui-apc__btn:not(._):not(:disabled):hover, html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary:not(:disabled):hover,
+html[data-theme] .ui-apc .ui-apc__btn:not(._):not(:disabled):hover, html[data-theme] .ui-prc .ui-prc__btn:not(._._._):not(:disabled):hover, html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary:not(:disabled):hover,
 html[data-theme] .ui-xcc.ks-question .ui-xcc__action:not(:disabled):hover {
   box-shadow: inset 0 0 0 2px #f5a623 !important;
 }
 /* The default button carries the blue inner ring. */
-html[data-theme] .ui-apc.ui-apc .ui-apc__btn--primary:not(:hover), html[data-theme] .ui-xcc.ks-question .ui-xcc__action:not(:hover) {
+html[data-theme] .ui-apc.ui-apc .ui-apc__btn--primary:not(:hover), html[data-theme] .ui-prc .ui-prc__btn--primary:not(._._._):not(:hover), html[data-theme] .ui-xcc.ks-question .ui-xcc__action:not(:hover) {
   box-shadow: inset 0 0 0 2px #8fb0e8 !important;
 }
-html[data-theme] .ui-apc .ui-apc__btn:not(._):not(:disabled):active, html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary:not(:disabled):active,
+html[data-theme] .ui-apc .ui-apc__btn:not(._):not(:disabled):active, html[data-theme] .ui-prc .ui-prc__btn:not(._._._):not(:disabled):active, html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary:not(:disabled):active,
 html[data-theme] .ui-xcc.ks-question .ui-xcc__action:not(:disabled):active,
 html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):not(:disabled)[data-pressed] {
   background: var(--xp-btn-down) !important;
   box-shadow: inset 1px 1px 2px rgb(0 0 0 / 30%) !important;
 }
-html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):focus-visible {
+html[data-theme] :is(.ui-apc .ui-apc__btn, .ui-prc .ui-prc__btn, .ui-xcc.ks-question .ui-xcc__secondary, .ui-xcc.ks-question .ui-xcc__action):focus-visible {
   outline: 1px dotted var(--text-primary) !important;
   outline-offset: -4px;
 }
-html[data-theme] .ui-apc .ui-apc__btn:not(._):disabled, html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary:disabled,
+html[data-theme] .ui-apc .ui-apc__btn:not(._):disabled, html[data-theme] .ui-prc .ui-prc__btn:not(._._._):disabled, html[data-theme] .ui-xcc.ks-question .ui-xcc__secondary:disabled,
 html[data-theme] .ui-xcc.ks-question .ui-xcc__action:disabled {
   color: var(--text-disabled) !important;
   cursor: default;
+}
+
+html[data-theme] .ui-prc[data-risk='destructive'] .ui-prc__btn--primary:not(._._._._):not(:disabled) {
+  color: var(--danger) !important;
 }
 
 /* --- Questions: an XP wizard page with radio buttons and a gray button row. --- */
@@ -7113,6 +7232,11 @@ html[data-theme] .ui-xcc.ks-question .ui-xcc__kbd {
 }
 
 @media (forced-colors: active) {
+  html[data-theme] .ui-prc .ui-prc__head > :not(._._._), html[data-theme] .ui-prc .ui-prc__heading > :not(._._._) {
+    background: Canvas !important;
+    color: CanvasText !important;
+    text-shadow: none;
+  }
   html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top, html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__icon,
   html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__title,
   html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) .ui-apc__risk, html[data-theme] .ui-xcc.ks-question > .ui-xcc__card > .ui-xcc__head {
@@ -7317,7 +7441,10 @@ html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions :
   -webkit-text-fill-color: currentColor;
 }
 /* Original / translation: one segmented control. The chosen half is the white one. */
-html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions [data-thought-toggle] {
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions [data-slot='segmented-thumb'] {
+  display: none !important;
+}
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions [data-slot='toggle-group'] {
   gap: 0 !important;
   padding: 0 !important;
   overflow: hidden;
@@ -7326,15 +7453,15 @@ html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions [
   background: rgb(0 20 80 / 22%) !important;
   box-shadow: none !important;
 }
-html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-thought-view] {
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-slot='toggle-group-item'] {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
 }
-html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-thought-view][aria-pressed='false']:hover {
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-slot='toggle-group-item'][aria-pressed='false']:hover {
   background: rgb(255 255 255 / 20%) !important;
 }
-html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-thought-view][aria-pressed='true'] {
+html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions button[data-slot='toggle-group-item'][aria-pressed='true'] {
   background: linear-gradient(180deg, #ffffff, #ece9d8) !important;
   color: #0a246a !important;
   -webkit-text-fill-color: #0a246a;
@@ -7342,8 +7469,7 @@ html[data-theme] .ks-thread .ui-tcc[data-open] > .ui-tcc__top .ui-tcc__actions b
   text-shadow: none !important;
 }
 
-/* --- Answered questions and forms: a quiet XP group box.
-   Permission cards render in the app's protected layer, which themes cannot reach. --- */
+/* --- Answered questions and forms: a quiet XP group box. --- */
 html[data-theme] .ks-answered {
   border: 1px solid #d0d0bf !important;
   border-radius: 4px !important;
@@ -8085,20 +8211,23 @@ html[data-theme] .kettu-imp-dialog .kettu-imp__chip[aria-pressed='true'] {
 }
 
 /* --- Migration wizard: XP progress bar and group boxes. --- */
-html[data-theme] .k-mig-wizard .k-mig-progress-track {
+html[data-theme] .k-mig-wizard .k-mig-progress {
   box-sizing: border-box;
   height: 15px !important;
   padding: 1px;
   border: 1px solid #686868 !important;
   border-radius: 3px !important;
-  background: #ffffff !important;
+  background: var(--xp-well) !important;
 }
-html[data-theme] .k-mig-wizard .k-mig-progress-fill {
+html[data-theme] .k-mig-wizard .k-mig-progress > i {
   height: 11px !important;
   border-radius: 0 !important;
   background:
-    repeating-linear-gradient(90deg, transparent 0 8px, #ffffff 8px 10px),
+    repeating-linear-gradient(90deg, transparent 0 8px, var(--xp-well) 8px 10px),
     linear-gradient(180deg, #b6f0b6, #35d335 40%, #1fbb22 70%, #8be38c) !important;
+}
+html[data-theme='dark'] .k-mig-wizard .k-mig-progress {
+  border-color: #4d6085 !important;
 }
 html[data-theme] .k-mig-wizard .k-mig-steps, html[data-theme] .k-mig-wizard .k-mig-wizard__card {
   border: 1px solid var(--xp-box-line) !important;
@@ -8153,8 +8282,7 @@ html[data-theme] .kbw-chat {
   border-radius: 3px !important;
 }
 
-/* The approval dialog now shows on workflow cards (permission cards sit in the app's
-   protected layer): keep the key hints readable, and ask suggestions as a question. */
+/* The approval dialog also shows on workflow cards: keep the key hints readable, and ask suggestions as a question. */
 html[data-theme] .ui-apc .ui-apc__card:not(.ui-apc__resolved) button kbd {
   background: transparent !important;
   color: var(--text-secondary) !important;
@@ -8316,14 +8444,7 @@ html[data-theme] .ui-mac__tip, html[data-theme] .ui-cmc__tip, html[data-theme] .
   text-shadow: none !important;
 }
 
-/* The app gives the bar under a user message a fixed width; the XP grip must not wrap a button. */
-/* Grip 9px plus 28px per button; the component cannot size itself. */
-html[data-theme] .ks-user__meta .ui-mac {
-  width: 37px;
-}
-html[data-theme] .ks-user__meta .ui-mac.ks-user__actions--edit {
-  width: 65px;
-}
+/* The XP grip must not wrap a button. */
 html[data-theme] .ui-mac__bar {
   flex-wrap: nowrap !important;
 }
@@ -8483,14 +8604,14 @@ html[data-theme='dark'] .kb-meter {
   border-color: #4d6085 !important;
   background: linear-gradient(180deg, #0e121b 0%, #1a2130 100%) !important;
 }
-html[data-theme] .kb-meter__fill {
+html[data-theme] .kb-meter > i {
   border-radius: 0 !important;
   background: linear-gradient(180deg, #a9f7a3 0%, #4ee04b 35%, #2ec82e 65%, #21a621 100%) !important;
 }
-html[data-theme] .kb-ctx-pill[data-level='warn'] .kb-meter__fill {
+html[data-theme] .kb-ctx-pill[data-level='warn'] .kb-meter > i {
   background: linear-gradient(180deg, #ffe29e 0%, #f5b133 40%, #d98200 100%) !important;
 }
-html[data-theme] .kb-ctx-pill[data-level='full'] .kb-meter__fill {
+html[data-theme] .kb-ctx-pill[data-level='full'] .kb-meter > i {
   background: linear-gradient(180deg, #ffaba3 0%, #eb4d3d 40%, #c42b1c 100%) !important;
 }
 html[data-theme] .kb-meter::after {
@@ -8727,8 +8848,10 @@ html[data-theme] .ks-thread .ks-subagent:not([data-waiting]):not([data-state='fa
 html[data-theme] .ks-thread [data-slot='message-scroller-item'] > [data-slot='collapsible']:has(> * > * > .ks-compaction-words) {
   display: none !important;
 }
-/* The record left by an approval you already answered. */
-html[data-theme] .ks-thread [data-slot='message-scroller-item'] .min-w-0:has(> [data-kettu-protected='inline'][data-protected-surface='permission']):has(+ .ui-tcc) {
+/* The record left by an approval you already answered. The first selector is for "Keep approvals
+   and sign-in in Kettu's look". */
+html[data-theme] .ks-thread [data-slot='message-scroller-item'] .min-w-0:has(> [data-kettu-protected='inline'][data-protected-surface='permission']):has(+ .ui-tcc),
+html[data-theme] .ks-thread [data-slot='message-scroller-item'] .min-w-0:has(> [data-kettu-trust='permission'] > .ks-thread > .ui-prc:not([data-state='pending'])):has(+ .ui-tcc) {
   display: none !important;
 }
 
@@ -8748,7 +8871,8 @@ html[data-theme] .ks-thread [data-slot='message-scroller-item']:is(
   :has(> [data-slot='collapsible']:only-child > * > * > .ks-compaction-words),
   :has(> .ks-subagent:only-child):not(:has(> .ks-subagent:is([data-waiting], [data-state='failed'], [data-state='waiting']))):not(._)
 ),
-html[data-theme] .ks-thread [data-slot='message-scroller-item']:has(> [data-entry-id]:only-child > .min-w-0 > [data-kettu-protected='inline'][data-protected-surface='permission']):has(> [data-entry-id] > .ui-tcc:last-child) {
+html[data-theme] .ks-thread [data-slot='message-scroller-item']:has(> [data-entry-id]:only-child > .min-w-0 > [data-kettu-protected='inline'][data-protected-surface='permission']):has(> [data-entry-id] > .ui-tcc:last-child),
+html[data-theme] .ks-thread [data-slot='message-scroller-item']:has(> [data-entry-id]:only-child > .min-w-0 > [data-kettu-trust='permission'] > .ks-thread > .ui-prc:not([data-state='pending'])):has(> [data-entry-id] > .ui-tcc:last-child) {
   box-sizing: border-box !important;
   height: 1px !important;
   min-height: 0 !important;
@@ -9637,7 +9761,7 @@ html[data-theme] .mk4-updates-empty__ic:not(_), html[data-theme] .mk4-stack__mor
 html[data-theme] .mk4-step__ic:not(_), html[data-theme] .mk4-prof__av:not(_), html[data-theme] .mk4-catalog__ic:not(_),
 html[data-theme] .k-mkt-tile:not(_), html[data-theme] .k-mkt-tile__logo:not(_), html[data-theme] .k-native-tile:not(_),
 html[data-theme] .k-mkt-kettu-tile:not(_), html[data-theme] .k-pub-kettu:not(_), html[data-theme] .k-pub-storage__track:not(_),
-html[data-theme] .k-pub-storage__fill:not(_), html[data-theme] .mx-conn-device__bar:not(_), html[data-theme] .mx-conn-device__fill:not(_),
+html[data-theme] .k-pub-storage__fill:not(_), html[data-theme] .mx-conn-device__bar:not(_), html[data-theme] .mx-conn-device__bar > i,
 html[data-theme] .mx-swatches > i, html[data-theme] .mx-drop-zone:not(_), html[data-theme] .mk5-inuse:not(_), html[data-theme] .mk5-findtheme:not(_),
 html[data-theme] .k-art__blank:not(_), html[data-theme] .k-art__frame-more:not(_), html[data-theme] .k-agf-tabmark:not(_),
 html[data-theme] .k-pchip__writer:not(_), html[data-theme] .k-av-author__you:not(_), html[data-theme] .avs-ctx__chip-writer:not(_),
