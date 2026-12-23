@@ -87,9 +87,9 @@ html[data-theme='dark'] [data-kettu-slot='dialog'] {
 }
 
 [data-kettu-region='topbar'] .ks-title, [data-kettu-region='topbar'] .ks-crumb, [data-kettu-region='topbar'] .ks-chip,
-[data-kettu-region='topbar'] .ks-title-more, [data-kettu-region='topbar'] .kp-tool, [data-kettu-region='topbar'] .ui-as-icon-btn,
-[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost'],
-[data-kettu-region='topbar'] button:not(.ui-segc__opt, .avs-mode, .k-ov-host-btn):not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-variant='default']):not([data-variant='primary']):not([data-kettu-slot='tab']) {
+[data-kettu-region='topbar'] .ks-title-more, [data-kettu-region='topbar'] .kp-tool:not(:where(.ui-as-popover *)), [data-kettu-region='topbar'] .ui-as-icon-btn:not(:where(.ui-as-popover *)),
+[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost']:not(:where(.ui-as-popover *)),
+[data-kettu-region='topbar'] button:not(:where(.ui-as-popover *)):not(.ui-segc__opt, .avs-mode, .k-ov-host-btn):not([data-variant='outline']):not([data-variant='secondary']):not([data-variant='destructive']):not([data-variant='default']):not([data-variant='primary']):not([data-kettu-slot='tab']) {
   color: var(--xp-cap-ink) !important;
 }
 
@@ -106,12 +106,51 @@ html[data-theme='dark'] [data-kettu-slot='dialog'] {
   text-shadow: none !important;
 }
 
-[data-kettu-region='topbar'] .ui-as-icon-btn:hover, [data-kettu-region='topbar'] .kp-tool:hover,
-[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost']:hover {
+[data-kettu-region='topbar'] .ui-as-icon-btn:not(:where(.ui-as-popover *)):hover, [data-kettu-region='topbar'] .kp-tool:not(:where(.ui-as-popover *)):hover,
+[data-kettu-region='topbar'] [data-kettu-slot='button'][data-variant='ghost']:not(:where(.ui-as-popover *)):hover {
   background: var(--xp-cap-hover) !important;
   box-shadow:
     inset 0 0 0 1px var(--xp-cap-edge),
     0 1px 2px rgb(0 0 0 / 24%) !important;
+}
+
+/* Kettu's own menus render inside the bar that opens them, so they inherit its white
+   caption ink. Hand them back the page's colors, saved on the root as --xp-page-*. */
+html[data-theme] {
+  --xp-page-ink: var(--text-primary);
+  --xp-page-text: var(--text-secondary);
+  --xp-page-muted: var(--text-tertiary);
+  --xp-page-icon: var(--icon-default);
+  --xp-page-hover: var(--bg-hover);
+  --xp-page-ghost-fg: var(--button-ghost-fg);
+  --xp-page-ghost-hover: var(--button-ghost-hover-bg);
+  --xp-page-tab-fg: var(--tab-fg);
+  --xp-page-tab-hover-fg: var(--tab-hover-fg);
+}
+html[data-theme] :is([data-kettu-region='topbar'], .ui-as-side__head, .ui-as-corner, .kp-head, .k-u__bar) .ui-as-popover {
+  --text-primary: var(--xp-page-ink);
+  --text-secondary: var(--xp-page-text);
+  --text-tertiary: var(--xp-page-muted);
+  --icon-default: var(--xp-page-icon);
+  --foreground: var(--xp-page-ink);
+  --muted-foreground: var(--xp-page-muted);
+  --ink: var(--xp-page-ink);
+  --text: var(--xp-page-text);
+  --muted: var(--xp-page-muted);
+  --shell-ink: var(--xp-page-ink);
+  --shell-row: var(--xp-page-text);
+  --shell-text: var(--xp-page-text);
+  --shell-muted: var(--xp-page-muted);
+  --bg-hover: var(--xp-page-hover);
+  --hover: var(--xp-page-hover);
+  --shell-hover: var(--xp-page-hover);
+  --accent: var(--shell-accent);
+  --button-ghost-fg: var(--xp-page-ghost-fg);
+  --button-ghost-hover-bg: var(--xp-page-ghost-hover);
+  --tab-fg: var(--xp-page-tab-fg);
+  --tab-hover-fg: var(--xp-page-tab-hover-fg);
+  color: var(--xp-page-ink);
+  text-shadow: none;
 }
 
 /* --- 3. Aligned Top Cap + True XP Explorer Task Pane + Luna Taskbar Footer --- */
@@ -590,8 +629,8 @@ html[data-theme='dark'] [data-kettu-region='sidebar'] > .ui-as-side__foot > .ui-
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 50%) !important;
 }
 
-:is([data-kettu-region='side-panel'], [data-kettu-region='bottom-dock']) .kp-head .ui-as-icon-btn,
-:is([data-kettu-region='side-panel'], [data-kettu-region='bottom-dock']) .kp-head .kp-tool {
+:is([data-kettu-region='side-panel'], [data-kettu-region='bottom-dock']) .kp-head .ui-as-icon-btn:not(:where(.ui-as-popover *)),
+:is([data-kettu-region='side-panel'], [data-kettu-region='bottom-dock']) .kp-head .kp-tool:not(:where(.ui-as-popover *)) {
   color: var(--xp-cap-ink) !important;
 }
 
