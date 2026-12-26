@@ -6027,7 +6027,7 @@ html[data-theme] .ui-pmc__side .ui-pmc__divider + .ui-pmc__heading > * {
 html[data-theme] .ui-pmc__side .ui-pmc__divider + .ui-pmc__heading::after {
   content: "";
   display: block;
-  width: 130px;
+  width: 161px;
   max-width: 100%;
   height: 15px;
   background-color: var(--xp-pane-ink);
@@ -9395,7 +9395,8 @@ html[data-theme] [data-slot='dialog-content'].kettu-sd:is([data-size='confirm'],
   max-width: none !important;
   min-height: 30px;
   margin: -20px -20px 8px -24px !important;
-  padding: 0 40px 0 10px !important;
+  /* The close button is an item of this row, so no room is kept for a floating one. */
+  padding: 0 3px 0 10px !important;
   background: var(--xp-bar);
 }
 html[data-theme] [data-slot='dialog-content']:is([data-size='confirm'], [data-size='form'], [data-size='wide']):not(.kl-dialog) [data-slot='dialog-header']:first-child > [data-slot='dialog-title']:first-child,
@@ -10204,7 +10205,7 @@ html[data-theme] .kettu-account .ui-pmc__card > .ui-pmc__items:has(> .ui-pmc__it
   &:has(> .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item + .ui-pmc__item)::after { display: none; }
   &::after {
     content: "" !important; position: absolute; left: 12px; bottom: 14px; grid-column: auto !important;
-    width: 112px; height: 13px !important; background: #ffffff !important; opacity: .72; pointer-events: none;
+    width: 140px; height: 13px !important; background: #ffffff !important; opacity: .72; pointer-events: none;
     mask: url("assets/icons/theme-version.svg") left center / contain no-repeat;
   }
   &:not(:has(> .ui-pmc__divider + .ui-pmc__item:nth-last-child(1 of .ui-pmc__item), > .ui-pmc__divider ~ .ui-pmc__divider ~ .ui-pmc__item))::before {
@@ -10707,4 +10708,512 @@ html[data-theme] .text-badge.rounded-full[class*='text-(--primary-foreground)'] 
 html[data-theme] [data-slot='button'] .text-key[class*='--primary-foreground'] {
   background: transparent;
   color: inherit;
+}
+
+/* Add agent, Antigravity sign-in and Bot import carry headers of their own: the same title bar. */
+html[data-theme] .kettu-sd .k-agy-head:not(._) {
+  position: relative;
+  padding-top: 42px;
+}
+html[data-theme] .kettu-sd .k-agy-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  background: var(--xp-bar);
+}
+html[data-theme] .kettu-sd .k-agy-head [data-slot='dialog-title'] {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 36px;
+  overflow: hidden;
+  line-height: 30px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme] .kettu-sd .k-agy-head [data-slot='dialog-close'] {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+html[data-theme] .k-bot-import-dialog > .k-bi-head:not(._) {
+  padding: 0 0 10px;
+}
+html[data-theme] .k-bot-import-dialog > .k-bi-head .k-bi-head__top {
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 3px 0 10px;
+  background: var(--xp-bar);
+}
+html[data-theme] .k-bot-import-dialog > .k-bi-head .k-bi-head__subtitle {
+  margin: 10px 14px 0;
+}
+html[data-theme] .kettu-sd .k-agy-head [data-slot='dialog-title'],
+html[data-theme] .k-bot-import-dialog > .k-bi-head .k-bi-head__title {
+  color: var(--xp-cap-ink) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-shadow: 1px 1px 1px var(--xp-cap-shade);
+}
+
+/* Cancel and Back beside a dialog's main button are buttons too, not bare words. */
+html[data-theme] :is(.kettu-sd__foot, .k-mem__savebar, .k-relay-buttons, .k-mkt-connect__actions, .mx-sheet-foot__acts, .kp-review-pop__foot, .k-vt-pop__foot, .ks-handoff-actions, .kbs-ask-acts, .k-beta-well__actions, .k-fleet-drawer__actions):not(._) > .ui-buttonc[data-variant='ghost']:not([data-icon-only]) {
+  border: 1px solid var(--button-outline-border) !important;
+  border-radius: var(--button-radius) !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: var(--xp-btn-lip) !important;
+  color: var(--button-outline-fg) !important;
+
+  &:hover:not(:disabled) {
+    box-shadow: var(--xp-btn-hot) !important;
+  }
+  &:active:not(:disabled) {
+    background: var(--xp-btn-down) !important;
+    box-shadow: none !important;
+  }
+  &:disabled {
+    opacity: .6;
+    box-shadow: none !important;
+  }
+}
+
+/* The pairing code stands in a sunken field. */
+html[data-theme] .kettu-sd .kettu-sd__code {
+  border: 1px solid var(--xp-edit-border);
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: var(--xp-edit-shadow);
+}
+
+/* === 2.0.1.109.1 · Kettu 0.1.108 and 0.1.109 === */
+
+/* --- Text and icons that got lost on the blue title bar. --- */
+/* Viewer modes (View / Comment / Edit): the track is beige, so the words are the page's ink. */
+html[data-theme] [data-kettu-region='topbar'] .avs-seg button.avs-seg__part:not(._):not(._):not(._):not(._):not(._):not(._) {
+  color: var(--tab-active-fg) !important;
+  text-shadow: none !important;
+}
+/* Market search: an XP edit field. The bar's white ink is handed back to the page's colours. */
+html[data-theme] .mkt-find {
+  --text-primary: var(--xp-page-ink);
+  --text-tertiary: var(--xp-page-muted);
+  --text-secondary: var(--xp-page-text);
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: inset 0 0 0 1px var(--xp-edit-border), var(--xp-edit-shadow) !important;
+  color: var(--xp-page-muted);
+  text-shadow: none;
+}
+html[data-theme] .mkt-find:focus-within {
+  box-shadow: inset 0 0 0 1px var(--control-on), var(--xp-edit-shadow) !important;
+}
+html[data-theme] .mkt-find :is(input, kbd) { text-shadow: none; }
+html[data-theme] .mkt-find .mkt-find__clear.mkt-find__clear {
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--xp-page-text) !important;
+}
+/* The Files tool draws its own outline folder, which icons.ui cannot name. */
+html[data-theme] :is(.kp-tool, .kp-tab, .kp-start, .kp-launch) svg:has(> path[d^='M2 9C2 6.17 2 4.76']) {
+  background: url("assets/icons/folder.svg") center / contain no-repeat;
+}
+html[data-theme] :is(.kp-tool, .kp-tab, .kp-start, .kp-launch) svg > path[d^='M2 9C2 6.17 2 4.76'] { display: none; }
+
+/* --- Marketplace (0.1.109). The rules for the older one stay above for 0.1.108. --- */
+.mkt.mkt, .mkt-over.mkt-over {
+  --plate: var(--bg-surface);
+  --xp-list: 0 0 0 1px var(--border-default), inset 1px 1px 2px rgb(0 0 0 / 7%);
+}
+html[data-theme='dark'] :is(.mkt.mkt, .mkt-over.mkt-over) {
+  --xp-list: 0 0 0 1px var(--border-default), inset 1px 1px 3px rgb(0 0 0 / 34%);
+}
+/* Title bar tabs: flat until pointed at, sunken when open. */
+html[data-theme] :is(.mkt-nav button, .mkt-add, .mkt-iconfind) { border-radius: var(--radius) !important; }
+html[data-theme] .mkt-nav button:hover,
+html[data-theme] .mkt-add:hover:not(:disabled) {
+  background: var(--xp-cap-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--xp-cap-edge);
+}
+html[data-theme] .mkt-nav button[aria-current] {
+  background: rgb(0 0 0 / 24%) !important;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%), 0 0 0 1px var(--xp-cap-edge);
+  font-weight: 700;
+}
+html[data-theme] .mkt-nav hr { background: var(--xp-cap-edge); }
+
+/* White boxes on the beige page: categories, cards, lists, notes. */
+html[data-theme] .mkt .mkt-kind, html[data-theme] .mkt-card, html[data-theme] .mkt-person, html[data-theme] .mkt-have, html[data-theme] .mkt-pub,
+html[data-theme] .mkt-tip-rows, html[data-theme] .mkt-lines, html[data-theme] .mkt-ex > *, html[data-theme] .mkt-side__a,
+html[data-theme] .mkt-callout, html[data-theme] .mkt-tip-purse, html[data-theme] .mkt-tip-box, html[data-theme] .mkt-set :is(.ui-sg-card, .k-plug-view),
+html[data-theme] .mkt-chart, html[data-theme] .mkt-adds, html[data-theme] .mkt-code, html[data-theme] .mkt-files, html[data-theme] .mkt-devcode,
+html[data-theme] .mkt-wait, html[data-theme] .mkt-written, html[data-theme] .mkt-sample, html[data-theme] .mkt-shot {
+  border-radius: var(--radius) !important;
+  background: var(--bg-surface) !important;
+  box-shadow: var(--xp-list) !important;
+}
+html[data-theme] .mkt-tip-box, html[data-theme] .mkt .mkt-card--v { overflow: hidden; }
+html[data-theme] :is(.mkt-notice, .mkt-problems) {
+  border: 1px solid var(--tooltip-border);
+  border-radius: var(--radius);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+}
+html[data-theme] :is(.mkt-notice, .mkt-problems) :is(b, small, p, code, li) { color: var(--tooltip-fg); }
+html[data-theme] .mkt .mkt-kind:hover:not(:has(.mkt-art-item:hover)),
+html[data-theme] .mkt-card:is(:hover, [data-hot]):not(.mkt-make),
+html[data-theme] .mkt-person:hover,
+html[data-theme] .mkt-ex button:hover {
+  background: color-mix(in srgb, var(--bg-hover) 55%, var(--bg-surface)) !important;
+  box-shadow: 0 0 0 1px var(--control-on) !important;
+}
+html[data-theme] .mkt .mkt-kind:focus-visible,
+html[data-theme] .mkt-card:focus-visible {
+  border-radius: var(--radius) !important;
+  outline: 1px dotted var(--text-primary);
+  outline-offset: -3px;
+}
+html[data-theme] .mkt .mkt-kind b { color: var(--link); }
+html[data-theme] .mkt-make {
+  border: 1px dashed var(--border-strong);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] :is(.mkt-row, .mkt-pubrow, .mkt-cmp, .mkt-built, .mkt-need, .mkt-issue, .mkt-known, .mkt .mkt-fixed, .mkt-file, .mkt-opt, .mkt-drop,
+  .mkt-tip-amt, .mkt-tip-sum, .mkt-art-item, .mkt-shotrow__one, .mkt-kept > li, .mkt-bones i) { border-radius: var(--radius-sm) !important; }
+html[data-theme] .mkt :is(.mkt-card--v .mkt-pic__v, .mkt-steps, .mkt-faces, .mkt-art-item--w, .mkt-stage .mkt-pic__v, .mkt-use .mkt-pic__v,
+  .mkt-shots img, .mx-tweak-stage) { border-radius: 0 !important; }
+html[data-theme] .mkt :is(.mkt-have, .mkt-pub) .kettu-glide-fill { border-radius: 0 !important; }
+html[data-theme] .mkt .mkt-kind .mkt-art-item--w { box-shadow: 0 0 0 1px var(--border-strong), 2px 2px 4px rgb(0 0 0 / 28%); }
+
+/* Headings: the blue Explorer group title with a line that fades out. */
+html[data-theme] .mkt .mkt-h {
+  padding-bottom: 3px;
+  background: linear-gradient(90deg, var(--xp-task-line), transparent) bottom / 100% 1px no-repeat;
+  color: var(--link);
+  font-size: calc(14px * var(--ui-scale));
+  font-weight: 700;
+}
+html[data-theme] .mkt :is(.mkt-head h1, .mkt-hero h1, .mkt-author h1) { letter-spacing: 0; }
+
+/* Push buttons. */
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b, .mkt-hit, .mkt-tip-th:not(:disabled)):not(.mkt-b--q):not(._),
+html[data-theme] .mkt .mkt-chips button:not(._),
+html[data-theme] .mkt .mkt-tip-box .mkt-b.mkt-tip-go {
+  border: 0;
+  border-radius: var(--button-radius) !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 -2px 1px -1px rgb(0 0 0 / 14%) !important;
+  color: var(--button-outline-fg) !important;
+  font-weight: 400;
+}
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-b--p, .mkt-go, .mkt-tip-send .mkt-b):not(._):not(._) {
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px color-mix(in srgb, var(--primary-from) 42%, #ffffff) !important;
+}
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b--d:not(._):not(._) { color: var(--danger) !important; }
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b, .mkt-hit, .mkt-tip-th):not(.mkt-b--q):not(._):not(._):hover:not(:disabled),
+html[data-theme] .mkt .mkt-chips button:not(._):not(._):hover {
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px #f8b330 !important;
+}
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b, .mkt-hit, .mkt-tip-th):not(.mkt-b--q):not(._):not(._):not(._):is(:active, [aria-pressed='true']):not(:disabled),
+html[data-theme] .mkt .mkt-chips button:not(._):not(._):not(._):is(:active, [aria-pressed='true']) {
+  background: var(--xp-btn-down) !important;
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 1px 2px 3px rgb(0 0 0 / 30%) !important;
+}
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b):not(.mkt-b--q):focus-visible {
+  outline: 1px dotted var(--button-outline-fg);
+  outline-offset: -5px;
+}
+html[data-theme] .mkt .mkt-chips button small { color: inherit; opacity: .75; }
+/* "See all" beside a heading is a link, not a button. */
+html[data-theme] .mkt .mkt-h .mkt-b:not(._):not(._):not(._):not(._) {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--link) !important;
+}
+html[data-theme] .mkt .mkt-h .mkt-b:not(._):hover { text-decoration: underline; }
+/* Flat toolbar buttons. */
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-ib, .mkt-pick-b, .mkt-back, .mkt-todo, .mkt-b--q, .mkt-in__eye) { border-radius: var(--radius) !important; }
+html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-ib:not([data-slot='dialog-close']), .mkt-pick-b, .mkt-back, .mkt-todo, .mkt-b--q):is(:hover, [aria-expanded='true']):not(:disabled) {
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* Fields, tick boxes and radio buttons. */
+html[data-theme] .mkt-in {
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: inset 0 0 0 1px var(--xp-edit-border), var(--xp-edit-shadow) !important;
+}
+html[data-theme] .mkt-in:focus-within { box-shadow: inset 0 0 0 1px var(--control-on), var(--xp-edit-shadow) !important; }
+html[data-theme] .mkt-in:is([data-bad], [data-invalid]) { box-shadow: inset 0 0 0 1px var(--danger) !important; }
+html[data-theme] .mkt-ck {
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: inset 0 0 0 1px var(--button-outline-border);
+}
+html[data-theme] .mkt-ck[data-on='true'] { color: #21a121; }
+html[data-theme] .mkt-rd {
+  background: var(--xp-dot-face);
+  box-shadow: inset 0 0 0 1px var(--xp-dot-edge);
+}
+html[data-theme] .mkt-rd[data-on='true'] {
+  background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px), var(--xp-dot-face);
+}
+/* Tags and counts. */
+html[data-theme] :is(.mkt-tag, .mkt-row__tag, .mkt-badge, .mkt-line b > .mkt-risk) {
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 34%, transparent);
+}
+/* Inbox and menus that belong to the market. */
+html[data-theme] .mkt-inbox {
+  border: 1px solid var(--xp-menu-edge);
+  border-radius: var(--radius);
+  box-shadow: var(--xp-menu-shadow);
+}
+html[data-theme] .mkt-menu { border-radius: 0; }
+html[data-theme] .mkt-mi { border-radius: 0; }
+
+/* Market dialogs: the first row is the title bar, its line of help stays on the page. */
+html[data-theme] .mkt-box > header:first-child:not(.mkt-okh, .mkt-tip-top),
+html[data-theme] .mkt-box > form:first-child > header:first-child:not(.mkt-okh, .mkt-tip-top) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 6px;
+  padding: 3px 3px 0 7px;
+  background: var(--xp-bar) top / 100% 30px no-repeat;
+}
+html[data-theme] .mkt-box:not(:has(> .mkt-tip-side)) header:first-child > :is(.k-mkt-tile, .mkt-glyph):not(._) {
+  width: 18px !important;
+  height: 18px !important;
+  grid-area: 1 / 1;
+  border-radius: 2px !important;
+  background-color: #ffffff;
+}
+html[data-theme] .mkt-box:not(:has(> .mkt-tip-side)) header:first-child > :is(.k-mkt-tile, .mkt-glyph) svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+html[data-theme] .mkt-box header:first-child > div { display: contents; }
+html[data-theme] .mkt-box header:first-child > div > h2 {
+  grid-area: 1 / 2;
+  overflow: hidden;
+  color: var(--xp-cap-ink) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 1px var(--xp-cap-shade);
+  white-space: nowrap;
+}
+html[data-theme] .mkt-box header:first-child > div > :is(p, small) {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 15px 17px 0 13px !important;
+}
+html[data-theme] .mkt-box header:first-child > .mkt-ib { grid-area: 1 / 3; }
+html[data-theme] .mkt-box > .mkt-lines, html[data-theme] .mkt-box .mkt-steps { border-radius: 0 !important; }
+
+/* --- Branch card (0.1.108 on): title bar, then plain Explorer groups. --- */
+html[data-theme] .kettu-branch-pop.kettu-branch-pop:has(.kg-pop__head) { padding: 0 !important; }
+html[data-theme] .kettu-branch-pop .kg-pop__head {
+  height: 28px;
+  padding: 0 4px 0 2px;
+  background: var(--xp-bar);
+}
+html[data-theme] .kettu-branch-pop .kg-pop__branch {
+  height: 24px;
+  border-radius: var(--radius);
+  color: var(--xp-cap-ink) !important;
+  font-weight: 700;
+  text-shadow: 1px 1px 1px var(--xp-cap-shade);
+}
+html[data-theme] .kettu-branch-pop .kg-pop__branch:is(:hover, :focus-visible) {
+  background: var(--xp-cap-hover);
+  box-shadow: inset 0 0 0 1px var(--xp-cap-edge);
+}
+html[data-theme] .kettu-branch-pop .kg-pop__branch > svg:last-child { color: var(--xp-cap-ink); }
+html[data-theme] .kettu-branch-pop .kg-pop__branch > svg[data-kettu-theme-icon]:first-child {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 1px;
+  border-radius: 2px;
+  background: #ffffff;
+}
+html[data-theme] .kettu-branch-pop .kg-pop__head [data-slot][data-size='icon-xs'] {
+  width: 21px !important;
+  height: 21px !important;
+  border: 1px solid var(--xp-cap-edge) !important;
+  border-radius: var(--radius) !important;
+  background: var(--xp-btn-face) !important;
+  box-shadow: none !important;
+}
+html[data-theme] .kettu-branch-pop .kg-pop__head [data-slot][data-size='icon-xs']:hover { box-shadow: var(--xp-btn-hot) !important; }
+html[data-theme] .kettu-branch-pop .kg-pop__sec { border-top: 0; }
+html[data-theme] .kettu-branch-pop .kg-pop__sh {
+  margin: 4px 10px 2px;
+  padding: 0;
+  background: linear-gradient(90deg, var(--xp-task-line), transparent) bottom / 100% 1px no-repeat;
+}
+html[data-theme] .kettu-branch-pop .kg-pop__sh > b { color: var(--link); font-weight: 700; }
+html[data-theme] .kettu-branch-pop .kg-pop__body { padding: 0 4px 6px; }
+
+/* --- Git views (0.1.108 on): list, fields and column headers. --- */
+html[data-theme] {
+  --git-well: var(--xp-edit-bg);
+  --git-button-line: var(--xp-edit-border);
+  --git-line: var(--xp-box-line);
+  --git-row-radius: 0px;
+  --git-button-radius: var(--button-radius);
+}
+html[data-theme] :is(.kg-commit__well, .kg-field, .kg-pr-input, .kg-disc__textarea) {
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: var(--xp-edit-shadow);
+}
+html[data-theme] :is(.kg-commit__well, .kg-field):focus-within, html[data-theme] .kg-pr-input:focus-visible {
+  border-color: var(--control-on);
+  box-shadow: var(--xp-edit-shadow);
+}
+/* A focused list selects in blue with white words; an unfocused one stays grey, as in Explorer. */
+html[data-theme]:not([data-window-unfocused]) .kg-list:is(:focus-within, [data-menu-open]) .kg-row[data-selected] {
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-tertiary: #ffffff;
+  --text-placeholder: #ffffff;
+  --success: #ffffff;
+  --danger: #ffffff;
+  background: var(--xp-highlight);
+  color: #ffffff;
+}
+html[data-theme]:not([data-window-unfocused]) .kg-list:is(:focus-within, [data-menu-open]) .kg-row[data-selected] :is(span, .kg-row__main):not([data-slot='checkbox'], [data-slot='checkbox'] *, .kg-au *) {
+  color: #ffffff;
+}
+html[data-theme] .kg-table__head {
+  border-bottom: 1px solid var(--xp-field-line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-app) 60%, var(--bg-surface)), var(--bg-app) 80%, color-mix(in srgb, var(--bg-app) 86%, #000000));
+  color: var(--text-primary);
+}
+html[data-theme] .kg-table__resize::before {
+  top: 3px;
+  bottom: 3px;
+  background: var(--border-strong);
+  box-shadow: 1px 0 0 color-mix(in srgb, var(--bg-surface) 80%, transparent);
+}
+html[data-theme] .kg-table__list { background: var(--bg-surface); }
+html[data-theme] :is(.kg-tgrp, .kg-head__place, .kg-disc__tag, .kg-pr-err) { border-radius: var(--radius); }
+html[data-theme] :is(.kg-tgrp, .kg-head__place) { border-color: var(--button-outline-border); background: var(--xp-btn-face); }
+
+/* --- Project settings (0.1.109): title bar, Explorer side list and square boxes. --- */
+html[data-theme] .kettu-ps.kettu-sd.ui-as { background: var(--bg-app); }
+html[data-theme] .kettu-ps .kettu-ps__head {
+  padding: 3px 3px 3px 10px;
+  margin-bottom: 14px;
+  background: var(--xp-bar);
+  box-shadow: none;
+}
+html[data-theme] .kettu-ps .kettu-ps__head h2 {
+  color: var(--xp-cap-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-shadow: 1px 1px 1px var(--xp-cap-shade);
+}
+html[data-theme] .kettu-ps .kettu-ps__nav {
+  position: relative;
+  padding-top: 42px;
+  border-right: 0;
+  background: linear-gradient(180deg, var(--xp-side-top), var(--xp-side-bottom));
+  box-shadow: inset -1px 0 0 var(--border-default);
+}
+html[data-theme] .kettu-ps .kettu-ps__nav::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  background: var(--xp-bar);
+  content: "";
+}
+html[data-theme] .kettu-ps :is(.kettu-ps__who, .kettu-ps__pages) {
+  padding: 8px;
+  border: 1px solid #ffffff;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--xp-side-body);
+}
+html[data-theme='dark'] .kettu-ps .kettu-ps__nav { background: var(--bg-sidebar); }
+html[data-theme='dark'] .kettu-ps :is(.kettu-ps__who, .kettu-ps__pages) {
+  border-color: var(--border-default);
+  background: var(--bg-surface);
+}
+html[data-theme] .kettu-ps .kettu-ps__pages { padding: 4px 0; }
+html[data-theme] .kettu-ps .kettu-ps__pages > button { border-radius: 0; color: var(--sidebar-item-fg); }
+html[data-theme] .kettu-ps .kettu-ps__pages > button[aria-current] {
+  background: var(--sidebar-item-active-bg);
+  color: var(--sidebar-item-active-fg);
+}
+html[data-theme] .kettu-ps .kettu-ps__pages > button[aria-current] > i { color: inherit; }
+html[data-theme] .kettu-ps .kettu-ps__card {
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--border-default);
+}
+html[data-theme] .kettu-ps .kettu-ps__notice { border-radius: var(--radius); }
+html[data-theme] .kettu-ps :is(.kettu-ps__parts > button, .kettu-ps__text-btn) { border-radius: var(--radius-sm); }
+
+/* --- Pinning (0.1.108 on). --- */
+html[data-theme] .kettu-pin-pop {
+  border: 1px solid var(--xp-menu-edge);
+  border-radius: 0;
+  box-shadow: var(--xp-menu-shadow);
+}
+html[data-theme] .kettu-pin-pop :is(button, [role='menuitem'], .kettu-glide-fill) { border-radius: 0; }
+html[data-theme] :is(.kettu-pin-slot, .kettu-pins-section[data-drop-hot]) { border-radius: var(--radius-sm); }
+
+/* --- Reply cards (0.1.109): square frames, push buttons, XP ticks, radio buttons and fields. --- */
+html[data-theme] .rc { --rc-r: calc(var(--radius) / 14); }
+html[data-theme] .rc-head > h4 { color: var(--link); font-weight: 700; }
+html[data-theme] .rc .rc-button:not([data-quiet]) {
+  border-radius: var(--button-radius);
+  background: var(--xp-btn-face);
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px color-mix(in srgb, var(--primary-from) 42%, #ffffff);
+  color: var(--button-outline-fg);
+}
+html[data-theme] .rc .rc-button[data-quiet] {
+  border-radius: var(--button-radius);
+  background: var(--xp-btn-face);
+  box-shadow: inset 0 0 0 1px var(--button-outline-border);
+  color: var(--button-outline-fg);
+}
+html[data-theme] .rc .rc-button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px #f8b330; }
+html[data-theme] .rc .rc-button:active:not(:disabled) {
+  background: var(--xp-btn-down);
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 1px 2px 3px rgb(0 0 0 / 30%);
+}
+html[data-theme] .rc .rc-button:disabled {
+  background: var(--bg-app);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text-disabled);
+}
+html[data-theme] .rc .rc-box {
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: inset 0 0 0 1px var(--button-outline-border);
+}
+/* The app hides the tick by making it see-through, which a picture icon ignores. */
+html[data-theme] .rc-box:not([data-on]) > svg, html[data-theme] .mkt-ck:not([data-on='true']) > svg { visibility: hidden; }
+html[data-theme] .rc .rc-radio {
+  background: var(--xp-dot-face);
+  box-shadow: inset 0 0 0 1px var(--xp-dot-edge);
+}
+html[data-theme] .rc .rc-radio[data-on] {
+  background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px), var(--xp-dot-face);
+}
+html[data-theme] .rc :is(.rc-number, .rc-input, input.rc-chip) {
+  border-radius: 0;
+  background: var(--xp-edit-bg);
+  box-shadow: inset 0 0 0 1px var(--xp-edit-border), var(--xp-edit-shadow);
+}
+html[data-theme] .rc .rc-range > input::-webkit-slider-thumb {
+  width: 11px;
+  border-radius: 2px 2px 5px 5px;
+  background: var(--xp-btn-face);
+  box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 3px 0 #21a121;
 }

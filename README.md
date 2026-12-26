@@ -33,9 +33,9 @@ A classic **Windows XP SP2** theme for **Kettu**, featuring **Luna Blue (Light)*
 Search for **`Windows XP Retro`** (`@junyi/windows-xp-retro`) in the Kettu Marketplace and click install.
 
 ### 2. GitHub Releases
-从本仓库 [Releases](../../releases) 页面下载 `windows-xp-retro-v1.8.6.zip`，在 Kettu 主题设置中导入该压缩包。
+从本仓库 [Releases](../../releases) 页面下载 `windows-xp-retro-v2.0.1.109.1.zip`，在 Kettu 主题设置中导入该压缩包。
 
-Download `windows-xp-retro-v1.8.6.zip` from [Releases](../../releases) and import it in Kettu theme settings.
+Download `windows-xp-retro-v2.0.1.109.1.zip` from [Releases](../../releases) and import it in Kettu theme settings.
 
 ### 3. 手动安装（macOS）/ Manual Install (macOS)
 将本仓库中的 `windows-xp-retro/` 目录复制到 Kettu 主题目录：
@@ -63,7 +63,7 @@ cp -r windows-xp-retro ~/Library/Application\ Support/Kettu/themes/windows-xp-re
 
 - **直接校验 / 发布**：对 `./windows-xp-retro` 执行 `marketplace_check` / `marketplace_publish`（或打包为 ZIP）。
 - **GitHub 主题导入**：如果从 GitHub 导入，子路径为 `windows-xp-retro`。
-- **更新版本号**：升级版本时需同时更新 `windows-xp-retro/theme.json` 中的 `"version"` 字段，并重新生成 `windows-xp-retro/assets/icons/theme-version.svg`（帮助菜单底部显示的版本矢量遮罩；如字符串宽度变化，请同步调整 `windows-xp-retro/theme.css` 对应的宽度）。
+- **更新版本号**：升级版本时需同时更新 `windows-xp-retro/theme.json` 中的 `"version"` 字段（Kettu 只接受“三段数字-后缀”，所以 2.0.1.109.1 在这里写作 `2.0.1-109.1`；直接写五段数字会导致主题无法导入），并重新生成 `windows-xp-retro/assets/icons/theme-version.svg`（帮助菜单底部显示的版本矢量遮罩；如字符串宽度变化，请同步调整 `windows-xp-retro/theme.css` 对应的宽度）。
 
 ---
 
