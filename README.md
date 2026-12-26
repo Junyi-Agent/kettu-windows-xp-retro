@@ -63,7 +63,7 @@ cp -r windows-xp-retro ~/Library/Application\ Support/Kettu/themes/windows-xp-re
 
 - **直接校验 / 发布**：对 `./windows-xp-retro` 执行 `marketplace_check` / `marketplace_publish`（或打包为 ZIP）。
 - **GitHub 主题导入**：如果从 GitHub 导入，子路径为 `windows-xp-retro`。
-- **更新版本号**：升级版本时需同时更新 `windows-xp-retro/theme.json` 中的 `"version"` 字段（Kettu 只接受“三段数字-后缀”，所以 2.0.1.109.1 在这里写作 `2.0.1-109.1`；直接写五段数字会导致主题无法导入），并重新生成 `windows-xp-retro/assets/icons/theme-version.svg`（帮助菜单底部显示的版本矢量遮罩；如字符串宽度变化，请同步调整 `windows-xp-retro/theme.css` 对应的宽度）。
+- **更新版本号**：升级版本时需同时更新 `windows-xp-retro/theme.json` 中的 `"version"` 字段（这里必须是三段数字，写五段会导致主题无法导入，所以 2.0.1.109.1 写作 `2.109.1`：主题第 2 代、Kettu 0.1.109、第 1 次发布；不要加 `-` 后缀，带后缀的版本发布到市场后不会成为默认版本），并重新生成 `windows-xp-retro/assets/icons/theme-version.svg`（帮助菜单底部显示的版本矢量遮罩；如字符串宽度变化，请同步调整 `windows-xp-retro/theme.css` 对应的宽度）。
 
 ---
 
