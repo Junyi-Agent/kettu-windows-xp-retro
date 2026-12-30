@@ -14,12 +14,12 @@
    5. No border, shadow or gradient on a box that grows while a reply is written: it is repainted
       whole each time.
    `:not(._._)` never excludes anything. It only adds weight (here two classes) so that every
-   selector of a list ranks the same. `&:where(.a)` lets a nested rule be indexed by class. */
+   selector of a list ranks the same. `:not(_)` adds one type selector. `&:where(.a)` lets a nested rule be indexed by class. */
 
 /* --- 0. Fix Sidebar-to-Chat-Window Gap (shows Bliss grassland cleanly!) --- */
 [data-kettu-region='workbench'] > .kettu-frame.ui-as-app > .ui-as-main { padding-left: var(--sheet-gap) !important; }
 
-/* --- 1. Authentic XP Window Frames (Rounded Top ONLY, Sharp 0px Bottom) --- */
+/* --- 1. XP Window Frames --- */
 [data-kettu-region='sheet'],
 [data-kettu-region='side-panel'],
 [data-kettu-region='bottom-dock'],
@@ -31,6 +31,12 @@
     inset 0 0 0 1px color-mix(in srgb, var(--xp-cap-from) 38%, #ffffff),
     0 0 0 1px var(--xp-cap-ring),
     3px 4px 5px rgb(0 18 64 / 22%) !important;
+}
+
+/* The sheet clips several large scrolling layers. Equal radii let Chromium
+   clip them without allocating a separate mask for each one. */
+[data-kettu-region='sheet'] {
+  border-radius: calc(var(--radius) * 2.6) !important;
 }
 
 html[data-theme='dark'] [data-kettu-region='sheet'],
@@ -1115,11 +1121,11 @@ html[data-theme='dark'] [data-slot='message-scroller-button'] { background: line
 }
 
 /* --- 11. Authentic Windows XP SP2 Zero-Motion Override (retro-motion toggle) --- */
+/* A duration of zero still leaves transition properties to check on hover. */
 :root[data-motion-none] *,
 :root[data-motion-none] *::before,
 :root[data-motion-none] *::after {
-  transition-duration: 0ms !important;
-  transition-delay: 0ms !important;
+  transition: none !important;
 }
 
 :root[data-motion-none] .ui-buttonc:active, :root[data-motion-none] [data-kettu-slot='button']:active, :root[data-motion-none] .ctl-action:active,
@@ -9509,7 +9515,10 @@ html[data-theme] .kettu-settings .k-notify__mock.k-notify__mock {
   box-shadow: 2px 2px 3px rgb(0 0 0 / 35%);
   color: var(--tooltip-fg);
 }
-html[data-theme] .kettu-settings .k-notify__mock.k-notify__mock :is(b, small, span, p) { color: var(--tooltip-fg) !important; }
+html[data-theme] .kettu-settings .k-notify__mock.k-notify__mock b,
+html[data-theme] .kettu-settings .k-notify__mock.k-notify__mock small,
+html[data-theme] .kettu-settings .k-notify__mock.k-notify__mock span,
+html[data-theme] .kettu-settings .k-notify__mock.k-notify__mock p { color: var(--tooltip-fg) !important; }
 
 /* Settings, Remote control: computers and relays are square tiles, without glow or radar. */
 html[data-theme] .topo-cloud.topo-cloud { border-radius: 0; }
@@ -9608,7 +9617,8 @@ html[data-theme] .kettu-branch-pop .shrink-0:has(> ol) > div:first-child > div:f
   border-radius: 0;
   background: transparent !important;
 }
-html[data-theme] .kettu-branch-pop .shrink-0:has(> ol) > div:first-child > div:first-child > button > :is(span, svg) {
+html[data-theme] .kettu-branch-pop .shrink-0:has(> ol) > div:first-child > div:first-child > button > span,
+html[data-theme] .kettu-branch-pop .shrink-0:has(> ol) > div:first-child > div:first-child > button > svg {
   color: var(--xp-cap-ink) !important;
   text-shadow: 1px 1px 1px var(--xp-cap-shade);
 }
@@ -9827,7 +9837,7 @@ html[data-theme] .mkt-find {
   text-shadow: none;
 }
 html[data-theme] .mkt-find:focus-within { box-shadow: inset 0 0 0 1px var(--control-on), var(--xp-edit-shadow) !important; }
-html[data-theme] .mkt-find :is(input, kbd) { text-shadow: none; }
+html[data-theme] .mkt-find input, html[data-theme] .mkt-find kbd { text-shadow: none; }
 html[data-theme] .mkt-find .mkt-find__clear.mkt-find__clear {
   border-radius: var(--radius-sm);
   background: transparent;
@@ -9842,9 +9852,9 @@ html[data-theme] :is(.kp-tool, .kp-tab, .kp-start, .kp-launch) svg > path[d^='M2
   --plate: var(--bg-surface);
   --xp-list: 0 0 0 1px var(--border-default), inset 1px 1px 2px rgb(0 0 0 / 7%);
 }
-html[data-theme='dark'] :is(.mkt.mkt, .mkt-over.mkt-over) { --xp-list: 0 0 0 1px var(--border-default), inset 1px 1px 3px rgb(0 0 0 / 34%); }
+html[data-theme='dark'] .mkt.mkt, html[data-theme='dark'] .mkt-over.mkt-over { --xp-list: 0 0 0 1px var(--border-default), inset 1px 1px 3px rgb(0 0 0 / 34%); }
 /* Title bar tabs: flat until pointed at, sunken when open. */
-html[data-theme] :is(.mkt-nav button, .mkt-add, .mkt-iconfind) { border-radius: var(--radius) !important; }
+html[data-theme] .mkt-nav button, html[data-theme] .mkt-add:not(_), html[data-theme] .mkt-iconfind:not(_) { border-radius: var(--radius) !important; }
 html[data-theme] .mkt-nav button:hover,
 html[data-theme] .mkt-add:hover:not(:disabled) {
   background: var(--xp-cap-hover) !important;
@@ -9868,13 +9878,15 @@ html[data-theme] .mkt-wait, html[data-theme] .mkt-written, html[data-theme] .mkt
   box-shadow: var(--xp-list) !important;
 }
 html[data-theme] .mkt-tip-box, html[data-theme] .mkt .mkt-card--v { overflow: hidden; }
-html[data-theme] :is(.mkt-notice, .mkt-problems) {
+html[data-theme] .mkt-notice, html[data-theme] .mkt-problems {
   border: 1px solid var(--tooltip-border);
   border-radius: var(--radius);
   background: var(--tooltip-bg);
   color: var(--tooltip-fg);
 }
-html[data-theme] :is(.mkt-notice, .mkt-problems) :is(b, small, p, code, li) { color: var(--tooltip-fg); }
+html[data-theme] :is(.mkt-notice, .mkt-problems) b, html[data-theme] :is(.mkt-notice, .mkt-problems) small,
+html[data-theme] :is(.mkt-notice, .mkt-problems) p, html[data-theme] :is(.mkt-notice, .mkt-problems) code,
+html[data-theme] :is(.mkt-notice, .mkt-problems) li { color: var(--tooltip-fg); }
 html[data-theme] .mkt .mkt-kind:hover:not(:has(.mkt-art-item:hover)),
 html[data-theme] .mkt-card:is(:hover, [data-hot]):not(.mkt-make),
 html[data-theme] .mkt-person:hover,
@@ -9894,10 +9906,17 @@ html[data-theme] .mkt-make {
   background: transparent !important;
   box-shadow: none !important;
 }
-html[data-theme] :is(.mkt-row, .mkt-pubrow, .mkt-cmp, .mkt-built, .mkt-need, .mkt-issue, .mkt-known, .mkt .mkt-fixed, .mkt-file, .mkt-opt, .mkt-drop,
-  .mkt-tip-amt, .mkt-tip-sum, .mkt-art-item, .mkt-shotrow__one, .mkt-kept > li, .mkt-bones i) { border-radius: var(--radius-sm) !important; }
-html[data-theme] .mkt :is(.mkt-card--v .mkt-pic__v, .mkt-steps, .mkt-faces, .mkt-art-item--w, .mkt-stage .mkt-pic__v, .mkt-use .mkt-pic__v,
-  .mkt-shots img, .mx-tweak-stage) { border-radius: 0 !important; }
+html[data-theme] .mkt-row:not(._), html[data-theme] .mkt-pubrow:not(._), html[data-theme] .mkt-cmp:not(._),
+html[data-theme] .mkt-built:not(._), html[data-theme] .mkt-need:not(._), html[data-theme] .mkt-issue:not(._),
+html[data-theme] .mkt-known:not(._), html[data-theme] .mkt .mkt-fixed, html[data-theme] .mkt-file:not(._),
+html[data-theme] .mkt-opt:not(._), html[data-theme] .mkt-drop:not(._), html[data-theme] .mkt-tip-amt:not(._),
+html[data-theme] .mkt-tip-sum:not(._), html[data-theme] .mkt-art-item:not(._),
+html[data-theme] .mkt-shotrow__one:not(._), html[data-theme] .mkt-kept > :where(li):not(._),
+html[data-theme] .mkt-bones :where(i):not(._) { border-radius: var(--radius-sm) !important; }
+html[data-theme] .mkt .mkt-pic__v:is(.mkt-card--v *, .mkt-stage *, .mkt-use *),
+html[data-theme] .mkt .mkt-steps:not(._), html[data-theme] .mkt .mkt-faces:not(._),
+html[data-theme] .mkt .mkt-art-item--w:not(._), html[data-theme] .mkt .mx-tweak-stage:not(._),
+html[data-theme] .mkt :where(img):is(.mkt-shots *):not(._) { border-radius: 0 !important; }
 html[data-theme] .mkt :is(.mkt-have, .mkt-pub) .kettu-glide-fill { border-radius: 0 !important; }
 html[data-theme] .mkt .mkt-kind .mkt-art-item--w { box-shadow: 0 0 0 1px var(--border-strong), 2px 2px 4px rgb(0 0 0 / 28%); }
 
@@ -9909,10 +9928,13 @@ html[data-theme] .mkt .mkt-h {
   font-size: calc(14px * var(--ui-scale));
   font-weight: 700;
 }
-html[data-theme] .mkt :is(.mkt-head h1, .mkt-hero h1, .mkt-author h1) { letter-spacing: 0; }
+html[data-theme] .mkt h1:is(.mkt-head *, .mkt-hero *, .mkt-author *) { letter-spacing: 0; }
 
 /* Push buttons. */
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b, .mkt-hit, .mkt-tip-th:not(:disabled)):not(.mkt-b--q):not(._),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-get:not(.mkt-b--q):not(._._),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b:not(.mkt-b--q):not(._._),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-hit:not(.mkt-b--q):not(._._),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-tip-th:not(:disabled):not(.mkt-b--q):not(._),
 html[data-theme] .mkt .mkt-chips button:not(._),
 html[data-theme] .mkt .mkt-tip-box .mkt-b.mkt-tip-go {
   border: 0;
@@ -9922,16 +9944,25 @@ html[data-theme] .mkt .mkt-tip-box .mkt-b.mkt-tip-go {
   color: var(--button-outline-fg) !important;
   font-weight: 400;
 }
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-b--p, .mkt-go, .mkt-tip-send .mkt-b):not(._):not(._) { box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px color-mix(in srgb, var(--primary-from) 42%, #ffffff) !important; }
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b--p:not(._._._),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-go:not(._._._),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b:is(.mkt-tip-send *):not(._._) { box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px color-mix(in srgb, var(--primary-from) 42%, #ffffff) !important; }
 html[data-theme] :is(.mkt, .mkt-over) .mkt-b--d:not(._):not(._) { color: var(--danger) !important; }
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b, .mkt-hit, .mkt-tip-th):not(.mkt-b--q):not(._):not(._):hover:not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-get:not(.mkt-b--q):not(._._):hover:not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b:not(.mkt-b--q):not(._._):hover:not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-hit:not(.mkt-b--q):not(._._):hover:not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-tip-th:not(.mkt-b--q):not(._._):hover:not(:disabled),
 html[data-theme] .mkt .mkt-chips button:not(._):not(._):hover { box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px #f8b330 !important; }
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b, .mkt-hit, .mkt-tip-th):not(.mkt-b--q):not(._):not(._):not(._):is(:active, [aria-pressed='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-get:not(.mkt-b--q):not(._._._):is(:active, [aria-pressed='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b:not(.mkt-b--q):not(._._._):is(:active, [aria-pressed='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-hit:not(.mkt-b--q):not(._._._):is(:active, [aria-pressed='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-tip-th:not(.mkt-b--q):not(._._._):is(:active, [aria-pressed='true']):not(:disabled),
 html[data-theme] .mkt .mkt-chips button:not(._):not(._):not(._):is(:active, [aria-pressed='true']) {
   background: var(--xp-btn-down) !important;
   box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 1px 2px 3px rgb(0 0 0 / 30%) !important;
 }
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-get, .mkt-b):not(.mkt-b--q):focus-visible {
+html[data-theme] :is(.mkt, .mkt-over) .mkt-get:not(.mkt-b--q):focus-visible,
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b:not(.mkt-b--q):focus-visible {
   outline: 1px dotted var(--button-outline-fg);
   outline-offset: -5px;
 }
@@ -9944,8 +9975,14 @@ html[data-theme] .mkt .mkt-h .mkt-b:not(._):not(._):not(._):not(._) {
 }
 html[data-theme] .mkt .mkt-h .mkt-b:not(._):hover { text-decoration: underline; }
 /* Flat toolbar buttons. */
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-ib, .mkt-pick-b, .mkt-back, .mkt-todo, .mkt-b--q, .mkt-in__eye) { border-radius: var(--radius) !important; }
-html[data-theme] :is(.mkt, .mkt-over) :is(.mkt-ib:not([data-slot='dialog-close']), .mkt-pick-b, .mkt-back, .mkt-todo, .mkt-b--q):is(:hover, [aria-expanded='true']):not(:disabled) {
+html[data-theme] :is(.mkt, .mkt-over) .mkt-ib, html[data-theme] :is(.mkt, .mkt-over) .mkt-pick-b,
+html[data-theme] :is(.mkt, .mkt-over) .mkt-back, html[data-theme] :is(.mkt, .mkt-over) .mkt-todo,
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b--q, html[data-theme] :is(.mkt, .mkt-over) .mkt-in__eye { border-radius: var(--radius) !important; }
+html[data-theme] :is(.mkt, .mkt-over) .mkt-ib:not([data-slot='dialog-close']):is(:hover, [aria-expanded='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-pick-b:not(._):is(:hover, [aria-expanded='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-back:not(._):is(:hover, [aria-expanded='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-todo:not(._):is(:hover, [aria-expanded='true']):not(:disabled),
+html[data-theme] :is(.mkt, .mkt-over) .mkt-b--q:not(._):is(:hover, [aria-expanded='true']):not(:disabled) {
   background: var(--bg-hover);
   box-shadow: inset 0 0 0 1px var(--border-strong);
 }
@@ -9970,7 +10007,8 @@ html[data-theme] .mkt-rd {
 }
 html[data-theme] .mkt-rd[data-on='true'] { background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px), var(--xp-dot-face); }
 /* Tags and counts. */
-html[data-theme] :is(.mkt-tag, .mkt-row__tag, .mkt-badge, .mkt-line b > .mkt-risk) {
+html[data-theme] .mkt-tag:not(._):not(_), html[data-theme] .mkt-row__tag:not(._):not(_),
+html[data-theme] .mkt-badge:not(._):not(_), html[data-theme] .mkt-line b > .mkt-risk {
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 34%, transparent);
 }
@@ -9991,7 +10029,8 @@ html[data-theme] .mkt-box > form:first-child > header:first-child:not(.mkt-okh, 
   padding: 3px 3px 0 7px;
   background: var(--xp-bar) top / 100% 30px no-repeat;
 }
-html[data-theme] .mkt-box:not(:has(> .mkt-tip-side)) header:first-child > :is(.k-mkt-tile, .mkt-glyph):not(._) {
+html[data-theme] .mkt-box:not(:has(> .mkt-tip-side)) header:first-child > .k-mkt-tile:not(._),
+html[data-theme] .mkt-box:not(:has(> .mkt-tip-side)) header:first-child > .mkt-glyph:not(._) {
   width: 18px !important;
   height: 18px !important;
   grid-area: 1 / 1;
@@ -10014,7 +10053,7 @@ html[data-theme] .mkt-box header:first-child > div > h2 {
   text-shadow: 1px 1px 1px var(--xp-cap-shade);
   white-space: nowrap;
 }
-html[data-theme] .mkt-box header:first-child > div > :is(p, small) {
+html[data-theme] .mkt-box header:first-child > div > p, html[data-theme] .mkt-box header:first-child > div > small {
   grid-row: 2;
   grid-column: 1 / -1;
   margin: 15px 17px 0 13px !important;
@@ -10075,7 +10114,8 @@ html[data-theme] {
   --git-row-radius: 0px;
   --git-button-radius: var(--button-radius);
 }
-html[data-theme] :is(.kg-commit__well, .kg-field, .kg-pr-input, .kg-disc__textarea) {
+html[data-theme] .kg-commit__well, html[data-theme] .kg-field, html[data-theme] .kg-pr-input,
+html[data-theme] .kg-disc__textarea {
   border-radius: 0;
   background: var(--xp-edit-bg);
   box-shadow: var(--xp-edit-shadow);
@@ -10095,7 +10135,8 @@ html[data-theme]:not([data-window-unfocused]) .kg-list:is(:focus-within, [data-m
   background: var(--xp-highlight);
   color: #ffffff;
 }
-html[data-theme]:not([data-window-unfocused]) .kg-list:is(:focus-within, [data-menu-open]) .kg-row[data-selected] :is(span, .kg-row__main):not([data-slot='checkbox'], [data-slot='checkbox'] *, .kg-au *) { color: #ffffff; }
+html[data-theme]:not([data-window-unfocused]) .kg-list:is(:focus-within, [data-menu-open]) .kg-row[data-selected] :where(span):not(._):not([data-slot='checkbox'], [data-slot='checkbox'] *, .kg-au *),
+html[data-theme]:not([data-window-unfocused]) .kg-list:is(:focus-within, [data-menu-open]) .kg-row[data-selected] .kg-row__main:not([data-slot='checkbox'], [data-slot='checkbox'] *, .kg-au *) { color: #ffffff; }
 html[data-theme] .kg-table__head {
   border-bottom: 1px solid var(--xp-field-line);
   background: linear-gradient(180deg, color-mix(in srgb, var(--bg-app) 60%, var(--bg-surface)), var(--bg-app) 80%, color-mix(in srgb, var(--bg-app) 86%, #000000));
@@ -10108,8 +10149,8 @@ html[data-theme] .kg-table__resize::before {
   box-shadow: 1px 0 0 color-mix(in srgb, var(--bg-surface) 80%, transparent);
 }
 html[data-theme] .kg-table__list { background: var(--bg-surface); }
-html[data-theme] :is(.kg-tgrp, .kg-head__place, .kg-disc__tag, .kg-pr-err) { border-radius: var(--radius); }
-html[data-theme] :is(.kg-tgrp, .kg-head__place) { border-color: var(--button-outline-border); background: var(--xp-btn-face); }
+html[data-theme] .kg-tgrp, html[data-theme] .kg-head__place, html[data-theme] .kg-disc__tag, html[data-theme] .kg-pr-err { border-radius: var(--radius); }
+html[data-theme] .kg-tgrp, html[data-theme] .kg-head__place { border-color: var(--button-outline-border); background: var(--xp-btn-face); }
 
 /* --- Project settings (0.1.109): title bar, Explorer side list and square boxes. --- */
 html[data-theme] .kettu-ps.kettu-sd.ui-as { background: var(--bg-app); }
@@ -10140,14 +10181,14 @@ html[data-theme] .kettu-ps .kettu-ps__nav::before {
   background: var(--xp-bar);
   content: "";
 }
-html[data-theme] .kettu-ps :is(.kettu-ps__who, .kettu-ps__pages) {
+html[data-theme] .kettu-ps .kettu-ps__who, html[data-theme] .kettu-ps .kettu-ps__pages {
   padding: 8px;
   border: 1px solid #ffffff;
   border-radius: var(--radius) var(--radius) 0 0;
   background: var(--xp-side-body);
 }
 html[data-theme='dark'] .kettu-ps .kettu-ps__nav { background: var(--bg-sidebar); }
-html[data-theme='dark'] .kettu-ps :is(.kettu-ps__who, .kettu-ps__pages) {
+html[data-theme='dark'] .kettu-ps .kettu-ps__who, html[data-theme='dark'] .kettu-ps .kettu-ps__pages {
   border-color: var(--border-default);
   background: var(--bg-surface);
 }
@@ -10163,7 +10204,8 @@ html[data-theme] .kettu-ps .kettu-ps__card {
   box-shadow: 0 0 0 1px var(--border-default);
 }
 html[data-theme] .kettu-ps .kettu-ps__notice { border-radius: var(--radius); }
-html[data-theme] .kettu-ps :is(.kettu-ps__parts > button, .kettu-ps__text-btn) { border-radius: var(--radius-sm); }
+html[data-theme] .kettu-ps button:is(.kettu-ps__parts > *),
+html[data-theme] .kettu-ps .kettu-ps__text-btn:not(_) { border-radius: var(--radius-sm); }
 
 /* --- Pinning (0.1.108 on). --- */
 html[data-theme] .kettu-pin-pop {
@@ -10171,8 +10213,9 @@ html[data-theme] .kettu-pin-pop {
   border-radius: 0;
   box-shadow: var(--xp-menu-shadow);
 }
-html[data-theme] .kettu-pin-pop :is(button, [role='menuitem'], .kettu-glide-fill) { border-radius: 0; }
-html[data-theme] :is(.kettu-pin-slot, .kettu-pins-section[data-drop-hot]) { border-radius: var(--radius-sm); }
+html[data-theme] .kettu-pin-pop :where(button):not(._), html[data-theme] .kettu-pin-pop [role='menuitem'],
+html[data-theme] .kettu-pin-pop .kettu-glide-fill { border-radius: 0; }
+html[data-theme] .kettu-pin-slot:not(._), html[data-theme] .kettu-pins-section[data-drop-hot] { border-radius: var(--radius-sm); }
 
 /* --- Reply cards (0.1.109): square frames, push buttons, XP ticks, radio buttons and fields. --- */
 html[data-theme] .rc { --rc-r: calc(var(--radius) / 14); }
@@ -10211,7 +10254,7 @@ html[data-theme] .rc .rc-radio {
   box-shadow: inset 0 0 0 1px var(--xp-dot-edge);
 }
 html[data-theme] .rc .rc-radio[data-on] { background: radial-gradient(circle, #79d95a 0, #269321 2px, #156b1a 3px, transparent 3.5px), var(--xp-dot-face); }
-html[data-theme] .rc :is(.rc-number, .rc-input, input.rc-chip) {
+html[data-theme] .rc .rc-number:not(_), html[data-theme] .rc .rc-input:not(_), html[data-theme] .rc input.rc-chip {
   border-radius: 0;
   background: var(--xp-edit-bg);
   box-shadow: inset 0 0 0 1px var(--xp-edit-border), var(--xp-edit-shadow);
@@ -10245,7 +10288,8 @@ html[data-theme='dark'] {
 
 /* The message's title bar uses the thread's ink, not the caption's. */
 html[data-theme] .k-ib-top.k-ib-top .k-ib-top__name { color: var(--xp-cap-ink); }
-html[data-theme] .k-ib-top.k-ib-top :is(.k-ib-top__sub, .k-ib-top__mark, .k-ib-top__time) { color: var(--xp-cap-ink-soft); }
+html[data-theme] .k-ib-top.k-ib-top .k-ib-top__sub, html[data-theme] .k-ib-top.k-ib-top .k-ib-top__mark,
+html[data-theme] .k-ib-top.k-ib-top .k-ib-top__time { color: var(--xp-cap-ink-soft); }
 
 /* Senders: a task pane, like the session list it replaces. */
 html[data-theme] .k-ib-panel .k-ib-head--classic {
@@ -10264,7 +10308,8 @@ html[data-theme] .k-ib-panel .k-ib-back {
   background: none;
   font-weight: 700;
 }
-html[data-theme] .k-ib-panel .k-ib-head--classic :is(.k-ib-back, .ui-as-icon-btn) { color: var(--xp-side-ink); }
+html[data-theme] .k-ib-panel .k-ib-head--classic .k-ib-back,
+html[data-theme] .k-ib-panel .k-ib-head--classic .ui-as-icon-btn { color: var(--xp-side-ink); }
 html[data-theme] .k-ib-panel .k-ib-back:hover { text-decoration: underline; }
 html[data-theme] .k-ib-panel .k-ib-list--classic {
   flex: 0 1 auto;
@@ -10278,7 +10323,8 @@ html[data-theme='dark'] .k-ib-panel .k-ib-head--classic {
   border-color: color-mix(in srgb, var(--bg-sidebar) 64%, #7ea2e8);
   background: linear-gradient(90deg, color-mix(in srgb, var(--primary-from) 44%, var(--bg-sidebar)), color-mix(in srgb, var(--bg-sidebar) 88%, #000000));
 }
-html[data-theme='dark'] .k-ib-panel .k-ib-head--classic :is(.k-ib-back, .ui-as-icon-btn) { color: var(--sidebar-group-fg); }
+html[data-theme='dark'] .k-ib-panel .k-ib-head--classic .k-ib-back,
+html[data-theme='dark'] .k-ib-panel .k-ib-head--classic .ui-as-icon-btn { color: var(--sidebar-group-fg); }
 html[data-theme='dark'] .k-ib-panel .k-ib-list--classic {
   border-color: color-mix(in srgb, var(--bg-sidebar) 64%, #7ea2e8);
   background: color-mix(in srgb, var(--bg-sidebar) 90%, #5e84c4);
@@ -10287,7 +10333,15 @@ html[data-theme] .k-ib-panel .k-ib-row { border-radius: 0; }
 html[data-theme] .k-ib-panel .kettu-glide-fill { border-radius: 0 !important; }
 html[data-theme] .k-ib-panel .k-ib-row__time { color: var(--thread-muted); }
 html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] { background: var(--sidebar-item-active-bg); }
-html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] :is(.k-ib-row__name, .k-ib-row__sub, .k-ib-row__time, .k-ib-who, .k-ib-mute, .k-ib-row__title, .k-ib-row__sender, .k-ib-row__meta, .k-ib-row__i) { color: var(--sidebar-item-active-fg); }
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__name,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__sub,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__time,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-who,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-mute,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__title,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__sender,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__meta,
+html[data-theme] .k-ib-panel .k-ib-row[aria-current='true'] .k-ib-row__i { color: var(--sidebar-item-active-fg); }
 
 /* The message: a white page with square boxes. Kettu 0.2.0 gives it a pane of its own. */
 html[data-theme] .k-ib-read:not(.k-oi-read *) {
@@ -10302,7 +10356,9 @@ html[data-theme] .k-ib-read__title {
   font-weight: 700;
   line-height: 1.37;
 }
-html[data-theme] :is(.k-ib-rows, .k-ib-att, .k-ib-art, .k-ib-ask, .k-ib-opt, .k-ib-opt__kbd, .k-ib-opt__thumb, .k-ib-opt__tag, .k-ib-mine__bubble, .k-ib-none__icon) { border-radius: 0; }
+html[data-theme] .k-ib-rows, html[data-theme] .k-ib-att, html[data-theme] .k-ib-art, html[data-theme] .k-ib-ask,
+html[data-theme] .k-ib-opt, html[data-theme] .k-ib-opt__kbd, html[data-theme] .k-ib-opt__thumb,
+html[data-theme] .k-ib-opt__tag, html[data-theme] .k-ib-mine__bubble, html[data-theme] .k-ib-none__icon { border-radius: 0; }
 html[data-theme] .k-ib-reply {
   height: 30px;
   border-radius: 0;
@@ -10322,7 +10378,7 @@ html[data-theme] .k-ib-bar.k-ib-bar {
 html[data-theme] .k-ib-bar.k-ib-bar:is(:hover, [data-on]) { background: var(--xp-tip-hot); }
 html[data-theme] .k-ib-bar.k-ib-bar:focus-visible { outline: 1px dotted var(--xp-tip-ink); outline-offset: -4px; }
 html[data-theme] .k-ib-bar .k-ib-bar__title { color: var(--xp-tip-ink); }
-html[data-theme] .k-ib-bar :is(.k-ib-bar__sub, .k-ib-bar__marks) { color: var(--xp-tip-soft); }
+html[data-theme] .k-ib-bar .k-ib-bar__sub, html[data-theme] .k-ib-bar .k-ib-bar__marks { color: var(--xp-tip-soft); }
 html[data-theme] .k-ib-bar .k-ib-bar__mark { border-radius: 2px; background: var(--xp-tip-well); }
 html[data-theme] .k-ib-toast.k-ib-toast {
   border: 1px solid var(--xp-tip-line);
@@ -10331,7 +10387,7 @@ html[data-theme] .k-ib-toast.k-ib-toast {
   box-shadow: 2px 2px 3px rgb(0 0 0 / 30%);
 }
 html[data-theme] .k-ib-toast .k-ib-toast__name { color: var(--xp-tip-ink); }
-html[data-theme] .k-ib-toast :is(.k-ib-toast__title, .k-ib-who) { color: var(--xp-tip-soft); }
+html[data-theme] .k-ib-toast .k-ib-toast__title, html[data-theme] .k-ib-toast .k-ib-who { color: var(--xp-tip-soft); }
 
 /* Its card: the "Security Alert" window. */
 html[data-theme] .k-ib-pop.k-ib-pop {
@@ -10358,7 +10414,8 @@ html[data-theme] .k-ib-pop__head .k-ib-who {
 }
 html[data-theme] .k-ib-pop__head .k-ib-who > * { display: none; }
 html[data-theme] .k-ib-pop__meta { display: flex; align-items: baseline; gap: 8px; }
-html[data-theme] .k-ib-pop__head :is(.k-ib-pop__title, .k-ib-pop__nav, .k-ib-pop__icon-btn) { color: var(--xp-cap-ink); }
+html[data-theme] .k-ib-pop__head .k-ib-pop__title, html[data-theme] .k-ib-pop__head .k-ib-pop__nav,
+html[data-theme] .k-ib-pop__head .k-ib-pop__icon-btn { color: var(--xp-cap-ink); }
 html[data-theme] .k-ib-pop__head .k-ib-pop__sub { color: var(--xp-cap-ink-soft); }
 html[data-theme] .k-ib-pop__icon-btn { border-radius: 2px; }
 html[data-theme] .k-ib-pop__head .k-ib-pop__icon-btn:hover { background: var(--xp-cap-hover); }
@@ -10374,7 +10431,8 @@ html[data-theme] .k-ib-pop .k-ib-pop__foot { padding-bottom: 11px; }
 html[data-theme] .k-ib-pop .k-ib-last { margin: 0; padding: 8px 11px; }
 
 /* Push buttons of the inbox and of the usage limit notices. */
-html[data-theme] :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip, .kettu-ctx__at-limit-btn.kettu-ctx__at-limit-btn) {
+html[data-theme] .k-ib-btn.k-ib-btn, html[data-theme] .k-ib-chip.k-ib-chip,
+html[data-theme] .kettu-ctx__at-limit-btn.kettu-ctx__at-limit-btn {
   box-sizing: border-box;
   height: 25px;
   min-width: 76px;
@@ -10388,20 +10446,24 @@ html[data-theme] :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip, .kettu-ctx__at-li
 }
 html[data-theme] .k-ib-btn.k-ib-btn[data-kind='main'] { box-shadow: inset 0 0 0 2px var(--xp-default-ring); }
 html[data-theme] .k-ib-btn.k-ib-btn[data-kind='danger'] { color: var(--danger); }
-html[data-theme] :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip, .kettu-ctx__at-limit-btn.kettu-ctx__at-limit-btn):hover:not(:disabled) {
+html[data-theme] .k-ib-btn.k-ib-btn:hover:not(:disabled), html[data-theme] .k-ib-chip.k-ib-chip:hover:not(:disabled),
+html[data-theme] .kettu-ctx__at-limit-btn.kettu-ctx__at-limit-btn:hover:not(:disabled) {
   background: var(--xp-btn-face);
   box-shadow: inset 0 0 0 2px #f5a623;
 }
-html[data-theme] :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip, .kettu-ctx__at-limit-btn.kettu-ctx__at-limit-btn):active:not(:disabled) {
+html[data-theme] .k-ib-btn.k-ib-btn:active:not(:disabled), html[data-theme] .k-ib-chip.k-ib-chip:active:not(:disabled),
+html[data-theme] .kettu-ctx__at-limit-btn.kettu-ctx__at-limit-btn:active:not(:disabled) {
   background: var(--xp-btn-down);
   box-shadow: inset 1px 1px 2px rgb(0 0 0 / 30%);
 }
-html[data-theme] :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip):focus-visible { outline: 1px dotted var(--text-primary); outline-offset: -4px; }
-html[data-theme] :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip):disabled { color: var(--text-disabled); }
+html[data-theme] .k-ib-btn.k-ib-btn:focus-visible, html[data-theme] .k-ib-chip.k-ib-chip:focus-visible { outline: 1px dotted var(--text-primary); outline-offset: -4px; }
+html[data-theme] .k-ib-btn.k-ib-btn:disabled, html[data-theme] .k-ib-chip.k-ib-chip:disabled { color: var(--text-disabled); }
 html[data-theme] .k-ib-foot .k-ib-btn.k-ib-btn { height: 30px; }
 
 /* Usage limit notices and drawn pictures: square group boxes without mist. */
-html[data-theme] :is(.ks-limit-hold, .ks-at-limit-sw__more, .ks-drawn__wait, .ks-drawn__failed, .ks-drawn__orb, .ks-drawn__failed-orb, .ks-drawn__ratio, .ks-drawn__failed-hint, .ks-drawn__more) { border-radius: 0; }
+html[data-theme] .ks-limit-hold, html[data-theme] .ks-at-limit-sw__more, html[data-theme] .ks-drawn__wait,
+html[data-theme] .ks-drawn__failed, html[data-theme] .ks-drawn__orb, html[data-theme] .ks-drawn__failed-orb,
+html[data-theme] .ks-drawn__ratio, html[data-theme] .ks-drawn__failed-hint, html[data-theme] .ks-drawn__more { border-radius: 0; }
 html[data-theme] .ks-drawn__mist { display: none; }
 
 /* Task progress: the green blocks, paler for the step at work. */
@@ -10424,11 +10486,12 @@ html[data-theme] .ks-plan-panel .ks-plan-bar > i[data-k='running']::after { opac
    Kettu refuses a theme.css over 512 KB, and this file is close to it.
    ========================================================================== */
 html[data-theme] {
-& :is(.k-ov-page, .k-rd-hub, .k-rd-page, .ks-goal-pop, .ks-goal-bar) { --xp-box: inset 0 0 0 1px var(--xp-field-line); }
+& .k-ov-page, & .k-rd-hub, & .k-rd-page, & .ks-goal-pop, & .ks-goal-bar { --xp-box: inset 0 0 0 1px var(--xp-field-line); }
 
 /* --- Title bar: filters are flat until pointed at and sunken when chosen. --- */
-& .k-ov-top :is(.k-ov-kinds button, .k-ov-pick) { border-radius: var(--radius); }
-& .k-ov-top :is(.k-ov-kinds button:not([aria-selected='true']), .k-ov-pick):hover {
+& .k-ov-top button:is(.k-ov-kinds *), & .k-ov-top .k-ov-pick:not(_) { border-radius: var(--radius); }
+& .k-ov-top button:is(.k-ov-kinds *):not([aria-selected='true']):hover,
+& .k-ov-top .k-ov-pick:not(._):not(_):hover {
   background: var(--xp-cap-hover);
   box-shadow: inset 0 0 0 1px var(--xp-cap-edge);
 }
@@ -10436,34 +10499,40 @@ html[data-theme] {
   background: rgb(0 0 0 / 24%);
   box-shadow: inset 1px 1px 2px rgb(0 0 0 / 45%), 0 0 0 1px var(--xp-cap-edge);
 }
-& .k-ov-top :is(.k-ov-kinds span, .k-ov-pick svg) { color: var(--xp-cap-ink-soft); }
+& .k-ov-top span:is(.k-ov-kinds *), & .k-ov-top svg:is(.k-ov-pick *) { color: var(--xp-cap-ink-soft); }
 
 /* --- Lists: Explorer group headings and a solid selection. --- */
 & .k-ov-gh { background: linear-gradient(90deg, var(--xp-task-line), transparent) bottom / 100% 1px no-repeat; }
 & .k-ov-gh b { color: var(--link); font-weight: 700; }
-& :is(.k-ov-row, .k-ov-away-row, .k-ov-kid, .k-ov-sublist button, .k-oi-row.k-ib-row, .k-ib-row) { border-radius: 0; }
+& .k-ov-row:not(._), & .k-ov-away-row:not(._), & .k-ov-kid:not(._), & .k-ov-sublist :where(button):not(._),
+& .k-oi-row.k-ib-row, & .k-ib-row:not(._) { border-radius: 0; }
 & :is(.k-ov-page, .k-oi-box) .kettu-glide-fill { border-radius: 0 !important; }
 & :is(.k-ov-row, .k-ov-away-row, .k-oi-row.k-ib-row)[aria-current='true'] { background: var(--sidebar-item-active-bg); }
 & :is(.k-ov-row, .k-ov-away-row)[aria-current='true'] :is(.k-ov-title, .k-ov-now, .k-ov-by, .k-ov-end, .k-ov-n, .k-ov-pc, .k-ov-time, .k-ov-more, .k-ov-act, .k-ov-kind-badge, .k-ov-away-row__main b, .k-ov-away-row__main small),
-& .k-oi-row.k-ib-row[aria-current='true'] :is(.k-oi-row__title, .k-oi-row__time, .k-oi-row__sub, .k-oi-row__who, .k-oi-mute) { color: var(--sidebar-item-active-fg); }
-& :is(.k-ov-row[aria-current='true'] .k-ov-act:is(:hover, [aria-expanded='true']), .k-ov-row[aria-current='true'] .k-ov-more:hover) {
+& .k-oi-row.k-ib-row[aria-current='true'] .k-oi-row__title, & .k-oi-row.k-ib-row[aria-current='true'] .k-oi-row__time,
+& .k-oi-row.k-ib-row[aria-current='true'] .k-oi-row__sub, & .k-oi-row.k-ib-row[aria-current='true'] .k-oi-row__who,
+& .k-oi-row.k-ib-row[aria-current='true'] .k-oi-mute { color: var(--sidebar-item-active-fg); }
+& .k-ov-row[aria-current='true'] .k-ov-act:is(:hover, [aria-expanded='true']),
+& .k-ov-row[aria-current='true'] .k-ov-more:hover {
   background: rgb(255 255 255 / 22%);
   color: var(--sidebar-item-active-fg);
 }
-& :is(.k-ov-gh > span, .k-ov-gh small, .k-ov-time, .k-ov-n, .k-ov-pc, .k-oi-row__time, .k-oi-g__count, .k-oi-read-meta) { color: var(--thread-muted); }
+& .k-ov-gh > span, & .k-ov-gh small, & .k-ov-time:not(_), & .k-ov-n:not(_), & .k-ov-pc:not(_), & .k-oi-row__time:not(_),
+& .k-oi-g__count:not(_), & .k-oi-read-meta:not(_) { color: var(--thread-muted); }
 & .k-oi-g__head { font-weight: 700; }
-& .k-oi-g .k-oi-g__head :is(.k-oi-g__label, .k-oi-g__fold) { color: var(--link); }
+& .k-oi-g .k-oi-g__head .k-oi-g__label, & .k-oi-g .k-oi-g__head .k-oi-g__fold { color: var(--link); }
 & .k-oi-g .k-oi-g__head .k-oi-g__action { color: var(--link); }
 & .k-oi-g .k-oi-g__head .k-oi-g__action:hover { text-decoration: underline; }
 
 /* "Waiting for you" and small labels: tooltip yellow, square. */
-& :is(.k-ov-gh em, .k-ov-tag em, .k-ov-ask__head em) {
+& .k-ov-gh em, & .k-ov-tag em, & .k-ov-ask__head em {
   border-radius: 0;
   background: var(--xp-tip-face);
   box-shadow: inset 0 0 0 1px var(--xp-tip-line);
   color: var(--xp-tip-ink);
 }
-& :is(.k-ov-kind-badge, .k-ov-more, .k-ib-item__tag, .k-ib-dopt__badge, .k-ov-rename, .k-ov-act, .k-ov-pane__open, .k-ov-pane__icon-btn) { border-radius: var(--radius-sm); }
+& .k-ov-kind-badge, & .k-ov-more, & .k-ib-item__tag, & .k-ib-dopt__badge, & .k-ov-rename, & .k-ov-act,
+& .k-ov-pane__open, & .k-ov-pane__icon-btn { border-radius: var(--radius-sm); }
 
 /* Tick boxes. */
 & .k-ov-box {
@@ -10497,16 +10566,16 @@ html[data-theme] {
   background: var(--xp-bar);
   text-shadow: 1px 1px 1px var(--xp-cap-shade);
 }
-& .k-ov-away__head :is(b, button) { color: var(--xp-cap-ink); }
+& .k-ov-away__head b, & .k-ov-away__head button { color: var(--xp-cap-ink); }
 & .k-ov-away__head small { color: var(--xp-cap-ink-soft); }
 & .k-ov-away__head button { height: 22px; border-radius: var(--radius-sm); }
 & .k-ov-away__head button:hover { background: var(--xp-cap-hover); color: var(--xp-cap-ink); }
 & .k-ov-away-row:not([aria-current='true']):hover { background: var(--bg-hover); }
 
 /* --- Boxes, fields and strips of the reading panes. --- */
-& :is(.k-ov-step-card, .k-ov-trail, .k-ov-banner, .k-ov-undo-inline, .k-ov-error-note, .k-ov-fan, .k-ov-out-chip, .k-ov-empty__icon,
-  .k-ib-reminder, .k-ib-err, .k-ib-dopt, .k-ib-dopt-item--preview, .k-ib-picks__own) { border-radius: 0; }
-& :is(.k-ov-step-card, .k-ov-trail) { background: var(--bg-app); box-shadow: var(--xp-box); }
+& .k-ov-step-card, & .k-ov-trail, & .k-ov-banner, & .k-ov-undo-inline, & .k-ov-error-note, & .k-ov-fan, & .k-ov-out-chip,
+& .k-ov-empty__icon, & .k-ib-reminder, & .k-ib-err, & .k-ib-dopt, & .k-ib-dopt-item--preview, & .k-ib-picks__own { border-radius: 0; }
+& .k-ov-step-card, & .k-ov-trail { background: var(--bg-app); box-shadow: var(--xp-box); }
 & .k-ov-ask {
   border-radius: 0;
   background: var(--bg-app);
@@ -10531,15 +10600,17 @@ html[data-theme] {
 &[data-theme='dark'] .k-ov-bar { box-shadow: 0 0 0 1px var(--border-strong), 2px 2px 5px rgb(0 0 0 / 60%); }
 & .k-ov-bar button { height: 26px; border-radius: var(--radius); }
 & .k-ov-bar button:hover { background: var(--bg-hover); box-shadow: inset 0 0 0 1px var(--border-default); }
-& :is(.k-oi-undo, .k-ib-undo) {
+& .k-oi-undo, & .k-ib-undo {
   border-radius: 6px;
   background: var(--xp-tip-face);
   box-shadow: 0 0 0 1px var(--xp-tip-line), 2px 2px 3px rgb(0 0 0 / 30%);
 }
-& :is(.k-oi-undo, .k-ib-undo) :is(.k-oi-undo__title, .k-oi-undo__label, .k-ib-undo__label, .k-oi-undo__btn, .k-ib-undo__btn) { color: var(--xp-tip-ink); }
+& :is(.k-oi-undo, .k-ib-undo) .k-oi-undo__title, & :is(.k-oi-undo, .k-ib-undo) .k-oi-undo__label,
+& :is(.k-oi-undo, .k-ib-undo) .k-ib-undo__label, & :is(.k-oi-undo, .k-ib-undo) .k-oi-undo__btn,
+& :is(.k-oi-undo, .k-ib-undo) .k-ib-undo__btn { color: var(--xp-tip-ink); }
 & .k-oi-undo__action { color: var(--xp-tip-soft); }
-& :is(.k-oi-undo__btn, .k-ib-undo__btn) { border-radius: var(--radius-sm); }
-& :is(.k-oi-undo__btn, .k-ib-undo__btn):hover { background: var(--xp-tip-hot); text-decoration: underline; }
+& .k-oi-undo__btn, & .k-ib-undo__btn { border-radius: var(--radius-sm); }
+& .k-oi-undo__btn:hover, & .k-ib-undo__btn:hover { background: var(--xp-tip-hot); text-decoration: underline; }
 
 /* --- Workflow charts: square boxes, the step at work in the scheme's color. --- */
 & .k-ov-graph .k-ov-node, .k-ov-node--static { border-radius: 2px; }
@@ -10562,7 +10633,9 @@ html[data-theme] {
 & .k-ov-graph[data-k='vertical'] .k-ov-node[data-on]::after { border-radius: 2px; }
 
 /* --- Push buttons: the ones these pages draw themselves. --- */
-& :is(.k-ov-go, .k-ov-stop-btn, .k-ov-away-row em[data-main], .k-ib-pick, .k-ib-err__btn, .k-rd-btn, .k-rd-page .k-rd-btn, .ks-goal-btn):not(._) {
+& .k-ov-go:not(._._):not(_), & .k-ov-stop-btn:not(._._):not(_), & .k-ov-away-row em[data-main]:not(._),
+& .k-ib-pick:not(._._):not(_), & .k-ib-err__btn:not(._._):not(_), & .k-rd-btn:not(._._):not(_),
+& .k-rd-page .k-rd-btn:not(_):not(._), & .ks-goal-btn:not(._._):not(_) {
   border: 0;
   border-radius: 3px;
   background: var(--xp-btn-face);
@@ -10570,22 +10643,31 @@ html[data-theme] {
   color: var(--button-outline-fg);
   font-weight: 400;
 }
-& :is(.k-ov-go, .k-ov-stop-btn, .k-ib-pick:not(.k-ib-pick--locked), .k-ib-err__btn, .k-rd-btn, .k-rd-page .k-rd-btn, .ks-goal-btn):not(._):hover:not(:disabled) {
+& .k-ov-go:not(._._):hover:not(:disabled), & .k-ov-stop-btn:not(._._):hover:not(:disabled),
+& .k-ib-pick:not(.k-ib-pick--locked):not(._):hover:not(:disabled), & .k-ib-err__btn:not(._._):hover:not(:disabled),
+& .k-rd-btn:not(._._):hover:not(:disabled), & .k-rd-page .k-rd-btn:not(._):hover:not(:disabled),
+& .ks-goal-btn:not(._._):hover:not(:disabled) {
   background: var(--xp-btn-face);
   box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 0 0 0 3px #f8b330;
 }
-& :is(.k-rd-btn[data-v='primary'], .k-rd-page .k-rd-btn[data-v='primary'], .ks-goal-btn--primary):not(._):not(:hover) { box-shadow: inset 0 0 0 1px var(--button-outline-border), var(--xp-btn-ring); }
-& :is(.k-ov-stop-btn, .k-rd-btn[data-v='danger'], .k-rd-page .k-rd-btn[data-v='danger'], .ks-goal-btn--danger):not(._):not(._) { color: var(--danger); }
-& :is(.k-ov-go, .k-ov-stop-btn, .k-ib-pick:not(.k-ib-pick--locked), .k-ib-err__btn, .k-rd-btn, .k-rd-page .k-rd-btn, .ks-goal-btn):not(._):not(._):active:not(:disabled),
+& .k-rd-btn[data-v='primary']:not(._._):not(:hover), & .k-rd-page .k-rd-btn[data-v='primary']:not(._):not(:hover),
+& .ks-goal-btn--primary:not(._._._):not(:hover) { box-shadow: inset 0 0 0 1px var(--button-outline-border), var(--xp-btn-ring); }
+& .k-ov-stop-btn:not(._._._._), & .k-rd-btn[data-v='danger']:not(._._._),
+& .k-rd-page .k-rd-btn[data-v='danger']:not(._._), & .ks-goal-btn--danger:not(._._._._) { color: var(--danger); }
+& .k-ov-go:not(._._._):active:not(:disabled), & .k-ov-stop-btn:not(._._._):active:not(:disabled),
+& .k-ib-pick:not(.k-ib-pick--locked):not(._._):active:not(:disabled), & .k-ib-err__btn:not(._._._):active:not(:disabled),
+& .k-rd-btn:not(._._._):active:not(:disabled), & .k-rd-page .k-rd-btn:not(._._):active:not(:disabled),
+& .ks-goal-btn:not(._._._):active:not(:disabled),
 & .k-ib-pick[aria-checked='true']:not(._):not(._) {
   background: var(--xp-btn-down);
   box-shadow: inset 0 0 0 1px var(--button-outline-border), inset 1px 2px 3px rgb(0 0 0 / 30%);
 }
-&[data-theme='dark'] :is(.k-ov-stop-btn, .k-rd-btn[data-v='danger'], .ks-goal-btn--danger):not(._):not(._) { color: color-mix(in srgb, var(--danger) 62%, #ffffff); }
+&[data-theme='dark'] .k-ov-stop-btn:not(._._._), &[data-theme='dark'] .k-rd-btn[data-v='danger']:not(._._),
+&[data-theme='dark'] .ks-goal-btn--danger:not(._._._) { color: color-mix(in srgb, var(--danger) 62%, #ffffff); }
 & .k-ib-pick[aria-checked='true']:not(._):not(._) { font-weight: 700; }
 & .k-ib-pick:not(._) small { color: inherit; opacity: .8; }
 & .k-ib-pick--locked:not(._) { color: var(--thread-muted); }
-& :is(.k-ib-btn.k-ib-btn, .k-ib-chip.k-ib-chip):disabled { opacity: 1; color: var(--text-tertiary); }
+& .k-ib-btn.k-ib-btn:disabled, & .k-ib-chip.k-ib-chip:disabled { opacity: 1; color: var(--text-tertiary); }
 
 /* --- Inbox: the pane is the page, so the message needs no box of its own. --- */
 & .k-oi-from { background: var(--bg-app); border-bottom-color: var(--xp-field-line); }
@@ -10617,12 +10699,14 @@ html[data-theme] {
 /* --- Prompt stash: a plain menu. --- */
 & .ks-stash-menu { --stash-row-radius: 0px; }
 & .ks-stash-fill { background: var(--sidebar-item-active-bg); }
-& .ks-stash-row:is(:hover, :focus-within) :is(.ks-stash-row__main, .ks-stash-row__held, .ks-stash-row__remove):not([aria-disabled]) { color: var(--sidebar-item-active-fg); }
+& .ks-stash-row:is(:hover, :focus-within) .ks-stash-row__main:not([aria-disabled]),
+& .ks-stash-row:is(:hover, :focus-within) .ks-stash-row__held:not([aria-disabled]),
+& .ks-stash-row:is(:hover, :focus-within) .ks-stash-row__remove:not([aria-disabled]) { color: var(--sidebar-item-active-fg); }
 & .ks-stash-row__remove { border-radius: 2px; }
 & .ks-stash-row__remove:hover { background: rgb(255 255 255 / 24%); }
 
 /* --- Session goals: a white box, green blocks and push buttons. --- */
-& :is(.ks-goal-bar, .ks-goal-reason) { border-radius: 0; }
+& .ks-goal-bar, & .ks-goal-reason { border-radius: 0; }
 & .ks-goal-pill { border-radius: 0; box-shadow: inset 0 0 0 1px currentColor; }
 & .ks-goal-meter {
   box-sizing: border-box;
@@ -10643,11 +10727,12 @@ html[data-theme] {
   background: var(--bg-app);
   box-shadow: inset 0 0 0 1px var(--xp-field-line);
 }
-& :is(.k-rd-scr, .k-rd-none, .k-rd-viewport, .k-rd-guidance, .k-rd-away__frame, .k-rd-empty__icon, .k-rd-pair > span) { border-radius: 0; }
-& :is(.k-rd-knob, .k-rd-wait__knob) { border-radius: 6px; }
+& .k-rd-scr:not(_), & .k-rd-none:not(_), & .k-rd-viewport:not(_), & .k-rd-guidance:not(_), & .k-rd-away__frame:not(_),
+& .k-rd-empty__icon:not(_), & .k-rd-pair > span { border-radius: 0; }
+& .k-rd-knob, & .k-rd-wait__knob { border-radius: 6px; }
 & .k-rd-tag { border-radius: 2px; }
-& :is(.k-rd-pop, .k-rd-hud-popover, .k-rd-empty) { border-radius: 0; }
-& :is(.k-rd-own, .k-rd-ghost, .k-rd-t, .k-rd-stats, .k-rd-back-pill) { border-radius: var(--radius); }
+& .k-rd-pop, & .k-rd-hud-popover, & .k-rd-empty { border-radius: 0; }
+& .k-rd-own, & .k-rd-ghost, & .k-rd-t, & .k-rd-stats, & .k-rd-back-pill { border-radius: var(--radius); }
 & .kettu-host-card { border-radius: 0; }
 & .kettu-host-card__state { border-radius: 0; }
 /* The viewer's title bar: caption ink, with a real button at its end. */

@@ -33,9 +33,9 @@ A classic **Windows XP SP2** theme for **Kettu**, featuring **Luna Blue (Light)*
 Search for **`Windows XP Retro`** (`@junyi/windows-xp-retro`) in the Kettu Marketplace and click install.
 
 ### 2. GitHub Releases
-从本仓库 [Releases](../../releases) 页面下载 `windows-xp-retro-v2.0.2.1.1.zip`，在 Kettu 主题设置中导入该压缩包。
+从本仓库 [Releases](../../releases) 页面下载 `windows-xp-retro-v2.0.2.1.2.zip`，在 Kettu 主题设置中导入该压缩包。
 
-Download `windows-xp-retro-v2.0.2.1.1.zip` from [Releases](../../releases) and import it in Kettu theme settings.
+Download `windows-xp-retro-v2.0.2.1.2.zip` from [Releases](../../releases) and import it in Kettu theme settings.
 
 ### 3. 手动安装（macOS）/ Manual Install (macOS)
 将本仓库中的 `windows-xp-retro/` 目录复制到 Kettu 主题目录：
@@ -57,11 +57,11 @@ npm run check
 ```
 
 - 在 `src/theme.css` 编辑基础样式，在 `src/kettu-0.2.1.css` 编辑新版控件。新增样式文件时按层叠顺序加入 `scripts/build.mjs` 的 `sources`。
-- `npm run build` 合并源码，用 esbuild 仅压缩空白并移除普通注释，检查 UTF-8 大小和资源路径，再生成 `windows-xp-retro/theme.css` 和 `dist/windows-xp-retro-v2.0.2.1.1.zip`。Kettu 限制 CSS 为 524,288 字节。请保留嵌套选择器开头的 `&`，完整语法压缩可能让 Kettu 拒绝加载。
+- `npm run build` 合并源码，用 esbuild 仅压缩空白并移除普通注释，检查 UTF-8 大小和资源路径，再生成 `windows-xp-retro/theme.css` 和 `dist/windows-xp-retro-v2.0.2.1.2.zip`。Kettu 限制 CSS 为 524,288 字节。请保留嵌套选择器开头的 `&`，完整语法压缩可能让 Kettu 拒绝加载。
 - `npm run check` 只读检查生成的 CSS 是否与源码一致。提交时带上生成的 CSS，保证 GitHub 子路径 `windows-xp-retro` 始终可直接导入。发布前用正式文件重启 Kettu 验证浅色和深色。
 - `windows-xp-retro/` 只放 `theme.json`、`theme.css` 和 `assets/`。用这个目录做市场校验和发布，ZIP 以这三项为根，不含项目源码。版本号来自 `theme.json`。
 
-显示版本 `2.0.2.1.1` 表示主题第 2 代、Kettu 0.2.1、第 1 次适配。清单只接受三段数字，写为 `2.201.1`，不加后缀。适配 0.1.x 时沿用旧的末段编号（例如 0.1.111 对应 `2.111.1`）。升级时同步修改 `assets/icons/theme-version.svg` 中的版本字形。如宽度改变，同时更新 `src/theme.css` 里的 `.ui-pmc__heading::after`。
+显示版本 `2.0.2.1.2` 表示主题第 2 代、Kettu 0.2.1、第 2 次适配。清单只接受三段数字，写为 `2.201.2`，不加后缀。适配 0.1.x 时沿用旧的末段编号（例如 0.1.111 对应 `2.111.1`）。升级时同步修改 `assets/icons/theme-version.svg` 中的版本字形。如宽度改变，同时更新 `src/theme.css` 里的 `.ui-pmc__heading::after`。
 
 ---
 

@@ -21,7 +21,12 @@
     background: linear-gradient(#92a9c9, #577397 40%, #465f82 78%, #617ea4);
     color: white;
   }
-  html[data-theme] .ks-side-window .ks-side__head :is(.ks-side__name, .ks-side__sum, .ks-side__status, .ks-side__back-title, .kp-tool, svg) {
+  html[data-theme] .ks-side-window .ks-side__head .ks-side__name,
+  html[data-theme] .ks-side-window .ks-side__head .ks-side__sum,
+  html[data-theme] .ks-side-window .ks-side__head .ks-side__status,
+  html[data-theme] .ks-side-window .ks-side__head .ks-side__back-title,
+  html[data-theme] .ks-side-window .ks-side__head .kp-tool,
+  html[data-theme] .ks-side-window .ks-side__head :where(svg):not(._) {
     color: inherit;
     text-shadow: inherit;
   }
@@ -97,7 +102,8 @@
     border-radius: 0;
     box-shadow: var(--xp-menu-shadow);
   }
-  html[data-theme] .kettu-computers-pop :is(.kettu-computers-row, .kettu-computers-body, .kettu-glide-fill),
+  html[data-theme] .kettu-computers-pop .kettu-computers-row,
+  html[data-theme] .kettu-computers-pop .kettu-computers-body, html[data-theme] .kettu-computers-pop .kettu-glide-fill,
   html[data-theme] .kettu-pin-pop .kettu-pin-pop__item { border-radius: 0; }
   html[data-theme] .kettu-host-scope {
     background: var(--xp-side-body);
