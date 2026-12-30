@@ -1,0 +1,146 @@
+/* Kettu 0.2.1 · Side chats, computer picker and Explorer commands.
+   Limit caption styling to floating windows. Docked chats share the pane's XP tabs. */
+@media not (forced-colors: active) {
+  html[data-theme] .ks-side-area:not([data-narrow]) .ks-side-window {
+    border-radius: 7px 7px 2px 2px;
+    box-shadow: 0 0 0 2px var(--xp-cap-from), 0 0 0 3px var(--xp-cap-ring), var(--elevation-dialog);
+  }
+  html[data-theme] .ks-side-window .ks-side__head {
+    background: var(--xp-cap-face);
+    color: var(--xp-cap-ink);
+    text-shadow: 1px 1px var(--xp-cap-shade);
+    height: calc(34px * var(--ui-scale));
+    padding: 0 5px;
+    gap: 3px;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 1px solid var(--xp-cap-ring);
+  }
+  html[data-theme] .ks-side-area[data-narrow] .ks-side__head { border-radius: 0; }
+  /* 0.2.0 has no data-active attribute. Only mute peers of an active window. */
+  html[data-theme] .ks-side-area:has(> .ks-side-window[data-active]) > .ks-side-window:not([data-active]) .ks-side__head {
+    background: linear-gradient(#92a9c9, #577397 40%, #465f82 78%, #617ea4);
+    color: white;
+  }
+  html[data-theme] .ks-side-window .ks-side__head :is(.ks-side__name, .ks-side__sum, .ks-side__status, .ks-side__back-title, .kp-tool, svg) {
+    color: inherit;
+    text-shadow: inherit;
+  }
+  html[data-theme] .ks-side-window .ks-side__head .kp-tool {
+    width: calc(22px * var(--ui-scale));
+    height: calc(22px * var(--ui-scale));
+    border-radius: 3px;
+    border: 1px solid var(--xp-cap-edge);
+    background: var(--xp-cap-btn);
+    box-shadow: inset 1px 1px 1px #ffffff6b, 1px 1px 1px var(--xp-cap-shade);
+    color: white;
+  }
+  html[data-theme] .ks-side__head button:not(:disabled):is(:hover, [aria-expanded='true']) {
+    background-color: var(--xp-cap-hover);
+    filter: brightness(1.16);
+  }
+  html[data-theme] .ks-side__head button:focus-visible { outline: 1px dotted currentColor; outline-offset: -3px; }
+  html[data-theme] .ks-side__head .ks-side__rename {
+    color: var(--text-primary);
+    background: var(--bg-app);
+    border: 1px solid var(--xp-cap-ring);
+    border-radius: 0;
+    text-shadow: none;
+  }
+  html[data-theme] .ks-side-cost {
+    background: var(--xp-tip-hot);
+    border-radius: 0;
+    border: 1px solid var(--xp-menu-edge);
+  }
+  html[data-theme] .ks-side-cost__back {
+    background: var(--xp-btn-face);
+    color: var(--text-primary);
+    box-shadow: var(--xp-btn-lip);
+    border: 1px solid var(--xp-dot-edge);
+  }
+
+  /* Kettu now draws inline paths instead of looking up the registered theme icons.
+     Leave the original SVG box, button, accessible label, counter and status dots in place. */
+  html[data-theme] .kp-bar-tools > .kp-tool[aria-pressed] > svg:has(> path[d^='M20 9C19.2048']),
+  html[data-theme] [data-side-chat-source] > svg,
+  html[data-theme] .kp-stab[data-kind='side'] .kp-stab__icon > svg {
+    background: url("assets/icons/ui-chat-question.svg") center / contain no-repeat;
+  }
+  html[data-theme] .kettu-computers-ic:not([data-one]) > svg {
+    background: url("assets/icons/ui-network.svg") center / contain no-repeat;
+  }
+  html[data-theme] [data-pin-place='project'] > svg.kettu-pin-pop__icon {
+    background: url("assets/icons/folder.svg") center / contain no-repeat;
+  }
+  html[data-theme] .kp-bar-tools > .kp-tool[aria-pressed] > svg:has(> path[d^='M20 9C19.2048']) > *,
+  html[data-theme] [data-side-chat-source] > svg > *,
+  html[data-theme] .kp-stab[data-kind='side'] .kp-stab__icon > svg > *,
+  html[data-theme] .kettu-computers-ic:not([data-one]) > svg > *,
+  html[data-theme] [data-pin-place='project'] > svg.kettu-pin-pop__icon > * { display: none; }
+
+  html[data-theme] .kp-bar-tools > button.kp-tool[aria-haspopup='menu'][aria-pressed='true'] {
+    /* The title bar forces caption ink on every ghost button. Use page ink on this inset face. */
+    --xp-cap-ink: var(--xp-page-ink);
+    color: var(--xp-page-ink) !important;
+    text-shadow: none;
+    background: var(--xp-btn-down) !important;
+    box-shadow: inset 1px 1px 2px #0006, 0 1px var(--xp-cap-edge);
+    border-radius: 2px;
+  }
+  html[data-theme] .kp-bar-tools > button.kp-tool[aria-pressed='true'][aria-haspopup='menu'] > span {
+    color: var(--xp-page-ink) !important;
+    font-weight: bold;
+  }
+
+  /* Existing host-bar styles remain in theme.css for older clients. */
+  html[data-theme] .kettu-computers-pop, html[data-theme] .ks-side-menu {
+    border: 1px solid var(--xp-menu-edge);
+    border-radius: 0;
+    box-shadow: var(--xp-menu-shadow);
+  }
+  html[data-theme] .kettu-computers-pop :is(.kettu-computers-row, .kettu-computers-body, .kettu-glide-fill),
+  html[data-theme] .kettu-pin-pop .kettu-pin-pop__item { border-radius: 0; }
+  html[data-theme] .kettu-host-scope {
+    background: var(--xp-side-body);
+    border: 1px solid var(--xp-menu-edge);
+    border-radius: 0;
+    padding: 4px 6px;
+  }
+  html[data-theme] .kettu-computers-row[aria-checked='true'] {
+    box-shadow: inset 3px 0 var(--primary-from);
+    background: var(--bg-selected);
+  }
+  html[data-theme] .kettu-computers-row:focus-visible,
+  html[data-theme] .kettu-pin-pop__item:focus-visible { outline: 1px dotted currentColor; outline-offset: -3px; }
+  html[data-theme] .kettu-pin-pop .kettu-pin-pop__item:not(:disabled):is(:hover, :focus-visible, [data-glide-active]) {
+    background: var(--bg-selected);
+    color: var(--text-primary);
+  }
+
+  /* Use a task-pane link, keeping the full row keyboard and pointer target. */
+  html[data-theme] [data-new-bot-slot] .kettu-bot-slot__mark {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: url("assets/icons/ui-user-add.svg") center / 20px 20px no-repeat;
+  }
+  html[data-theme] [data-new-bot-slot] .kettu-bot-slot__mark > svg { visibility: hidden; }
+  html[data-theme] [data-new-bot-slot] .kettu-bot-row__name {
+    color: var(--xp-side-ink);
+    text-decoration: underline;
+  }
+  html[data-theme] [data-new-bot-slot]:focus-visible { outline: 1px dotted currentColor; outline-offset: -2px; }
+}
+
+/* A separate status field for context. At the narrowest fold Kettu hides its percentage,
+   so leave the native gauge visible there. Keep high/full colour and tooltip semantics. */
+html[data-theme] .kettu-tray-context {
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--xp-menu-edge);
+}
+html[data-theme] .kettu-tray-context:lang(zh)::before { content: "上下文"; }
+html[data-theme] .kettu-tray-context:lang(en)::before { content: "Context"; }
+html[data-theme] .kettu-tray-context:is(:lang(zh), :lang(en)) > .kettu-meter-ring { display: none; }
+html[data-theme] .kettu-tray--fold[data-fold-8] .kettu-tray-context:not([data-level='high'], [data-level='full']) {
+  &::before { content: none; }
+  & > .kettu-meter-ring { display: block; }
+}
